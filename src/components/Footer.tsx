@@ -1,6 +1,7 @@
 "use client";
 
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from "react-icons/fi";
+import { useVibe } from "./VibeProvider";
 
 /* ── Vinyl Record ── */
 function VinylRecord() {
@@ -28,16 +29,22 @@ function VinylRecord() {
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { vibe } = useVibe();
+  const isRetro = vibe === "retro";
 
   return (
     <footer className="relative bg-vinyl-dark text-soft-white overflow-hidden">
       {/* ── Gradient Border Top ── */}
       <div className="h-[2px] w-full bg-gradient-to-r from-neon-magenta via-electric-blue via-neon-teal to-retro-yellow" />
 
-      {/* ── Decorative Stars ── */}
-      <div className="absolute top-8  left-[15%]  text-retro-yellow/40 text-sm select-none" aria-hidden="true">✦</div>
-      <div className="absolute top-16 right-[20%] text-retro-yellow/30 text-xs select-none" aria-hidden="true">✦</div>
-      <div className="absolute bottom-10 left-[40%] text-retro-yellow/20 text-lg select-none" aria-hidden="true">✦</div>
+      {/* ── Decorative Stars (Retro mode only) ── */}
+      {isRetro && (
+        <>
+          <div className="absolute top-8  left-[15%]  text-retro-yellow/40 text-sm select-none" aria-hidden="true">✦</div>
+          <div className="absolute top-16 right-[20%] text-retro-yellow/30 text-xs select-none" aria-hidden="true">✦</div>
+          <div className="absolute bottom-10 left-[40%] text-retro-yellow/20 text-lg select-none" aria-hidden="true">✦</div>
+        </>
+      )}
 
       {/* ── Back to top button ── */}
       <button
@@ -67,7 +74,9 @@ export default function Footer() {
 
         {/* ── Tagline & Copyright ── */}
         <p className="font-body text-sm md:text-base text-soft-white/80 mb-2">
-          Built with ♥, city pop playlists &amp; sakura petals
+          {isRetro
+            ? "Built with ♥, city pop playlists & sakura petals"
+            : "Thanatpat Promthong · Summer 2027 Internship Portfolio"}
         </p>
         <p className="font-mono text-xs text-soft-white/50 mb-3">
           © {year} Thanatpat Promthong. All rights reserved.

@@ -3,9 +3,10 @@
 import { motion } from "framer-motion";
 import SplitText from "./SplitText";
 import { Link } from "next-view-transitions";
+import { useVibe } from "./VibeProvider";
 
 const cardBase =
-  "bg-soft-white/70 dark:bg-dark-navy/70 backdrop-blur-md rounded-2xl border-2 border-vinyl-dark/30 dark:border-soft-white/10 p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(240,176,208,0.35)] relative overflow-hidden";
+  "bg-white/80 dark:bg-vinyl-dark/70 backdrop-blur-md rounded-2xl border border-dark-navy/10 dark:border-soft-white/12 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(26,26,46,0.08)] dark:hover:shadow-[0_8px_30px_rgba(240,176,208,0.2)] relative overflow-hidden";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -17,16 +18,14 @@ const fadeUp = {
 };
 
 const skillCategories = [
-  { label: "User Flow & Journey", color: "bg-sakura-pink text-dark-navy" },
-  { label: "Information Architecture", color: "bg-retro-yellow text-dark-navy" },
-  { label: "Wireframe & Prototype", color: "bg-sky-cyan text-dark-navy" },
-  { label: "Figma", color: "bg-neon-magenta/20 text-dark-navy dark:text-sakura-white border border-neon-magenta/30" },
-  { label: "Photoshop & Illustrator", color: "bg-sunset-gold text-dark-navy" },
-  { label: "Design Tokens", color: "bg-mint text-dark-navy" },
-  { label: "UX Writing", color: "bg-lavender text-dark-navy" },
-  { label: "WCAG Accessibility", color: "bg-electric-blue text-soft-white" },
-  { label: "React & Next.js", color: "bg-coral-red text-soft-white" },
-  { label: "AI-assisted Prototyping", color: "bg-mint text-dark-navy" },
+  { label: "UX/UI & Design Tokens", color: "bg-sakura-pink text-dark-navy" },
+  { label: "TypeScript · React · Next.js", color: "bg-sky-cyan text-dark-navy" },
+  { label: "Python · FastAPI · Node.js", color: "bg-mint text-dark-navy" },
+  { label: "Playwright E2E & OWASP QA", color: "bg-electric-blue text-soft-white" },
+  { label: "AI Agents · MCP · Evals", color: "bg-lavender text-dark-navy" },
+  { label: "AWS Serverless · SQL", color: "bg-sunset-gold text-dark-navy" },
+  { label: "Unity 6 · C# Architecture", color: "bg-retro-yellow text-dark-navy" },
+  { label: "Figma · Usability Testing", color: "bg-neon-magenta/20 text-dark-navy dark:text-sakura-white border border-neon-magenta/30" },
 ];
 
 /* Anime sparkle shape */
@@ -50,6 +49,9 @@ function Sparkle({ size, style }: { size: number; style: React.CSSProperties }) 
 }
 
 export default function About() {
+  const { vibe } = useVibe();
+  const isRetro = vibe === "retro";
+
   return (
     <section id="about" className="relative py-24 px-6 overflow-hidden">
       {/* Comic panel divider at top */}
@@ -86,12 +88,17 @@ export default function About() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 className="font-display text-4xl md:text-5xl text-dark-navy dark:text-soft-white transition-colors duration-300">
-            <SplitText text="About Me ✦" />
-          </h2>
-          <p className="font-zen text-base text-muted-lilac mt-1 tracking-widest">
-            私について
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-magenta-deep dark:text-neon-magenta mb-2">
+            Profile &amp; Capabilities
           </p>
+          <h2 className="font-display text-4xl md:text-5xl text-dark-navy dark:text-soft-white transition-colors duration-300">
+            <SplitText text="About Me" />
+          </h2>
+          {isRetro && (
+            <p className="font-zen text-base text-muted-lilac mt-1 tracking-widest">
+              私について
+            </p>
+          )}
         </motion.div>
 
         {/* Bento Grid — 3 cards only */}
@@ -109,20 +116,22 @@ export default function About() {
             <div className="absolute inset-0 halftone-bg opacity-[0.04] pointer-events-none rounded-2xl" />
 
             <div className="flex flex-col sm:flex-row gap-5 items-start relative z-10">
-              {/* Avatar with sparkles */}
+              {/* Avatar */}
               <div className="relative shrink-0">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-lavender to-sakura-pink flex items-center justify-center text-3xl shadow-md">
-                  <span>👤</span>
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-lavender to-sakura-pink flex items-center justify-center text-2xl font-display text-dark-navy shadow-sm">
+                  <span>TP</span>
                 </div>
-                <Sparkle size={14} style={{ top: -8, right: -6, transform: "rotate(15deg)" }} />
-                <Sparkle size={10} style={{ top: 4, right: -14, transform: "rotate(-20deg)", opacity: 0.6 }} />
-                <Sparkle size={12} style={{ bottom: -4, left: -8, transform: "rotate(40deg)" }} />
-                <Sparkle size={8}  style={{ bottom: 8, right: -10, transform: "rotate(-10deg)", opacity: 0.7 }} />
+                {isRetro && (
+                  <>
+                    <Sparkle size={14} style={{ top: -8, right: -6, transform: "rotate(15deg)" }} />
+                    <Sparkle size={10} style={{ top: 4, right: -14, transform: "rotate(-20deg)", opacity: 0.6 }} />
+                  </>
+                )}
               </div>
 
               <div className="flex-1">
                 <p className="font-body text-dark-navy/90 dark:text-soft-white/90 leading-relaxed transition-colors duration-300">
-                  Third-year Information Technology student at KMITL, focused on experience design, design systems and design-to-development handoff. During my UX internship at Gumon Technology, I worked with my mentor on the UI redesign of MonsTask, wrote the UX/UI requirement document for the Business Analyst, and set up the token structure for the company&apos;s first design system. I present user flows, user journeys and phased work plans to BA and development teams, and I know enough front-end code to discuss how design tokens move from Figma into code.
+                  Third-year IT student at KMITL (Year 3 Sem 1 GPA 3.63) bridging UX/UI design systems and production engineering. At Gumon Technology, I authored 32 V1-to-V2 UX/UI requirements and a 121-token design system; across university and personal projects, I build AWS Serverless backends, AI agent workflows, Unity C# architectures, and Playwright/OWASP automated test suites.
                 </p>
 
                 {/* Manga speech bubble quote */}

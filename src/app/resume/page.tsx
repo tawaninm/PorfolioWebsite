@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "next-view-transitions";
 import { FiMapPin, FiMail, FiPhone, FiGlobe, FiDownload, FiLinkedin, FiGithub } from "react-icons/fi";
@@ -8,19 +8,40 @@ import { FiMapPin, FiMail, FiPhone, FiGlobe, FiDownload, FiLinkedin, FiGithub } 
 /* ─────────────────────────────────────────
    DATA
 ───────────────────────────────────────── */
-// Content mirrors TAWAN-OS/09_WORK/Internships/Resume/Resume_Thanatpat_Promthong_Bluebik.html
-const RESUME_PDF_URL = "/Resume_Thanatpat_Promthong_Bluebik_2Page.pdf";
-const AVAILABILITY = "Full-time internship, 5 days/week, 1 Apr – 30 Jun 2027";
+type ResumeTrack = "swe-qa" | "ai-solution" | "uxui-product";
+
+const RESUME_TRACKS: Record<
+  ResumeTrack,
+  { label: string; subtitle: string; pdfUrl: string }
+> = {
+  "swe-qa": {
+    label: "Software & QA",
+    subtitle: "Fullstack, Cloud, Playwright E2E, OWASP",
+    pdfUrl: "/resumes/Resume_Thanatpat_Promthong_SWE_QA_2027.pdf",
+  },
+  "ai-solution": {
+    label: "AI & Solution",
+    subtitle: "Agents, Context Engineering, MCP, Guardrails",
+    pdfUrl: "/resumes/Resume_Thanatpat_Promthong_AI_Solution_2027.pdf",
+  },
+  "uxui-product": {
+    label: "UX/UI & Product",
+    subtitle: "Design Systems, 121 Tokens, Research, Figma",
+    pdfUrl: "/resumes/Resume_Thanatpat_Promthong_UXUI_Product_2027.pdf",
+  },
+};
+
+const AVAILABILITY = "Full-time internship, 5 days/week, 6 Apr – 30 Jun 2027";
 
 const education = [
   {
     school: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
     degree: "Bachelor of Science in Information Technology (Third-year)",
-    module: "Module: Multimedia & Game Development",
+    module: "Module: Multimedia & Game Development · Year 3 Sem 1 GPA: 3.63 (GPAX: 2.93)",
     year: "Aug 2024 – Now",
     notes: [
-      "Relevant coursework: Human Interface Design, Web Development, Computer Graphics, Object-Oriented Programming (Java), Cloud Computing, Database Systems",
-      "Academic projects: Drive@KMITL (FastAPI/Next.js WebSocket chat), VPS-Tycoon (JavaFX OOP simulation), Synchro (ESP32 rhythm controller)",
+      "Relevant coursework: Information System Analysis & Design (A), Visual Design Fundamentals (A), Game Design (A), Human Interface Design (B+), OOP Java (B+), Computer Graphics (B+), Cloud Computing, Web Development",
+      "Academic projects: There, There, My Dear (Unity 6 C# roguelike + batch QA), Disney Lorcana PlayLab (AWS Serverless + Playwright), Drive@KMITL (FastAPI/Next.js WebSocket)",
     ],
   },
 ];
@@ -118,14 +139,15 @@ const featuredProjects = [
     tech: "Three.js, GSAP ScrollTrigger, Google Veo, HTML/CSS/JavaScript",
   },
   {
-    name: "Technical Projects — TAWAN-OS & Disney Lorcana PlayLab",
-    category: "Engineering",
+    name: "Technical Projects — TAWAN-OS, Lorcana PlayLab & There, There, My Dear",
+    category: "Engineering & QA",
     period: "2025 – Present",
     points: [
-      "TAWAN-OS: personal multi-agent AI workspace that connects CLI agents and MCP servers (including Figma) for research, documentation and verification tasks.",
-      "Disney Lorcana PlayLab: real-time multiplayer card game on AWS Serverless (WebSockets, Lambda, DynamoDB) with Playwright E2E tests that include OWASP Top 10 checks.",
+      "TAWAN-OS: personal multi-agent AI harness connecting local HTTP proxies, MCP servers (Figma, Obsidian, GitHub), and pytest secret-leak verification.",
+      "Disney Lorcana PlayLab: real-time multiplayer card game on AWS Serverless (WebSockets, Lambda, DynamoDB) with Playwright E2E tests grounded in OWASP Top 10.",
+      "There, There, My Dear (Project_IntroGame): Unity 6 C# event-driven roguelike with anti-save-scum JSON persistence, 11 build scenes, and batch-mode QA tests.",
     ],
-    tech: "Python, TypeScript, MCP, AWS Serverless, Playwright",
+    tech: "Python, TypeScript, C#, Unity 6, MCP, AWS Serverless, Playwright",
   },
 ];
 
@@ -267,15 +289,18 @@ function FadePanel({ children, delay = 0 }: { children: React.ReactNode; delay?:
    PAGE
 ───────────────────────────────────────── */
 export default function ResumePage() {
+  const [selectedTrack, setSelectedTrack] = useState<ResumeTrack>("swe-qa");
+  const activeResume = RESUME_TRACKS[selectedTrack];
+
   return (
     <main className="relative min-h-screen pt-28 pb-32 px-4 md:px-6 bg-soft-white dark:bg-dark-navy transition-colors duration-300 print:pt-6 print:pb-6 print:bg-white">
 
-      {/* Download button — Bluebik resume PDF served from /public */}
+      {/* Download button — active track ATS resume PDF */}
       <a
-        href={RESUME_PDF_URL}
+        href={activeResume.pdfUrl}
         download
-        aria-label="Download Resume (PDF)"
-        className="print:hidden fixed bottom-28 md:bottom-32 right-6 md:right-8 z-50 w-14 h-14 rounded-full bg-hot-pink flex items-center justify-center text-soft-white shadow-[0_0_24px_rgba(255,96,144,0.6)] hover:shadow-[0_0_36px_rgba(255,96,144,0.8)] hover:-translate-y-1 transition-all duration-300"
+        aria-label={`Download ${activeResume.label} Resume (PDF)`}
+        className="print:hidden fixed bottom-24 right-6 md:right-8 z-50 w-14 h-14 rounded-full bg-hot-pink flex items-center justify-center text-dark-navy shadow-[0_8px_24px_rgba(255,96,144,0.45)] hover:-translate-y-1 transition-all duration-300"
       >
         <FiDownload size={22} />
       </a>
@@ -284,23 +309,70 @@ export default function ResumePage() {
 
         {/* ── Page header ── */}
         <motion.div
-          className="text-center mb-10 print:mb-4"
+          className="text-center mb-8 print:mb-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="inline-block border-2 border-neon-magenta/50 rounded-2xl px-10 py-5 relative print:border-gray-300">
-            {["top-1 left-1", "top-1 right-1", "bottom-1 left-1", "bottom-1 right-1"].map((pos, i) => (
-              <span key={i} className={`absolute ${pos} w-2.5 h-2.5 border-t-2 border-l-2 border-neon-magenta/70 print:border-gray-400 ${i === 1 || i === 3 ? "rotate-90" : ""} ${i === 2 ? "-rotate-90" : ""} ${i === 3 ? "rotate-180" : ""}`} />
-            ))}
-            <h1 className="font-display text-5xl md:text-7xl tracking-widest text-dark-navy dark:text-soft-white print:text-black">
-              RESUME
-            </h1>
-            <p className="font-zen text-base text-muted-lilac mt-1 tracking-widest print:text-gray-500">
-              履歴書
-            </p>
-          </div>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-magenta-deep dark:text-neon-magenta mb-2 print:hidden">
+            ATS-Ready 1-Page PDF Versions · Summer 2027
+          </p>
+          <h1 className="font-display text-4xl md:text-6xl tracking-tight text-dark-navy dark:text-soft-white print:text-black">
+            RESUME &amp; TRACK CVs
+          </h1>
+          <p className="font-body text-sm text-muted-lilac mt-2 print:hidden">
+            Select a role-specific ATS resume to download or inspect the full experience record below.
+          </p>
         </motion.div>
+
+        {/* ── 3-Track ATS PDF Switcher ── */}
+        <div className="print:hidden mb-8 grid grid-cols-1 md:grid-cols-3 gap-3">
+          {(Object.entries(RESUME_TRACKS) as [ResumeTrack, (typeof RESUME_TRACKS)[ResumeTrack]][]).map(
+            ([key, item]) => {
+              const active = selectedTrack === key;
+              return (
+                <div
+                  key={key}
+                  className={`rounded-2xl border p-4 transition-all ${
+                    active
+                      ? "border-neon-magenta bg-white dark:bg-vinyl-dark shadow-md"
+                      : "border-dark-navy/10 dark:border-soft-white/12 bg-white/60 dark:bg-vinyl-dark/50"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTrack(key)}
+                    className="w-full text-left"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-base text-dark-navy dark:text-soft-white">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`font-mono text-[10px] px-2 py-0.5 rounded-full ${
+                          active
+                            ? "bg-neon-magenta text-white"
+                            : "bg-dark-navy/5 dark:bg-soft-white/10 text-muted-lilac"
+                        }`}
+                      >
+                        1-Page PDF
+                      </span>
+                    </div>
+                    <p className="font-body text-xs text-muted-lilac mt-1">{item.subtitle}</p>
+                  </button>
+                  <a
+                    href={item.pdfUrl}
+                    download
+                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-electric-blue dark:text-sky-cyan hover:underline"
+                  >
+                    <FiDownload size={12} aria-hidden="true" />
+                    <span>Download {item.label} PDF</span>
+                  </a>
+                </div>
+              );
+            },
+          )}
+        </div>
 
         {/* ── Main card ── */}
         <motion.div
@@ -343,7 +415,7 @@ export default function ResumePage() {
                 <h2 className="font-display text-3xl text-sakura-white print:text-black">THANATPAT PROMTHONG</h2>
                 <p className="font-body text-sm text-muted-lilac print:text-gray-500">ธนัทภัทร พรหมทอง</p>
                 <p className="font-body font-bold text-neon-magenta text-base mt-0.5 print:text-pink-600">
-                  Experience / UX-UI Designer · Third-year IT, KMITL
+                  Software, AI &amp; UX/UI Designer · Third-year IT, KMITL
                 </p>
               </div>
 

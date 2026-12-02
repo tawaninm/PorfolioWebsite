@@ -31,10 +31,21 @@ export interface ProjectSection {
   imageCaption?: string;
 }
 
+export type ProjectCategory = "software-qa" | "ai-systems" | "uxui-product" | "game-interactive";
+export type HiringTrack = "fullstack" | "qa" | "ai" | "uxui";
+
+export interface ProjectDecision {
+  decision: string;
+  rationale: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
-  category: "uxui" | "programming" | "ci-art" | "game" | "hackathon" | "case-competition";
+  category: ProjectCategory;
+  tracks: HiringTrack[];
+  role: string;
+  keyMetric: string;
   thumbnail: string;
   heroImage: string;
   date: string;
@@ -43,6 +54,9 @@ export interface Project {
   summary: string;
   problem: string;
   process: string;
+  architecture?: string;
+  decisions?: ProjectDecision[];
+  verification?: string[];
   phases?: ProjectPhase[];
   result?: string;
   gallery: string[];
@@ -53,13 +67,18 @@ export interface Project {
   sections?: ProjectSection[];
 }
 
-export const categoryLabels: Record<Project["category"], string> = {
-  uxui: "UX/UI",
-  programming: "Programming",
-  "ci-art": "CI Art",
-  game: "Game Dev",
-  hackathon: "Hackathon",
-  "case-competition": "Case Competition",
+export const categoryLabels: Record<ProjectCategory, string> = {
+  "software-qa": "Software & QA",
+  "ai-systems": "AI & Agents",
+  "uxui-product": "UX/UI & Product",
+  "game-interactive": "Game & Interactive",
+};
+
+export const trackLabels: Record<HiringTrack, string> = {
+  fullstack: "Fullstack / SWE",
+  qa: "QA & Testing",
+  ai: "AI Solution",
+  uxui: "UX/UI & Product",
 };
 
 const projectEntries: Project[] = [
@@ -67,7 +86,25 @@ const projectEntries: Project[] = [
     // Facts: TAWAN-OS/scratch/plan.md fact table + 09_WORK/Internships/Gumon/exports/case-study-gumon-monstask.md
     slug: "gumon-monstask",
     title: "Gumon Design System & MonsTask Redesign",
-    category: "uxui",
+    category: "uxui-product",
+    tracks: ["uxui", "fullstack"],
+    role: "UX Designer Intern · Gumon Technology",
+    keyMetric: "121 Design Tokens · 32 BA Requirements · 22 Components",
+    architecture: "4-tier Design Token structure (Brand -> Alias -> Mapped -> Responsive) mapped between Figma Variables and JSON export for frontend CSS/React consumption.",
+    decisions: [
+      {
+        decision: "Split workspace terminology between personal tasks and organization data",
+        rationale: "V1 labels like 'Gadget' and 'Start Working' caused users to mistake time tracking for employee surveillance.",
+      },
+      {
+        decision: "Adopt a 4-tier token hierarchy (Brand 68, Alias 12, Mapped 33, Responsive 8)",
+        rationale: "Decouples raw color/spacing primitives from component semantics so designers and developers share exact token names in reviews.",
+      },
+    ],
+    verification: [
+      "32 prioritized UX/UI requirements (17 P0, 11 P1, 4 P2) reviewed with BA and developers",
+      "16-page Figma file structure with 4 variable collections handed off for production V2",
+    ],
     thumbnail: "/projects/gumon-monstask/monstask-landing-hero-desktop.webp",
     // Empty hero uses the gradient fallback: the screenshot's own headline competed with the page title.
     heroImage: "",
@@ -242,7 +279,25 @@ const projectEntries: Project[] = [
   {
     slug: "lorcana-cloud-playlab",
     title: "Disney Lorcana PlayLab (AWS Serverless Real-Time Cloud TCG)",
-    category: "programming",
+    category: "software-qa",
+    tracks: ["fullstack", "qa"],
+    role: "Cloud Architect, Backend & QA Lead",
+    keyMetric: "<100ms WebSocket Sync · 3,129 Cards · OWASP & Playwright QA",
+    architecture: "React 19 client -> AWS API Gateway (WebSockets) -> AWS Lambda (Node.js/Python) -> Amazon DynamoDB Single-Table + ElastiCache, deployed via AWS SAM.",
+    decisions: [
+      {
+        decision: "Serverless API Gateway WebSockets + DynamoDB Single-Table over always-on EC2",
+        rationale: "Supports real-time two-player match relay within Free Tier budget while testing ASG failover recovery under load.",
+      },
+      {
+        decision: "Document WebSocket $connect JWT and client-reported result boundaries explicitly",
+        rationale: "Surfaces OWASP A01/A04 threat boundaries honestly during QA review instead of hiding prototype security gaps.",
+      },
+    ],
+    verification: [
+      "Playwright E2E regression suite + Vitest unit checks grounded in OWASP Top 10",
+      "Load & ASG failover verification documented via test_asg_recovery.ps1",
+    ],
     thumbnail: "/images/Project/Lorcana/landing_full.png",
     heroImage: "/images/Project/Lorcana/landing_full.png",
     date: "2026",
@@ -431,7 +486,25 @@ const projectEntries: Project[] = [
   {
     slug: "tawan-os-agent-harness",
     title: "TAWAN-OS (Agentic AI Personal Operating System & CLI Harness)",
-    category: "programming",
+    category: "ai-systems",
+    tracks: ["ai", "qa", "fullstack"],
+    role: "Systems & Agentic AI Architect",
+    keyMetric: "Multi-Proxy Routing · Pytest Secret Guardrails · MCP Bridge",
+    architecture: "Hermes / CLI clients -> Local OpenAI-compatible HTTP Proxies (:3120 agy, :3125 Claude) -> Concurrency Gate & Tool Bridge -> MCP Servers (Figma, Obsidian, GitHub) + Deterministic Verifiers.",
+    decisions: [
+      {
+        decision: "Enforce deterministic ticket verification scripts before marking tasks complete",
+        rationale: "Prevents LLM self-report hallucinations by requiring passing pytest/build exit codes.",
+      },
+      {
+        decision: "Separate Plan Folders (plan.md + tickets.md) and pre-tool secret-guard hooks",
+        rationale: "Stops context rot across multi-agent handoffs and blocks accidental secret commits across PowerShell/Bash/MCP.",
+      },
+    ],
+    verification: [
+      "Automated Pytest suite covering proxy hardening, tool bridge, and secret guard hooks",
+      "Deterministic verify_ticket.py + kb_doctor.py workspace integrity checks",
+    ],
     thumbnail: "/images/Project/TawanOS/preview-tawanos.png",
     heroImage: "/images/Project/TawanOS/preview-tawanos.png",
     date: "2026",
@@ -594,7 +667,20 @@ const projectEntries: Project[] = [
   {
     slug: "redbull-f1-verstappen",
     title: "Red Bull Racing F1 — Max Verstappen (3D Interactive Three.js Experience)",
-    category: "programming",
+    category: "game-interactive",
+    tracks: ["fullstack", "uxui"],
+    role: "Creative Front-End Developer",
+    keyMetric: "60fps WebGL Exploded View · GSAP ScrollTrigger",
+    architecture: "Three.js WebGL scene with scroll-driven GSAP ScrollTrigger camera rigging and custom dark-mode design tokens.",
+    decisions: [
+      {
+        decision: "Bind 3D exploded-view progression to ScrollTrigger scrub",
+        rationale: "Gives users direct mechanical control over assembly inspection without jarring camera cuts.",
+      },
+    ],
+    verification: [
+      "Verified smooth frame pacing across desktop viewports and scroll checkpoints",
+    ],
     thumbnail: "/images/Project/RedBull-F1/1.png",
     heroImage: "/images/Project/RedBull-F1/1.png",
     date: "2026",
@@ -764,7 +850,21 @@ const projectEntries: Project[] = [
   {
     slug: "hybricareer-ai",
     title: "HybriCareer AI (BridgeAI) — Generation Thailand Hackathon 2026",
-    category: "hackathon",
+    category: "ai-systems",
+    tracks: ["ai", "uxui"],
+    role: "Product Researcher & AI Prototype Builder",
+    keyMetric: "Top 10 Finalist Nationwide · 7 Interviews · Skill-Proof Radar",
+    architecture: "Dual-persona React/TypeScript web prototype combining NSO labor insights, Gemini prompt workflows, and an evidence-backed Skill-Proof Radar.",
+    decisions: [
+      {
+        decision: "Dual-view toggle between Candidate portfolio proof and HR evaluation lens",
+        rationale: "Addresses both sides of the ATS keyword bottleneck uncovered in 5 career-switcher and 2 HR manager interviews.",
+      },
+    ],
+    verification: [
+      "Selected Top 10 Finalist Proposal (5th Reserve) at Generation Thailand Hackathon 2026",
+      "Grounded in National Statistical Office Q1/2569 youth unemployment dataset (34%)",
+    ],
     thumbnail: "/images/Project/HybriCareer/slides/1.png",
     heroImage: "/images/Project/HybriCareer/slides/1.png",
     date: "2026",
@@ -959,7 +1059,20 @@ const projectEntries: Project[] = [
   {
     slug: "nose-tea-case-competition",
     title: "NOSE TEA 'Sip to Scale' — Nosey's 45° Green Mustache DIY Studio (Business Case Competition 2026)",
-    category: "case-competition",
+    category: "uxui-product",
+    tracks: ["uxui"],
+    role: "O2O Journey & Service Experience Designer",
+    keyMetric: "15,000+ Projected LINE OA Members · 55% GP · Break-even Week 3",
+    architecture: "O2O Service Blueprint connecting Booku POS, Smart e-Queue, LINE OA paperless receipt, and physical DIY Photo Studio touchpoints.",
+    decisions: [
+      {
+        decision: "Convert queue wait time into an interactive 45-degree stencil ritual via e-Queue",
+        rationale: "Solves store queue bottlenecks while driving organic UGC within the 500,000 THB celebrity-free constraint.",
+      },
+    ],
+    verification: [
+      "20-slide business case + financial break-even model (7,576 cups, ROI 260%)",
+    ],
     thumbnail: "/images/Project/NoseTea/Banner.jpg",
     heroImage: "/images/Project/NoseTea/1.png",
     date: "2026",
@@ -1155,7 +1268,20 @@ const projectEntries: Project[] = [
   {
     slug: "chao-dom",
     title: "Chao-dom (EasyDom — iOS Dorm Matching)",
-    category: "uxui",
+    category: "uxui-product",
+    tracks: ["uxui"],
+    role: "Lead UX Researcher & Figma System Designer",
+    keyMetric: "25+ HIG Components · 15+ Usability Insights · 10+ iOS Views",
+    architecture: "5-phase Human Interface Design workflow: Data Gathering -> User Interviews -> Experience Map -> Apple HIG Component System -> Think-Aloud Usability Evaluation.",
+    decisions: [
+      {
+        decision: "Prioritize real-time vacancy status and verified landlord contacts over map pins alone",
+        rationale: "Student interviews showed wasted physical trips caused by stale Facebook/RentHub room availability.",
+      },
+    ],
+    verification: [
+      "Guerilla Think-Aloud usability testing with 3 target freshmen uncovering 15+ concrete fixes",
+    ],
     thumbnail: "/images/Project/Chaodom/Preview.chaodom.png",
     heroImage: "/images/Project/Chaodom/Preview.chaodom.png",
     date: "2026",
@@ -1357,7 +1483,20 @@ const projectEntries: Project[] = [
   {
     slug: "polygon-mesh",
     title: "Multimedia Learning Polygon Mesh",
-    category: "uxui",
+    category: "uxui-product",
+    tracks: ["uxui"],
+    role: "Interactive Media & UI Designer",
+    keyMetric: "2D-to-3D Interactive Geometry Modules + Jigsaw Practice",
+    architecture: "Interactive Figma prototype combining state-driven hover exploration and draggable polygon jigsaw reinforcement.",
+    decisions: [
+      {
+        decision: "Pair visual vertex/edge/face breakdown with a hands-on jigsaw assembly task",
+        rationale: "Turns abstract 3D mesh topology into concrete spatial manipulation for learners.",
+      },
+    ],
+    verification: [
+      "Verified interactive prototype flow and hover/drag state transitions across all topic screens",
+    ],
     thumbnail: "/images/Project/Multimedia Learning Polygon Mesh/44.png",
     heroImage: "/images/Project/Multimedia Learning Polygon Mesh/44.png",
     date: "2025",
@@ -1515,7 +1654,20 @@ const projectEntries: Project[] = [
   {
     slug: "vps-tycoon",
     title: "VPS-Tycoon",
-    category: "programming",
+    category: "software-qa",
+    tracks: ["fullstack"],
+    role: "OOP Systems & UI Developer",
+    keyMetric: "JavaFX Multi-System Simulation · Save/Load & Event Engine",
+    architecture: "Object-oriented JavaFX simulation modeling company state, server racks, VM allocation, client messenger requests, and time-driven events.",
+    decisions: [
+      {
+        decision: "Separate simulation time ticks and event queues from JavaFX view controllers",
+        rationale: "Keeps complex resource dependencies (rack, VM specs, rating) maintainable across team branches.",
+      },
+    ],
+    verification: [
+      "Verified end-to-end save/load persistence and multi-event progression in JavaFX builds",
+    ],
     thumbnail: "/images/Project/VPS-Tycoon/preview-gallery.png",
     heroImage: "/images/Project/VPS-Tycoon/preview-gallery.png",
     date: "2025",
@@ -1703,7 +1855,20 @@ const projectEntries: Project[] = [
   {
     slug: "drive-kmitl",
     title: "Drive@KMITL",
-    category: "programming",
+    category: "software-qa",
+    tracks: ["fullstack"],
+    role: "Full-Stack WebSocket Developer",
+    keyMetric: "Real-Time FastAPI + Next.js Room Matching & Countdown Sync",
+    architecture: "Next.js + Tailwind CSS frontend connected via WebSockets to a FastAPI Python backend managing room capacity, vehicle roles, and countdown transitions.",
+    decisions: [
+      {
+        decision: "Enforce room capacity and countdown transitions on the FastAPI WebSocket server",
+        rationale: "Prevents race conditions when multiple passengers join or leave the same campus vehicle room.",
+      },
+    ],
+    verification: [
+      "Tested real-time multi-client WebSocket room matching, role split (Driver/Passenger), and countdown sync",
+    ],
     thumbnail: "/images/Project/Drive@KMITL/preview-gallery.png",
     heroImage: "/images/Project/Drive@KMITL/preview-gallery.png",
     date: "2024",
@@ -1839,7 +2004,20 @@ const projectEntries: Project[] = [
   {
     slug: "synchro",
     title: "Synchro",
-    category: "programming",
+    category: "software-qa",
+    tracks: ["fullstack", "uxui"],
+    role: "Embedded Hardware & Web Integration Developer",
+    keyMetric: "ESP32 Physical Controller + Web Telemetry & Song Selector",
+    architecture: "ESP32 (TFT_eSPI, SD, WiFi WebServer) hardware controller synchronized with a browser-based song selector and score telemetry UI.",
+    decisions: [
+      {
+        decision: "Offload song selection and session summary UI to a local WebServer interface",
+        rationale: "Overcomes small TFT screen ergonomics while keeping low-latency button input on the ESP32.",
+      },
+    ],
+    verification: [
+      "Verified hardware button timing, SD audio/chart loading, and WiFi web sync on physical ESP32 build",
+    ],
     thumbnail: "/images/Project/Synchro/preview-gallery.png",
     heroImage: "/images/Project/Synchro/preview-gallery.png",
     date: "2025",
@@ -2016,7 +2194,20 @@ const projectEntries: Project[] = [
   {
     slug: "detect-cheat",
     title: "สืบ-ล่า-โกง (DETEC-CHEAT)",
-    category: "game",
+    category: "game-interactive",
+    tracks: ["uxui"],
+    role: "Game Designer & Illustrator (NSC 24 Finalist)",
+    keyMetric: "NSC 24 National Finalist · Cyber-Fraud Scenario Learning",
+    architecture: "Unity 2D chat-based Visual Novel branching narrative grounded in Thailand Computer Crime Act B.E. 2560.",
+    decisions: [
+      {
+        decision: "Model scenarios after real chat-scam patterns instead of static legal quizzes",
+        rationale: "Improves player recognition of social engineering cues before financial loss occurs.",
+      },
+    ],
+    verification: [
+      "Selected as National Finalist at National Software Contest (NSC 24, 2022)",
+    ],
     thumbnail: "/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/previewDetectcheat.png",
     heroImage: "/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/previewDetectcheat.png",
     date: "2022",
@@ -2154,7 +2345,20 @@ const projectEntries: Project[] = [
   {
     slug: "criminal-mind",
     title: "ห้วงลึกภายในจิตใจ (Criminal Minds)",
-    category: "game",
+    category: "game-interactive",
+    tracks: ["uxui"],
+    role: "Systems Developer & Narrative Support (NSC 25)",
+    keyMetric: "3 Forensic Mini-Games · 3 Evidence-Driven Endings",
+    architecture: "Unity C# investigation mechanics combining fingerprint matching, serology lab diagnostics, micro-expression interviews, and evidence correlation.",
+    decisions: [
+      {
+        decision: "Calculate court verdicts strictly from objective forensic evidence collected",
+        rationale: "Demonstrates due-process and presumption-of-innocence principles through player consequences.",
+      },
+    ],
+    verification: [
+      "Second Round Qualifier in National Software Contest (NSC 25, code 25p21e0082)",
+    ],
     thumbnail: "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/preview-gallery.png",
     heroImage: "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/preview-gallery.png",
     date: "2023",
@@ -2290,13 +2494,133 @@ const projectEntries: Project[] = [
       "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/36.png",
       "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/37.png",
     ],
-  }
+  },
+  {
+    slug: "there-there-my-dear",
+    title: "ขวัญเอ้ย ขวัญมา (There, There, My Dear)",
+    category: "game-interactive",
+    tracks: ["fullstack", "qa", "uxui"],
+    role: "Game Systems Architect, Save/Flow & QA Engineer",
+    keyMetric: "11 Scenes · 42 Cards · Event-Driven C# · Batch-Mode QA",
+    architecture: "Unity 6 (6000.3.19f1 URP) decoupled across 6 C# namespaces (GameFlow, CardEngine, MapEngine, EventEngine, ShopEngine, EditorTools) coordinated via GameFlowManager and C# events, with RunState.Current as single source of truth.",
+    decisions: [
+      {
+        decision: "Enforce event-driven C# hooks and RunState.Current single source of truth",
+        rationale: "Prevents tight coupling across 11 build scenes and keeps combat, shop, rest, and map states synchronized without polling.",
+      },
+      {
+        decision: "Persist shop stock, randomized rewards, and Meru rest usage to JSON immediately",
+        rationale: "Eliminates save-scumming exploits on exit/reload, verified by automated SaveExploitTests.",
+      },
+      {
+        decision: "Build all scenes and assets via deterministic Editor SetupTools (-executeMethod)",
+        rationale: "Avoids hand-editing fragile Unity YAML and enables reproducible headless CI compilation and smoke testing.",
+      },
+    ],
+    verification: [
+      "AutomatedCombatFlowTest & AutomatedRunFlowTest batch-mode smoke runs across New Game -> Story -> Map -> Boss -> Victory/Defeat",
+      "NUnit EditMode tests (EndTurnButtonTests, KeywordGlossaryTests, VictoryAndMapVisualTests, SettingsTests, SaveExploitTests)",
+      "Player accessibility settings supporting Reduce Motion, adjustable text speed (0.5x to instant), and Thai SDF glyph baking checks",
+    ],
+    thumbnail: "/projects/there-there-my-dear/play_07_combat_board.jpg",
+    heroImage: "/projects/there-there-my-dear/play_01_mainmenu.jpg",
+    date: "2026",
+    tags: ["Unity 6", "C# Event Architecture", "Deck-Building Roguelike", "Automated QA", "Reduce Motion A11y", "KMITL IT"],
+    techStack: ["Unity 6 (6000.3.19f1 URP)", "C#", "ScriptableObjects", "Newtonsoft JSON", "NUnit EditMode", "Unity Batch-Mode CLI", "AudioMixer"],
+    summary:
+      "Thai-horror deck-building roguelike developed in Unity 6 for KMITL's Introduction to Game Design and Development course. Combines white-magic Merit (กุศล) and black-magic Corruption (มลทิน) card dual-resource combat with Thai cultural locations (เมรุ, วัด, ศาลตายาย, กองของเซ่น), backed by modular C# event architecture, anti-save-scum JSON persistence, and automated batch-mode QA suites.",
+    problem:
+      "Multi-scene roguelike games quickly suffer from state drift, save-scumming exploits, broken scene references, and inaccessible text/motion effects when teams edit Unity scenes manually without automated verification.",
+    process:
+      "Designed decoupled C# namespaces (GameFlow, CardEngine, MapEngine, EventEngine, ShopEngine) -> centralized RunState.Current JSON persistence -> built deterministic Editor SetupTools callable via CLI -executeMethod -> implemented accessibility settings (Reduce Motion, text speed, audio mixer dB mapping) -> verified full run loops with Play Mode smoke tests and NUnit EditMode tests.",
+    result:
+      "Delivered: 11-scene playable Windows build featuring 42 ScriptableObject cards, multi-phase boss encounter, Visual Novel intro/ending engine, and deterministic scene setup tools.\nEngineering Quality: Full combat and run smoke automation, anti-save-scum test coverage, and baked Thai SDF font atlases.",
+    highlights: [
+      { label: "Build Scenes", value: "11", detail: "MainMenu to Victory & Ending" },
+      { label: "Card Catalog", value: "42", detail: "ScriptableObjects (Merit & Corruption)" },
+      { label: "Namespaces", value: "6+", detail: "Decoupled C# Event Bus" },
+      { label: "QA Automation", value: "Batch + NUnit", detail: "Combat, Run & Save-Exploit Tests" },
+    ],
+    sections: [
+      {
+        badge: "00 ARCHITECTURE",
+        title: "Decoupled C# Event Architecture & Single Source of Truth",
+        subtitle: "6 runtime namespaces coordinated by GameFlowManager across 11 Unity scenes",
+        content:
+          "Instead of polling or tightly coupling UI buttons to combat math, every system publishes C# events (CombatManager.OnCombatEnded, OnMeritChanged, OnCorruptionChanged, MapManager.OnNodeEntered). GameFlowManager bootstraps before the first scene load and subscribes cleanly on every scene transition, while RunState.Current owns Khwan (HP), deck card IDs, incense currency, and resume checkpoints.",
+        image: "/projects/there-there-my-dear/editor_07_combat.png",
+        imageCaption: "Unity Editor Combat Scene hierarchy and inspector setup for decoupled managers",
+        type: "cards",
+        items: [
+          {
+            tag: "STATE",
+            title: "RunState & Anti-Save-Scum",
+            metrics: "run_save.json",
+            description: "Writes shop stock, rolled reward cards, and Meru upgrade usage immediately on every state change so reloading cannot re-roll RNG.",
+          },
+          {
+            tag: "COMBAT",
+            title: "Merit vs. Corruption Engine",
+            metrics: "42 Cards",
+            description: "Balances White School (Merit up to 6) and Black School (Corruption backfire risk) cards through EffectResolver and EnemyStateMachine.",
+          },
+          {
+            tag: "TOOLING",
+            title: "Scripted Scene SetupTools",
+            metrics: "-executeMethod",
+            description: "Rebuilds MainMenu, Meru, Reward, Event, and Shop scenes via C# editor scripts rather than hand-editing brittle YAML files.",
+          },
+        ],
+      },
+      {
+        badge: "01 GAMEPLAY LOOP",
+        title: "Cultural Roguelike Loop: Story, Map Nodes & Boss Phases",
+        subtitle: "Thai horror atmosphere translated into tactical node decisions",
+        content:
+          "Players begin with a 10-page Visual Novel sequence (including a playable tutorial fight on page 5), then navigate a branching procedural map across Minor Enemies, Event nodes (หมอกดำ), Offering treasures (กองของเซ่น), Shop (ศาลตายาย), Meru card upgrades, Temple healing (วัด), and a two-phase Boss encounter.",
+        image: "/projects/there-there-my-dear/play_05_map.jpg",
+        imageCaption: "Branching procedural map with Thai horror node locations",
+        type: "grid",
+        items: [
+          {
+            tag: "COMBAT",
+            title: "3D Card Board & Keyword Glossary",
+            description: "Clear visual feedback for blocked cards, turn banners, and inspectable card book collection across runs.",
+          },
+          {
+            tag: "PROGRESSION",
+            title: "Meru, Temple & Spirit Shop",
+            description: "Meaningful trade-offs between upgrading cards at Meru, healing at Temple (+5 max Khwan when full), or buying blessings with incense.",
+          },
+        ],
+      },
+      {
+        badge: "02 QUALITY & A11Y",
+        title: "Automated Batch-Mode QA & Player Accessibility",
+        subtitle: "CLI-runnable verification and player comfort controls",
+        content:
+          "Verified game stability through headless Unity CLI batch-mode smoke tests (AutomatedCombatFlowTest, AutomatedRunFlowTest) alongside NUnit EditMode suites covering settings persistence, keyword glossaries, end-turn states, and save-exploit prevention. Settings include Reduce Motion, 4 text speed presets (0.5x to instant), logarithmic AudioMixer dB controls, and display-change countdown confirmation.",
+        image: "/projects/there-there-my-dear/play_14_boss.jpg",
+        imageCaption: "Boss encounter verified in 1920x1080 automated Play Mode smoke run",
+        type: "callout",
+      },
+    ],
+    gallery: [
+      "/projects/there-there-my-dear/play_01_mainmenu.jpg",
+      "/projects/there-there-my-dear/play_05_map.jpg",
+      "/projects/there-there-my-dear/play_07_combat_board.jpg",
+      "/projects/there-there-my-dear/play_08_meru.jpg",
+      "/projects/there-there-my-dear/play_10_shop.jpg",
+      "/projects/there-there-my-dear/play_14_boss.jpg",
+      "/projects/there-there-my-dear/play_15_victory_1.jpg",
+      "/projects/there-there-my-dear/play_16_cardbook.jpg",
+      "/projects/there-there-my-dear/editor_07_combat.png",
+    ],
+  },
 ];
 
-/* Display order for an Experience Designer application: UX first, then
-   hackathon / case work, then programming, then game and art.
-   Array.prototype.sort is stable, so entries keep their order inside a category. */
-const categoryOrder: Project["category"][] = ["uxui", "hackathon", "case-competition", "programming", "game", "ci-art"];
+/* Display order: UX/UI & Product -> Software & QA -> AI & Agents -> Game & Interactive */
+const categoryOrder: ProjectCategory[] = ["uxui-product", "software-qa", "ai-systems", "game-interactive"];
 
 export const projects: Project[] = [...projectEntries].sort(
   (a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category),

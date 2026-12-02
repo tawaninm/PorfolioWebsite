@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import gsap from "gsap";
@@ -10,15 +10,10 @@ import { projects, categoryLabels } from "@/data/projects";
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORY_STYLE: Record<string, string> = {
-  "ux/ui": "bg-sakura-pink text-deep-purple",
-  uxui: "bg-sakura-pink text-deep-purple",
-  programming: "bg-electric-blue text-white",
-  "game dev": "bg-hot-pink text-white",
-  game: "bg-hot-pink text-white",
-  "ci art": "bg-retro-yellow text-deep-navy",
-  "ci-art": "bg-retro-yellow text-deep-navy",
-  hackathon: "bg-neon-teal text-deep-navy",
-  "case-competition": "bg-coral-red text-white",
+  "uxui-product": "bg-sakura-pink text-deep-purple",
+  "software-qa": "bg-electric-blue text-white",
+  "ai-systems": "bg-neon-teal text-dark-navy",
+  "game-interactive": "bg-retro-yellow text-dark-navy",
 };
 
 /**
@@ -26,18 +21,24 @@ const CATEGORY_STYLE: Record<string, string> = {
  * The section pins while the project cards glide horizontally.
  * Falls back to a plain grid under prefers-reduced-motion.
  */
+function subscribeReducedMotion(cb: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export default function HorizontalProjects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const reduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
 
   useEffect(() => {
     if (reduced) return;

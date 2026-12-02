@@ -9,9 +9,13 @@
    muted-lilac: #65557F on light (5.5:1) / #B0A0C8 on dark (6.2:1) — WCAG AA both ways. */
 :root {
   --cl-muted-lilac: #65557F;
+  --cl-studio-surface: #FFFFFF;
+  --cl-studio-border: rgba(26, 26, 46, 0.12);
 }
 .dark {
   --cl-muted-lilac: #B0A0C8;
+  --cl-studio-surface: rgba(28, 28, 46, 0.72);
+  --cl-studio-border: rgba(244, 236, 228, 0.12);
 }
 
 @theme inline {
@@ -117,6 +121,7 @@ html {
   /* scroll-behavior is handled by Lenis — do NOT add scroll-behavior: smooth here */
   max-width: 100%;
   overflow-x: clip;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -190,12 +195,18 @@ body {
   animation: comic-shake 0.3s ease infinite;
 }
 
-/* ── Global primary button comic-shake on hover ── */
-button[class*="bg-hot-pink"]:hover,
-button[class*="bg-neon-magenta"]:hover,
-a[class*="bg-hot-pink"]:hover,
-a[class*="bg-neon-magenta"]:hover {
+/* ── Retro mode only: primary button comic-shake on hover ── */
+html[data-vibe="retro"] button[class*="bg-hot-pink"]:hover,
+html[data-vibe="retro"] button[class*="bg-neon-magenta"]:hover,
+html[data-vibe="retro"] a[class*="bg-hot-pink"]:hover,
+html[data-vibe="retro"] a[class*="bg-neon-magenta"]:hover {
   animation: comic-shake 0.3s ease infinite;
+}
+
+/* ── Studio mode: clean subtle elevation instead of comic shake ── */
+html[data-vibe="studio"] .hover-comic-shake:hover {
+  animation: none;
+  transform: translateY(-2px);
 }
 
 /* ── Accent surfaces use deep-navy text for WCAG AA contrast ──

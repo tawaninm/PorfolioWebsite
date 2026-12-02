@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { miniWorks, MiniWorkCard } from "@/components/MiniWorkPreview";
 import TiltCard from "@/components/TiltCard";
+import { useVibe } from "@/components/VibeProvider";
 
 const filters = [
   { key: "all",     label: "All" },
@@ -54,6 +55,8 @@ function Starburst({ size, className }: { size: number; className?: string }) {
 
 export default function MiniWorkPage() {
   const [active, setActive] = useState<FilterKey>("all");
+  const { vibe } = useVibe();
+  const isRetro = vibe === "retro";
 
   const filtered =
     active === "all" ? miniWorks : miniWorks.filter((w) => w.type === active);
@@ -61,9 +64,13 @@ export default function MiniWorkPage() {
   return (
     <main className="relative min-h-screen pt-28 pb-24 px-6 overflow-hidden bg-soft-white dark:bg-dark-navy transition-colors duration-300">
 
-      <Starburst size={80}  className="top-20 right-[6%] opacity-70 rotate-12" />
-      <Starburst size={55}  className="top-[38%] left-[3%] opacity-50 -rotate-6" />
-      <Starburst size={65}  className="bottom-40 right-[12%] opacity-60 rotate-3" />
+      {isRetro && (
+        <>
+          <Starburst size={80}  className="top-20 right-[6%] opacity-70 rotate-12" />
+          <Starburst size={55}  className="top-[38%] left-[3%] opacity-50 -rotate-6" />
+          <Starburst size={65}  className="bottom-40 right-[12%] opacity-60 rotate-3" />
+        </>
+      )}
 
       <motion.div className="absolute top-32 left-[8%] w-40 h-40 rounded-full bg-hot-pink/10 blur-3xl pointer-events-none"
         animate={{ y: [0, -14, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} />

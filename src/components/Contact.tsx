@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { useVibe } from "./VibeProvider";
 
 /* ---- Fade-in wrapper ---- */
 function FadeSection({
@@ -80,16 +81,19 @@ const petals = [
 ];
 
 export default function Contact() {
+  const { vibe } = useVibe();
+  const isRetro = vibe === "retro";
+
   return (
     <section
       id="contact"
       className="relative py-24 px-6 overflow-hidden gradient-contact"
     >
       {/* Halftone overlay */}
-      <div className="halftone-bg absolute inset-0 pointer-events-none" style={{ opacity: 0.04 }} />
+      <div className="halftone-bg absolute inset-0 pointer-events-none" style={{ opacity: isRetro ? 0.04 : 0.02 }} />
 
-      {/* CSS sakura petals */}
-      {petals.map((p, i) => (
+      {/* CSS sakura petals (Retro mode only) */}
+      {isRetro && petals.map((p, i) => (
         <SakuraPetal key={i} size={p.size} style={p.style as React.CSSProperties} />
       ))}
 
@@ -154,8 +158,8 @@ export default function Contact() {
             />
           </div>
 
-          <p className="font-body text-soft-white/70 text-lg max-w-md mx-auto lg:mx-0 mb-10 leading-relaxed">
-            Whether you have a wild idea, need a fresh redesign, or just want to chat about retro aesthetics, my inbox is always open.
+          <p className="font-body text-soft-white/80 text-lg max-w-md mx-auto lg:mx-0 mb-10 leading-relaxed">
+            Open for Summer 2027 internships (6 Apr – 30 Jun 2027) across Fullstack, QA Automation, AI Solution, and UX/UI Product Design.
           </p>
 
           {/* Social Links */}
@@ -177,16 +181,18 @@ export default function Contact() {
             }}
           />
 
-          <div className="relative border-2 border-vinyl-dark dark:border-lilac-bright/50 p-8 md:p-10 rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transform rotate-1 hover:rotate-0 transition-all duration-500 bg-vinyl-dark/90 backdrop-blur-xl">
-            {/* Postmark / Stamp */}
-            <div className="absolute top-4 right-4 md:top-6 md:right-6 opacity-40 pointer-events-none select-none flex flex-col items-center">
-              <div className="w-12 h-16 border-2 border-dashed border-muted-lilac/50 rounded flex items-center justify-center p-1">
-                <span className="text-[10px] uppercase font-bold text-center text-lilac-bright/70 leading-tight">Place<br />Stamp<br />Here</span>
+          <div className={`relative border border-soft-white/15 dark:border-lilac-bright/30 p-8 md:p-10 rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 bg-vinyl-dark/90 backdrop-blur-xl ${isRetro ? "transform rotate-1 hover:rotate-0" : ""}`}>
+            {/* Postmark / Stamp (Retro mode only) */}
+            {isRetro && (
+              <div className="absolute top-4 right-4 md:top-6 md:right-6 opacity-40 pointer-events-none select-none flex flex-col items-center">
+                <div className="w-12 h-16 border-2 border-dashed border-muted-lilac/50 rounded flex items-center justify-center p-1">
+                  <span className="text-[10px] uppercase font-bold text-center text-lilac-bright/70 leading-tight">Place<br />Stamp<br />Here</span>
+                </div>
+                <div className="mt-2 w-16 h-16 border-4 border-double border-neon-magenta/30 rounded-full flex items-center justify-center rotate-[-15deg]">
+                  <span className="text-[10px] font-bold text-neon-magenta/40 uppercase whitespace-nowrap">City Pop Mail</span>
+                </div>
               </div>
-              <div className="mt-2 w-16 h-16 border-4 border-double border-neon-magenta/30 rounded-full flex items-center justify-center rotate-[-15deg]">
-                <span className="text-[10px] font-bold text-neon-magenta/40 uppercase whitespace-nowrap">City Pop Mail</span>
-              </div>
-            </div>
+            )}
 
             <form
               className="flex flex-col gap-5 mt-4 md:mt-0 relative z-10"
@@ -237,12 +243,12 @@ export default function Contact() {
               <div className="flex items-center gap-3 mt-2">
                 <button
                   type="submit"
-                  className="hover-comic-shake flex-1 py-3.5 bg-neon-magenta text-soft-white font-body font-bold text-lg rounded-full shadow-lg transition-shadow duration-300 hover:shadow-[0_0_30px_rgba(255,45,120,0.6)] focus:outline-none focus:ring-4 focus:ring-neon-magenta/30 flex items-center justify-center gap-2"
+                  className="hover-comic-shake flex-1 py-3.5 bg-neon-magenta text-white font-body font-bold text-base md:text-lg rounded-full shadow-lg transition-all duration-300 hover:shadow-[0_0_24px_rgba(255,45,120,0.5)] focus:outline-none focus:ring-4 focus:ring-neon-magenta/30 flex items-center justify-center gap-2"
                 >
                   Send Message
-                  <span className="text-xl leading-none mb-[2px]">✉</span>
+                  <span className="text-lg leading-none">→</span>
                 </button>
-                <MangaFace />
+                {isRetro && <MangaFace />}
               </div>
             </form>
           </div>

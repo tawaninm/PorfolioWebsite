@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import { Link } from "next-view-transitions";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { FiSun, FiMoon } from "react-icons/fi";
+import { FiSun, FiMoon, FiSearch, FiSliders } from "react-icons/fi";
 import MusicPlayer from "./MusicPlayer";
+import { useVibe } from "./VibeProvider";
 
 const navLinks = [
   { label: "Home",       href: "/" },
@@ -41,12 +42,15 @@ function SakuraPetal({ className }: { className?: string }) {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("/");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const { theme, setTheme } = useTheme();
+  const { vibe, toggleVibe } = useVibe();
   const pathname = usePathname();
-
-  useEffect(() => setMounted(true), []);
+  const activeSection = resolveActiveFromPath(pathname) ?? "/";
 
   /* Hide on scroll-down, reveal on scroll-up */
   const { scrollY } = useScroll();
@@ -54,25 +58,6 @@ export default function Navbar() {
     const prev = scrollY.getPrevious() ?? 0;
     setHidden(latest > prev && latest > 150);
   });
-
-  /* Track active link */
-  useEffect(() => {
-    const fromPath = resolveActiveFromPath(pathname);
-    if (fromPath) {
-      setActiveSection(fromPath);
-      return;
-    }
-
-    // Home page — track by scroll
-    const handleScroll = () => {
-      if (pathname !== "/") return;
-      setActiveSection("/");
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
 
   const isDark = theme === "dark";
 
@@ -129,10 +114,42 @@ export default function Navbar() {
           </ul>
 
           {/* Right controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
 
-            {/* Music Player */}
-            <MusicPlayer />
+            {/* Quick Command Palette button */}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+              aria-label="Open quick navigation (Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-lilac-bright/40 bg-soft-white/5 text-soft-white/80 hover:text-soft-white hover:border-neon-magenta/60 font-mono text-xs transition-colors"
+            >
+              <FiSearch size={13} aria-hidden="true" />
+              <span>Quick Find</span>
+              <kbd className="hidden lg:inline-block px-1.5 py-0.5 rounded bg-soft-white/10 text-[10px] text-lilac-bright">
+                Ctrl K
+              </kbd>
+            </button>
+
+            {/* Studio / Retro vibe toggle */}
+            {mounted && (
+              <button
+                type="button"
+                onClick={toggleVibe}
+                aria-label={`Switch visual mode (currently ${vibe})`}
+                title={vibe === "studio" ? "Studio mode (clean). Click for City Pop Retro effects." : "City Pop Retro mode. Click for clean Studio mode."}
+                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-mono text-[11px] font-medium transition-colors ${
+                  vibe === "retro"
+                    ? "border-neon-magenta/70 bg-neon-magenta/20 text-sakura-white"
+                    : "border-lilac-bright/40 bg-soft-white/5 text-soft-white/80 hover:border-electric-blue/60"
+                }`}
+              >
+                <FiSliders size={12} aria-hidden="true" />
+                <span>{vibe === "retro" ? "Retro" : "Studio"}</span>
+              </button>
+            )}
+
+            {/* Music Player — shown in Retro mode */}
+            {vibe === "retro" && <MusicPlayer />}
 
             {/* Theme Toggle */}
             {mounted && (

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { activities, typeBadge, typeLabel } from "@/data/activities";
 import type { Activity, ActivityType } from "@/data/activities";
+import { useVibe } from "@/components/VibeProvider";
 
 /* ─────────────────────────────────────────
    FILTER CONFIG
@@ -67,25 +68,28 @@ function Starburst({ size, className }: { size: number; className?: string }) {
 /* ─────────────────────────────────────────
    ACTIVITY CARD
 ───────────────────────────────────────── */
-function ActivityCard({ activity, index }: { activity: Activity; index: number }) {
-  const rotationClass =
-    index % 3 === 0 ? "rotate-[-2deg]" :
-    index % 3 === 1 ? "rotate-[1deg]" :
-    "rotate-[2deg]";
+function ActivityCard({ activity, index, isRetro }: { activity: Activity; index: number; isRetro: boolean }) {
+  const rotationClass = isRetro
+    ? index % 3 === 0
+      ? "rotate-[-2deg]"
+      : index % 3 === 1
+        ? "rotate-[1deg]"
+        : "rotate-[2deg]"
+    : "";
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      initial={{ opacity: 0, y: 30, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className={`group ${rotationClass} hover:rotate-0 hover:-translate-y-2 transition-all duration-300 cursor-default`}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className={`group ${rotationClass} hover:rotate-0 hover:-translate-y-1.5 transition-all duration-300 cursor-default`}
       style={{ willChange: "transform" }}
     >
-      {/* Polaroid frame */}
-      <div className="bg-soft-white dark:bg-vinyl-dark/90 p-3 rounded-lg shadow-lg hover:shadow-[0_12px_32px_rgba(255,45,120,0.25)] transition-shadow duration-300">
+      {/* Frame */}
+      <div className="bg-white/85 dark:bg-vinyl-dark/90 border border-dark-navy/10 dark:border-soft-white/10 p-3 rounded-xl shadow-sm hover:shadow-[0_12px_32px_rgba(255,45,120,0.18)] transition-shadow duration-300">
 
         {/* Photo area */}
         <div className={`relative aspect-video rounded-md overflow-hidden bg-gradient-to-br ${activity.gradient}`}>
@@ -134,6 +138,8 @@ function ActivityCard({ activity, index }: { activity: Activity; index: number }
 ───────────────────────────────────────── */
 export default function ActivitiesPage() {
   const [active, setActive] = useState<FilterKey>("all");
+  const { vibe } = useVibe();
+  const isRetro = vibe === "retro";
 
   const filtered =
     active === "all" ? activities : activities.filter((a) => a.type === (active as ActivityType));
@@ -141,10 +147,14 @@ export default function ActivitiesPage() {
   return (
     <main className="relative min-h-screen pt-28 pb-24 px-6 overflow-hidden bg-soft-white dark:bg-dark-navy transition-colors duration-300">
 
-      {/* Decorative starbursts */}
-      <Starburst size={80}  className="top-20 right-[6%] opacity-70 rotate-12" />
-      <Starburst size={55}  className="top-[38%] left-[3%] opacity-50 -rotate-6" />
-      <Starburst size={65}  className="bottom-40 right-[12%] opacity-60 rotate-3" />
+      {/* Decorative starbursts (Retro mode only) */}
+      {isRetro && (
+        <>
+          <Starburst size={80}  className="top-20 right-[6%] opacity-70 rotate-12" />
+          <Starburst size={55}  className="top-[38%] left-[3%] opacity-50 -rotate-6" />
+          <Starburst size={65}  className="bottom-40 right-[12%] opacity-60 rotate-3" />
+        </>
+      )}
 
       {/* Floating bg blobs */}
       <motion.div className="absolute top-32 left-[8%] w-40 h-40 rounded-full bg-lavender/10 blur-3xl pointer-events-none"
@@ -214,7 +224,7 @@ export default function ActivitiesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filtered.map((activity, idx) => (
-              <ActivityCard key={activity.id} activity={activity} index={idx} />
+              <ActivityCard key={activity.id} activity={activity} index={idx} isRetro={isRetro} />
             ))}
           </AnimatePresence>
         </div>

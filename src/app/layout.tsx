@@ -6,12 +6,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import ThemeProvider from "@/components/ThemeProvider";
-import ThreeProvider from "@/components/ThreeProvider";
-import WelcomeBurst from "@/components/WelcomeBurst";
-import ScrollSpeedLines from "@/components/ScrollSpeedLines";
+import { VibeProvider } from "@/components/VibeProvider";
+import VibeGate from "@/components/VibeGate";
+import CommandPalette from "@/components/CommandPalette";
 import KonamiEasterEgg from "@/components/KonamiEasterEgg";
-import CustomCursor from "@/components/CustomCursor";
-import ChibiMascot from "@/components/ChibiMascot";
 
 /* ---- Google Fonts via next/font ----
    Thai + Latin support: Mitr (display, rounded retro) + Prompt (body).
@@ -46,9 +44,9 @@ const zenMaruGothic = Zen_Maru_Gothic({
 
 /* ---- Metadata ---- */
 export const metadata: Metadata = {
-  title: "Thanatpat Promthong | Experience / UX-UI Designer",
+  title: "Thanatpat Promthong | Software, AI & UX/UI Portfolio",
   description:
-    "Portfolio of Thanatpat Promthong, third-year IT student at KMITL: UX case studies, design systems and front-end work.",
+    "Portfolio of Thanatpat Promthong (ธนัทภัทร พรหมทอง), third-year IT student at KMITL: Fullstack & Cloud engineering, AI & QA systems, and UX/UI design systems.",
 };
 
 // Ensure proper mobile viewport so the site doesn't render as a tiny desktop page.
@@ -82,11 +80,10 @@ export default function RootLayout({
         </head>
         <body className="font-body antialiased bg-soft-white text-dark-navy dark:bg-space-navy dark:text-soft-white flex flex-col min-h-screen transition-colors duration-300">
           <ThemeProvider>
+          <VibeProvider>
           <MotionProvider>
-            <ThreeProvider />
-            <WelcomeBurst />
-            <ScrollSpeedLines />
-            {/* Neon scroll progress bar — CSS scroll-driven, zero JS */}
+            <VibeGate />
+            {/* Scroll progress bar */}
             <div
               aria-hidden="true"
               className="scroll-progress-bar fixed top-0 left-0 right-0 h-[3px] z-[80] bg-gradient-to-r from-neon-magenta via-electric-blue to-neon-teal"
@@ -96,10 +93,10 @@ export default function RootLayout({
                   {children}
                 </div>
                 <Footer />
+                <CommandPalette />
                 <KonamiEasterEgg />
-                <CustomCursor />
-                <ChibiMascot />
             </MotionProvider>
+          </VibeProvider>
           </ThemeProvider>
         </body>
       </html>
