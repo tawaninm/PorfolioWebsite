@@ -93,6 +93,21 @@ for (const path of ["/about", "/mini-work", "/activities", ...slugs.map((s) => `
   check(`${path} returns 200 with content`, page.status === 200 && text.replace(/\s+/g, " ").length > 500, `status ${page.status}`);
 }
 
+// Verify all /activities optimized images return 200 (catches non-ASCII / Next Image optimizer 400s)
+const activitiesPage = await get("/activities");
+const activityImgSrcs = [
+  ...new Set(
+    [...activitiesPage.html.matchAll(/src="([^"]*\/images\/ACTIVITIES\/[^"]+|\/_next\/image\?url=[^"]*ACTIVITIES[^"]*)"/g)].map(
+      (m) => m[1].replace(/&amp;/g, "&").replace(/&#x27;/g, "'"),
+    ),
+  ),
+];
+check("activities page renders 16 activity images", activityImgSrcs.length === 16, `found ${activityImgSrcs.length}`);
+for (const imgSrc of activityImgSrcs) {
+  const res = await fetch(`${base}${imgSrc}`);
+  check(`activity image serves 200: ${imgSrc.slice(0, 80)}`, res.status === 200, `got ${res.status}`);
+}
+
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} passed`);
 process.exit(failed ? 1 : 0);
