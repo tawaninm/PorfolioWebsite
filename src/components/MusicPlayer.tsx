@@ -5,8 +5,8 @@ import { FiVolume2, FiVolumeX } from "react-icons/fi";
 
 declare global {
   interface Window {
-    YT: { Player: new (id: string, opts: object) => YTPlayer };
-    onYouTubeIframeAPIReady: () => void;
+    YT?: { Player: new (element: string | HTMLElement, opts: object) => YTPlayer };
+    onYouTubeIframeAPIReady?: () => void;
   }
 }
 
@@ -18,17 +18,27 @@ interface YTPlayer {
 }
 
 const VIDEO_ID = "NwOvu-j_WjY";
-const PLAYER_DIV_ID = "yt-bg-music-player";
 
 export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
+  const hostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
 
   useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+
+    let disposed = false;
+
     const initPlayer = () => {
-      if (!document.getElementById(PLAYER_DIV_ID)) return;
-      playerRef.current = new window.YT.Player(PLAYER_DIV_ID, {
+      if (disposed || !hostRef.current || !window.YT?.Player) return;
+
+      hostRef.current.replaceChildren();
+      const mountEl = document.createElement("div");
+      hostRef.current.appendChild(mountEl);
+
+      playerRef.current = new window.YT.Player(mountEl, {
         videoId: VIDEO_ID,
         playerVars: {
           autoplay: 0,
@@ -43,6 +53,12 @@ export default function MusicPlayer() {
         },
         events: {
           onReady: (e: { target: YTPlayer }) => {
+            if (disposed) {
+              try {
+                e.target.destroy();
+              } catch {}
+              return;
+            }
             e.target.setVolume(22);
             setReady(true);
           },
@@ -62,8 +78,17 @@ export default function MusicPlayer() {
     }
 
     return () => {
-      playerRef.current?.destroy();
-      playerRef.current = null;
+      disposed = true;
+      if (window.onYouTubeIframeAPIReady === initPlayer) {
+        window.onYouTubeIframeAPIReady = undefined;
+      }
+      if (playerRef.current) {
+        try {
+          playerRef.current.destroy();
+        } catch {}
+        playerRef.current = null;
+      }
+      host.replaceChildren();
     };
   }, []);
 
@@ -79,23 +104,16 @@ export default function MusicPlayer() {
 
   return (
     <>
-      {/* Hidden YouTube iframe container */}
+      {/* React-owned wrapper isolating the imperatively mounted YouTube iframe */}
       <div
-        id={PLAYER_DIV_ID}
-        style={{
-          position: "fixed",
-          bottom: "-10px",
-          left: "-10px",
-          width: "1px",
-          height: "1px",
-          opacity: 0,
-          pointerEvents: "none",
-          overflow: "hidden",
-        }}
+        ref={hostRef}
+        aria-hidden="true"
+        className="fixed -bottom-2.5 -left-2.5 w-px h-px opacity-0 pointer-events-none overflow-hidden"
       />
 
       {/* Toggle button */}
       <button
+        type="button"
         onClick={toggle}
         aria-label="Background music"
         aria-pressed={playing}
