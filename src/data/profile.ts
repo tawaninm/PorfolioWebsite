@@ -123,16 +123,29 @@ export const experience: Experience[] = [
     tech: ["Roblox Studio", "Lua", "Curriculum Design", "Team Leadership"],
   },
   {
-    id: "instructor",
-    role: "Part-time Coding Instructor & Tutor",
-    company: "Code Genius EmQuartier & Login-Engineering Academy",
-    dates: "Sep 2024 – Present",
+    id: "code-genius",
+    role: "Part-time Coding Teacher",
+    company: "Code Genius, EmQuartier",
+    dates: "Feb 2026 – Present",
     summary:
-      "Teach Scratch, Python, Micro:bit and Godot to primary and high school students in Thai and English, and coach high school teams preparing National Software Contest entries and university application portfolios.",
+      "Teach group classes in computational thinking and programming to primary and secondary school students, in Thai and English.",
     achievements: [
-      "Teach students from primary to high school level, adjusting lesson pace and explanations to each student in Thai and English.",
+      "Teach computational thinking and programming to primary and secondary school students in Thai and English, adjusting pace and explanations to each student.",
     ],
-    tech: ["Scratch", "Micro:bit", "Python", "Godot Engine"],
+    tech: ["Scratch", "Micro:bit", "Python"],
+  },
+  {
+    id: "login-engineering",
+    role: "Part-time Tutor, Math, Physics & Game Development",
+    company: "Login-Engineering Academy",
+    dates: "Sep 2024 – Mar 2026",
+    summary:
+      "Taught mathematics, physics and game development with Godot to junior and senior high school students, and supervised their projects for the National Software Contest and university application portfolios.",
+    achievements: [
+      "Taught mathematics, physics and game development with Godot to junior and senior high school students.",
+      "Supervised student projects for the National Software Contest (NSC) and university application portfolios.",
+    ],
+    tech: ["Godot Engine", "Mathematics", "Physics"],
   },
   {
     id: "phoenix-next",

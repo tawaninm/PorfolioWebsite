@@ -21,7 +21,16 @@ test("facts match the Master CV", () => {
   assert.equal(dates["ta-oop"], "Nov 2025 – Present");
   assert.equal(dates.itcamp22, "Apr 29 – May 2, 2026");
   assert.equal(dates.openhouse, "Nov 28 – 29, 2025");
-  assert.equal(dates.instructor, "Sep 2024 – Present");
+  assert.equal(dates["code-genius"], "Feb 2026 – Present");
+  assert.equal(dates["login-engineering"], "Sep 2024 – Mar 2026");
+});
+
+test("the two teaching jobs are separate entries with their own subjects", () => {
+  const codeGenius = experience.find((e) => e.id === "code-genius");
+  const login = experience.find((e) => e.id === "login-engineering");
+  assert.ok(codeGenius && login);
+  assert.ok(!codeGenius.company.includes("Login") && !login.company.includes("Code Genius"));
+  assert.deepEqual(codeGenius.tech.filter((t) => login.tech.includes(t)), []);
 });
 
 test("every experience entry has what both pages render", () => {
@@ -39,7 +48,8 @@ test("no other source file hardcodes a profile fact", () => {
   assert.ok(files.length > 20, "source files were found");
   const hits = files.flatMap((f) => {
     const text = readFileSync(join(root, "src", f), "utf8");
-    return facts.filter((fact) => text.includes(fact)).map((fact) => `${f.split(sep).join("/")}: ${fact}`);
+    // "github.com/<user>/<repo>" is a project link, not the profile link.
+    return facts.filter((fact) => text.replaceAll(`${profile.github}/`, "").includes(fact)).map((fact) => `${f.split(sep).join("/")}: ${fact}`);
   });
   assert.deepEqual(hits, []);
 });
