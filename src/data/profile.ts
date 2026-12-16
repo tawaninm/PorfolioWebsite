@@ -128,11 +128,12 @@ export const experience: Experience[] = [
     company: "Code Genius, EmQuartier",
     dates: "Feb 2026 – Present",
     summary:
-      "Teach group classes in computational thinking and programming to primary and secondary school students, in Thai and English.",
+      "Teach group classes in computational thinking and programming to primary and secondary school students, in Thai and English, including Tinkercad 3D design and Roblox for children aged 6–12.",
     achievements: [
       "Teach computational thinking and programming to primary and secondary school students in Thai and English, adjusting pace and explanations to each student.",
+      "Teach Tinkercad 3D design and Roblox to children aged 6–12.",
     ],
-    tech: ["Scratch", "Micro:bit", "Python"],
+    tech: ["Scratch", "Micro:bit", "Python", "Tinkercad", "Roblox"],
   },
   {
     id: "login-engineering",
