@@ -69,6 +69,19 @@ for (const pdfPath of RESUME_PDFS) {
   check(`/resume links ${pdfPath}`, resume.html.includes(pdfPath));
 }
 
+// Old resume/CV links already shared with companies land on /resume
+for (const oldPdf of [
+  "resume.pdf",
+  "Resume_Thanatpat_Promthong.pdf",
+  "Resume_Thanatpat_Promthong_Bluebik_2Page.pdf",
+  "CV_Thanatpat_LINE_Strategy_2Page.pdf",
+  "CV_Thanatpat_LINE_Strategy_WithPhoto.pdf",
+]) {
+  const res = await fetch(`${base}/${oldPdf}`, { redirect: "manual" });
+  const location = res.headers.get("location") ?? "";
+  check(`/${oldPdf} redirects to /resume`, res.status === 308 && new URL(location || "/", base).pathname === "/resume", `${res.status} ${location}`);
+}
+
 // No outdated strings or excluded project
 for (const [name, html] of [["home", home.html], ["resume", resume.html], ["case study", caseStudy.html], ["projects", projectsPage.html]]) {
   check(`${name} has no "Second-year"`, !/Second-year/i.test(html));
