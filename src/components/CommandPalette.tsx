@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiCheck, FiCommand, FiCopy, FiFileText, FiFolder, FiSearch, FiSliders, FiX } from "react-icons/fi";
+import { profile } from "@/data/profile";
 import { projects, categoryLabels } from "@/data/projects";
 import { useVibe } from "./VibeProvider";
 
@@ -114,11 +115,11 @@ export default function CommandPalette() {
       {
         id: "util-email",
         group: "Utilities",
-        title: copied ? "Email Copied: tawaninm13@gmail.com" : "Copy Email (tawaninm13@gmail.com)",
-        subtitle: "Available 6 Apr – 30 Jun 2027",
+        title: copied ? `Email Copied: ${profile.email}` : `Copy Email (${profile.email})`,
+        subtitle: `Available ${profile.internshipWindow}`,
         onSelect: async () => {
           try {
-            await navigator.clipboard.writeText("tawaninm13@gmail.com");
+            await navigator.clipboard.writeText(profile.email);
             setCopied(true);
             setTimeout(() => setCopied(false), 1800);
           } catch {
@@ -285,7 +286,7 @@ export default function CommandPalette() {
             {/* Footer hint */}
             <div className="px-4 py-2.5 border-t border-dark-navy/10 dark:border-soft-white/10 flex items-center justify-between text-[11px] font-mono text-muted-lilac bg-dark-navy/[0.02] dark:bg-soft-white/[0.02]">
               <span>↑↓ Navigate · Enter Open · Esc Close</span>
-              <span>Summer 2027 · 6 Apr – 30 Jun</span>
+              <span>{profile.internshipWindow}</span>
             </div>
           </motion.div>
         </motion.div>

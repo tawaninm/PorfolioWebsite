@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Mitr, Prompt, JetBrains_Mono, Zen_Maru_Gothic } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
+import { profile } from "@/data/profile";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
@@ -44,9 +45,9 @@ const zenMaruGothic = Zen_Maru_Gothic({
 
 /* ---- Metadata ---- */
 export const metadata: Metadata = {
-  title: "Thanatpat Promthong | Software, AI & UX/UI Portfolio",
+  title: `${profile.name} | Software, AI & UX/UI Portfolio`,
   description:
-    "Portfolio of Thanatpat Promthong (ธนัทภัทร พรหมทอง), third-year IT student at KMITL: Fullstack & Cloud engineering, AI & QA systems, and UX/UI design systems.",
+    `Portfolio of ${profile.name} (${profile.thaiName}), ${profile.standing.toLowerCase()} IT student at KMITL: Fullstack & Cloud engineering, AI & QA systems, and UX/UI design systems.`,
 };
 
 // Ensure proper mobile viewport so the site doesn't render as a tiny desktop page.
@@ -69,15 +70,6 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${mitr.variable} ${prompt.variable} ${jetbrainsMono.variable} ${zenMaruGothic.variable}`}
       >
-        {/* Inline theme bootstrap — prevents light-mode flash (FOUC) for dark users.
-            Mirrors next-themes resolution: stored theme, else system preference. */}
-        <head>
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(){try{var e=localStorage.getItem("theme");var d=e==="dark"||(!e&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(x){}})()`,
-            }}
-          />
-        </head>
         <body className="font-body antialiased bg-soft-white text-dark-navy dark:bg-space-navy dark:text-soft-white flex flex-col min-h-screen transition-colors duration-300">
           <ThemeProvider>
           <VibeProvider>

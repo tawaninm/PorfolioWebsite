@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Link } from "next-view-transitions";
 import { FiMapPin, FiMail, FiPhone, FiGlobe, FiDownload, FiLinkedin, FiGithub } from "react-icons/fi";
+import { displayUrl, education, experience, profile } from "@/data/profile";
 
 /* ─────────────────────────────────────────
    DATA
@@ -31,75 +32,6 @@ const RESUME_TRACKS: Record<
   },
 };
 
-const AVAILABILITY = "Full-time internship, 5 days/week, 6 Apr – 30 Jun 2027";
-
-const education = [
-  {
-    school: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
-    degree: "Bachelor of Science in Information Technology (Third-year)",
-    module: "Module: Multimedia & Game Development · Year 3 Sem 1 GPA: 3.63 (GPAX: 2.93)",
-    year: "Aug 2024 – Now",
-    notes: [
-      "Relevant coursework: Information System Analysis & Design (A), Visual Design Fundamentals (A), Game Design (A), Human Interface Design (B+), OOP Java (B+), Computer Graphics (B+), Cloud Computing, Web Development",
-      "Academic projects: There, There, My Dear (Unity 6 C# roguelike + batch QA), Disney Lorcana PlayLab (AWS Serverless + Playwright), Drive@KMITL (FastAPI/Next.js WebSocket)",
-    ],
-  },
-];
-
-const workExperience = [
-  {
-    company: "Gumon Technology",
-    role: "User Experience Designer Intern",
-    dates: "Jun 1 – Aug 30, 2026",
-    achievements: [
-      "Redesigned the UI of MonsTask, a productivity workspace app, together with my mentor, and wrote the UX/UI requirement document (V1 to V2) for the Business Analyst.",
-      "Proposed user flows, user journeys and a phased work plan in review sessions with the BA and developers.",
-      "Set up the base of Gumon's first design system: a 4-tier token structure (Brand, Alias, Mapped, Responsive) with 121 tokens, a 22-component MVP roadmap and a 16-page Figma file structure.",
-      "Discussed with developers which tech stack to use for exporting design tokens from Figma into code.",
-    ],
-    tech: "Figma, User Flow, User Journey, UI Redesign, UX/UI Requirements, Design Tokens",
-    link: "/projects/gumon-monstask",
-  },
-  {
-    company: "School of Information Technology, KMITL",
-    role: "Teaching Assistant — Object-Oriented Programming (Java)",
-    dates: "Nov 2025 – Present",
-    achievements: [
-      "Review weekly code submissions and give 1-on-1 feedback to 100+ first-year IT students on OOP principles and debugging.",
-      "Run weekly Q&A sessions that explain software design patterns with simple mental models.",
-    ],
-    tech: "Java, OOP, Git, Mentoring",
-  },
-  {
-    company: "KMITL IT Openhouse 2025",
-    role: "Project Head — Multimedia Roblox Journey Workshop",
-    dates: "Nov 28 – 29, 2025",
-    achievements: [
-      "Designed the curriculum for a 2-day Lua coding workshop and presented the syllabus to faculty to get approval and lab resources.",
-      "Recruited, trained and led 10+ Teaching Assistants and Technical Directors for 100+ high school participants.",
-    ],
-    tech: "Roblox Studio, Lua, Curriculum Design, Team Leadership",
-  },
-  {
-    company: "ITCAMP 22, School of IT, KMITL",
-    role: "Head of Game Workshop (Unreal Engine)",
-    dates: "Apr 29 – May 2, 2026",
-    achievements: [
-      "Designed the Unreal Engine game development curriculum for high school participants and trained the TA and TD team who ran it.",
-    ],
-    tech: "Unreal Engine 5, Blueprints, Curriculum Design",
-  },
-  {
-    company: "Code Genius EmQuartier & Login-Engineering Academy",
-    role: "Part-time Technical Instructor",
-    dates: "Sep 2024 – Present",
-    achievements: [
-      "Teach students from primary to high school level, adjusting lesson pace and explanations to each student in Thai and English.",
-    ],
-    tech: "Scratch, Micro:bit, Python, Godot Engine",
-  },
-];
-
 const featuredProjects = [
   {
     name: "HybriCareer AI (BridgeAI) — Career Transition Platform Proposal",
@@ -124,7 +56,7 @@ const featuredProjects = [
   {
     name: "EasyDom (Chao-dom) — 0-to-1 UX Case Study",
     category: "User Research & Usability Testing",
-    period: "2024",
+    period: "2026",
     points: [
       "Interviewed students and dorm owners to understand how dorm vacancies are found and matched.",
       "Built personas, experience maps and interactive Figma prototypes, then ran usability tests that produced 15+ design insights.",
@@ -193,7 +125,7 @@ const skillGroups = [
 
 const languages = [
   { lang: "Thai", pct: 100, level: "Native" },
-  { lang: "English", pct: 85, level: "Professional Working Proficiency / Fluent" },
+  { lang: "English", pct: 85, level: "Working Proficiency" },
   { lang: "Japanese", pct: 25, level: "Beginner" },
 ];
 
@@ -390,7 +322,7 @@ export default function ResumePage() {
               <div className="w-[150px] h-[150px] rounded-full border-4 border-neon-magenta/60 p-1.5 overflow-hidden">
                 <img
                   src="/images/gallery/Profile.jpg"
-                  alt="Thanatpat Promthong"
+                  alt={profile.name}
                   className="w-full h-full rounded-full object-cover"
                   onError={(e) => {
                     const t = e.currentTarget;
@@ -412,21 +344,21 @@ export default function ResumePage() {
             {/* Info */}
             <div className="flex flex-col gap-4">
               <div>
-                <h2 className="font-display text-3xl text-sakura-white print:text-black">THANATPAT PROMTHONG</h2>
-                <p className="font-body text-sm text-muted-lilac print:text-gray-500">ธนัทภัทร พรหมทอง</p>
+                <h2 className="font-display text-3xl text-sakura-white print:text-black uppercase">{profile.name}</h2>
+                <p className="font-body text-sm text-muted-lilac print:text-gray-500">{profile.thaiName}</p>
                 <p className="font-body font-bold text-neon-magenta text-base mt-0.5 print:text-pink-600">
-                  Software, AI &amp; UX/UI Designer · Third-year IT, KMITL
+                  {profile.headline} · {profile.standing} IT, KMITL
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-x-6 gap-y-1.5">
                 {[
-                  { icon: <FiMapPin size={13} />, text: "Lat Krabang, Bangkok 10520" },
-                  { icon: <FiPhone size={13} />, text: "096-876-5392" },
-                  { icon: <FiMail size={13} />, text: "tawaninm13@gmail.com" },
-                  { icon: <FiGlobe size={13} />, text: "porfolio-website-five-inky.vercel.app" },
-                  { icon: <FiLinkedin size={13} />, text: "linkedin.com/in/thanatpat-promthong-9084a4212" },
-                  { icon: <FiGithub size={13} />, text: "github.com/tawaninm" },
+                  { icon: <FiMapPin size={13} />, text: profile.location },
+                  { icon: <FiPhone size={13} />, text: profile.phone },
+                  { icon: <FiMail size={13} />, text: profile.email },
+                  { icon: <FiGlobe size={13} />, text: displayUrl(profile.website) },
+                  { icon: <FiLinkedin size={13} />, text: displayUrl(profile.linkedin) },
+                  { icon: <FiGithub size={13} />, text: displayUrl(profile.github) },
                 ].map(({ icon, text }) => (
                   <span key={text} className="flex items-center gap-1.5 font-body text-xs text-muted-lilac print:text-gray-600">
                     <span className="text-neon-magenta/70">{icon}</span>
@@ -440,7 +372,7 @@ export default function ResumePage() {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-retro-yellow border border-retro-yellow/40 rounded px-2 py-0.5">
                   Availability
                 </span>
-                {AVAILABILITY}
+                {profile.internshipTerms}, {profile.internshipWindow}
               </p>
             </div>
           </div>
@@ -462,9 +394,9 @@ export default function ResumePage() {
             <FadePanel delay={0.05}>
               <PanelDivider title="Work Experience" />
               <div className="flex flex-col gap-5">
-                {workExperience.map((w) => (
+                {experience.filter((w) => w.achievements.length).map((w) => (
                   <div
-                    key={w.company + w.dates}
+                    key={w.id}
                     className="grid grid-cols-1 md:grid-cols-[130px_1fr] gap-x-4 gap-y-0.5 items-start border-l-2 border-neon-magenta/30 pl-4 print:border-gray-300"
                   >
                     <span className="font-mono text-xs text-retro-yellow shrink-0">{w.dates}</span>
@@ -476,10 +408,10 @@ export default function ResumePage() {
                           <li key={a} className="font-body text-xs text-soft-white/55 print:text-gray-500 before:content-['·'] before:mr-1.5">{a}</li>
                         ))}
                       </ul>
-                      {w.tech && (
-                        <p className="font-mono text-[10px] text-muted-lilac/90 mt-1">Tech: {w.tech}</p>
+                      {w.tech.length > 0 && (
+                        <p className="font-mono text-[10px] text-muted-lilac/90 mt-1">Tech: {w.tech.join(", ")}</p>
                       )}
-                      {"link" in w && w.link && (
+                      {w.link && (
                         <Link
                           href={w.link}
                           className="inline-block mt-1.5 font-body text-xs font-bold text-sky-cyan underline underline-offset-2 hover:text-neon-magenta print:hidden"
@@ -535,12 +467,14 @@ export default function ResumePage() {
             <FadePanel delay={0.1}>
               <PanelDivider title="Education" />
               <div className="flex flex-col gap-5">
-                {education.map((e) => (
+                {education.filter((e) => e.notes.length).map((e) => (
                   <div key={e.school} className="flex flex-col md:flex-row md:items-start gap-1 md:gap-6">
-                    <span className="font-mono text-xs text-retro-yellow shrink-0 w-28">{e.year}</span>
+                    <span className="font-mono text-xs text-retro-yellow shrink-0 w-28">{e.dates}</span>
                     <div>
-                      <p className="font-body font-bold text-sakura-white text-sm print:text-black">{e.degree}</p>
-                      {e.module && <p className="font-body text-xs text-neon-magenta/80 print:text-pink-500">{e.module}</p>}
+                      <p className="font-body font-bold text-sakura-white text-sm print:text-black">{e.degree} ({profile.standing})</p>
+                      <p className="font-body text-xs text-neon-magenta/80 print:text-pink-500">
+                        Module: Multimedia &amp; Game Development · Year 3 Sem 1 GPA: {profile.termGpa} (GPAX: {profile.gpax})
+                      </p>
                       <p className="font-display text-base text-muted-lilac print:text-gray-500">{e.school}</p>
                       <ul className="mt-1 flex flex-col gap-0.5">
                         {e.notes.map((n) => (

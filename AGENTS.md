@@ -1,29 +1,34 @@
-# Project Rules — City Pop Portfolio
+# Portfolio site: rules for agents
 
-## Always Follow
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4. Deployed on Vercel from `main`.
 
-- This is a **Next.js 14+ App Router** project with **TypeScript**
-- Use **Tailwind CSS** for all styling — no plain CSS files
-- Use **Framer Motion** for all animations
-- Use the custom color palette defined in `tailwind.config.ts` — never hardcode hex values in components
-- Use `font-display` for headings and `font-body` for text (defined in Tailwind config)
-- All images must use `next/image` with explicit `width` and `height`
-- All components should be in `src/components/` organized by section
-- Pages go in `src/app/` following App Router conventions
-- Project data lives in `src/data/projects.ts`
-- Every animation must support `prefers-reduced-motion`
-- Mobile-first responsive design: test at 375px, 768px, and 1280px
+## Run
 
-## Style Guide
+- Work from `C:\Dev\Tawanagent\PorfolioWebsite`. `D:` is a `subst` of `C:\Dev`; `next.config.ts` stops any run from `D:`.
+- `npm run dev`, then before saying a change is done: `npm run lint` (0 errors), `npm run test:unit`, `npm run build`, `npm run smoke`.
+- If dev cannot resolve `tailwindcss` from the parent folder, the `.next/dev` cache is corrupt. Delete it.
+- Do not push or deploy unless Tawan says so.
 
-- The aesthetic is **Japan City Pop Retro** — pastel neon, bubbly, dreamy, comic-inspired
-- Rounded corners everywhere (16-20px for cards, 50px/pill for buttons and tags)
-- Glassmorphism for nav and card overlays
-- Neon glow effects on hover (box-shadow with accent color at ~0.4 opacity)
-- Never use generic AI aesthetics (Inter font, purple-on-white gradients)
+## Where things live
 
-## File Naming
+| What | File |
+|---|---|
+| Contact, study, internship window, work history | `src/data/profile.ts` only. The unit test fails if a fact is typed anywhere else. |
+| Projects and case studies | `src/data/projects.ts` |
+| Activities | `src/data/activities.ts` |
+| Design tokens (colors, fonts, animations) | `@theme` in `src/app/globals.css`. There is no `tailwind.config.ts`. |
+| Dark mode | `next-themes`, class `dark` on `<html>`, `dark:` variants |
+| Studio / Retro look | `useVibe()` from `src/components/VibeProvider.tsx`. Studio is the default. Retro adds city pop details. |
+| Reduced motion and pointer checks | `useMediaQuery` in `src/hooks/useMediaQuery.ts` |
+| Resume PDFs | `public/resumes/`, copied from the TAWAN-OS vault. Never edit them here. |
 
-- Components: PascalCase (e.g., `HeroSection.tsx`, `ProjectCard.tsx`)
-- Utilities: camelCase (e.g., `fadeInVariants.ts`)
-- Pages: lowercase directory names (e.g., `app/projects/[slug]/page.tsx`)
+## Rules
+
+- Copy is in English. Every number needs a source file or a test run; projected figures say "projected".
+- Never show work from Botnoi caregohospital, and nothing from Gumon beyond what Tawan cleared.
+- Use token classes (`text-dark-navy`), not raw hex values, in new code.
+- New images use `next/image`.
+- Motion follows `prefers-reduced-motion`. Framer Motion gets this from `MotionProvider`; CSS, GSAP and three.js need their own check.
+- Native elements (`button`, `a`, `label`), visible focus, contrast of at least 4.5:1.
+- Check 375, 768 and 1280 px.
+- Components are PascalCase in `src/components/`, hooks in `src/hooks/`, pages in `src/app/`.

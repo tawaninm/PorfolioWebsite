@@ -3,15 +3,16 @@
 import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { education, experience, profile, type Education, type Experience } from "@/data/profile";
+import { round2 } from "@/lib/round2";
 
 /* ═══════════════════════════════════════════
-   DATA  (edit src/data/my-profile.md to update)
+   PAGE CONTENT  (facts and work history: src/data/profile.ts)
 ═══════════════════════════════════════════ */
 
-const profile = {
-  name: "Thanatpat Promthong",
-  tagline: "Software, AI & UX/UI Designer · Third-year IT, KMITL (Year 3 Sem 1 GPA 3.63)",
-  location: "Bangkok, Thailand · Available 6 Apr – 30 Jun 2027",
+const content = {
+  tagline: `${profile.headline} · ${profile.standing} IT, KMITL (Year 3 Sem 1 GPA ${profile.termGpa})`,
+  location: `Bangkok, Thailand · Available ${profile.internshipWindow}`,
   bio: [
     "Third-year Information Technology student at KMITL combining UX/UI design systems with full-stack TypeScript/Cloud engineering, AI agent workflows, and automated Playwright/OWASP QA.",
     "During my UX internship at Gumon Technology, I redesigned the MonsTask productivity UI with my mentor, authored 32 V1-to-V2 UX/UI requirements for the Business Analyst, and structured a 121-token 4-tier design system and 22-component MVP roadmap.",
@@ -30,71 +31,6 @@ const profile = {
     { src: "/images/gallery/catTorawaheng.jpg", caption: "Cat Tora wanHeng", gradient: "from-mint/35 to-sky-cyan/25" },
     { src: "/images/gallery/Acane.jpg", caption: "Acane world", gradient: "from-sakura-pink/30 to-lavender/25" },
     { src: "/images/gallery/Japanpro.jpg", caption: "Japan lover", gradient: "from-sunset-gold/30 to-peach/25" },
-  ],
-  education: [
-    {
-      year: "2024 – Present",
-      school: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
-      degree: "Bachelor of Science Program in Information Technology",
-      desc: "Module: Multimedia & Game Development. Majoring in IT with focus on UX/UI design, and game development.",
-    },
-    {
-      year: "2017 – 2023",
-      school: "Rayongwittayakom School",
-      degree: "Computer Math and Science Program (Wit-com)",
-      desc: "Participated in national software contests and developed a passion for programming and game development.",
-    },
-  ],
-  experience: [
-    {
-      year: "2026",
-      role: "User Experience Designer Intern",
-      company: "Gumon Technology",
-      desc: "Redesigned the MonsTask UI with my mentor, wrote the V1 to V2 UX/UI requirement document for the Business Analyst, presented user flows, user journeys and a phased work plan to the BA and developers, and set up a 121-token structure and 22-component roadmap for Gumon's first design system.",
-      tech: ["Figma", "User Flow", "Design Tokens"],
-    },
-    {
-      year: "2026 – Present",
-      role: "Part-time Tutor — Coding",
-      company: "Code Genius Emquartier",
-      desc: "Instructed group classes of primary school students in basic computer skills, delivering lessons in both Thai and English.",
-      tech: ["Scratch", "Python", "Microbit"],
-    },
-    {
-      year: "2026",
-      role: "Part-time TA — Java OOP",
-      company: "School of Information Technology, KMITL",
-      desc: "Assisting the course instructor for Object-Oriented Programming (OOP) by evaluating weekly laboratory assignments and posing conceptual questions to students to reinforce their understanding and facilitate further learning.",
-      tech: ["OOP Java"],
-    },
-    {
-      year: "2025",
-      role: "Project Head — Multimedia Roblox Journey Workshop",
-      company: "School of Information Technology — KMITL IT Openhouse",
-      desc: "Led curriculum design, syllabus pitching to faculty, and TA/TD team management for hands-on game development and coding workshops.",
-      tech: ["Roblox Studio", "Lua", "Curriculum Design"],
-    },
-    {
-      year: "2024 – 2026",
-      role: "Part-time Tutor — Math, Physics & Coding",
-      company: "Login Learning",
-      desc: "Managed student projects for competitions such as national software contests and portfolio projects for university applications. Taught the Godot game engine and mathematics to junior and senior high school students.",
-      tech: ["Godot Engine", "Math", "Physics"],
-    },
-    {
-      year: "2025",
-      role: "Part-time Book Fair Staff",
-      company: "Phoenix Next",
-      desc: "Worked as booth staff responsible for preparing and arranging book displays. Managed cashier duties, processed payments, and assisted with booth teardown at the end of the event.",
-      tech: [],
-    },
-    {
-      year: "2024",
-      role: "Part-time Book Fair Staff",
-      company: "Luckpim",
-      desc: "Worked as booth staff responsible for preparing and arranging book displays. Managed cashier duties, processed payments, and assisted with booth teardown at the end of the event.",
-      tech: [],
-    },
   ],
   anime: [
     { title: "Full Metal Alchemist", genre: "Adventure / Fantasy", gradient: "from-sakura-pink/40 to-lavender/30", src: "/images/gallery/fullmetal.jpg" },
@@ -117,11 +53,6 @@ const profile = {
     { title: "Read Manga & Novels", emoji: "📖", desc: "I read Japanese manga, Korean manhwa, comic novels, productive books, and crime novels.", gradient: "from-sky-cyan/30 to-mint/25" },
     { title: "Coffee & Cafés", emoji: "☕", desc: "Hunting for Bangkok's best specialty coffee shops. A good café doubles as a perfect remote office.", gradient: "from-sunset-gold/30 to-peach/25" },
   ],
-  contact: {
-    email: "tawaninm13@gmail.com",
-    github: "https://github.com/tawaninm",
-    linkedin: "https://www.linkedin.com/in/thanatpat-promthong-9084a4212",
-  },
 };
 
 /* ═══════════════════════════════════════════
@@ -237,8 +168,8 @@ function HeroBanner() {
             {/* Anime decorative border dots */}
             {[0, 60, 120, 180, 240, 300].map((deg) => {
               const r = (deg * Math.PI) / 180;
-              const x = 50 + 52 * Math.cos(r);
-              const y = 50 + 52 * Math.sin(r);
+              const x = round2(50 + 52 * Math.cos(r));
+              const y = round2(50 + 52 * Math.sin(r));
               return (
                 <div key={deg} className="absolute w-2 h-2 rounded-full bg-electric-blue/60"
                   style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%,-50%)" }} />
@@ -258,7 +189,7 @@ function HeroBanner() {
           </h1>
           <p className="font-zen text-lg text-lilac-bright tracking-widest mb-3">私について</p>
           <p className="font-body text-soft-white/50 text-sm tracking-wider">
-            {profile.tagline}
+            {content.tagline}
           </p>
         </motion.div>
       </div>
@@ -289,12 +220,12 @@ function IntroSection() {
           <p className="font-display text-2xl md:text-3xl text-dark-navy dark:text-soft-white mb-1">
             {profile.name}
           </p>
-          <p className="font-mono text-sm text-muted-lilac tracking-wider">📍 {profile.location}</p>
+          <p className="font-mono text-sm text-muted-lilac tracking-wider">📍 {content.location}</p>
         </motion.div>
 
         {/* Bio paragraphs as manga panels */}
         <div className="flex flex-col gap-8">
-          {profile.bio.map((para, i) => (
+          {content.bio.map((para, i) => (
             <motion.div
               key={i}
               {...fadeUp(i * 0.1)}
@@ -320,7 +251,7 @@ function IntroSection() {
           <div className="relative max-w-sm">
             <div className="bg-vinyl-dark border-2 border-neon-magenta/40 rounded-2xl px-6 py-4 shadow-[0_0_20px_rgba(255,45,120,0.15)]">
               <p className="font-body text-soft-white italic text-center leading-relaxed">
-                &ldquo;{profile.quotes[0].text}&rdquo;
+                &ldquo;{content.quotes[0].text}&rdquo;
               </p>
             </div>
             {/* Bubble tail */}
@@ -351,7 +282,7 @@ function GallerySection() {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") setLightboxIdx((p) => Math.max(0, p - 1));
-      if (e.key === "ArrowRight") setLightboxIdx((p) => Math.min(profile.gallery.length - 1, p + 1));
+      if (e.key === "ArrowRight") setLightboxIdx((p) => Math.min(content.gallery.length - 1, p + 1));
     };
     window.addEventListener("keydown", handler);
     document.body.style.overflow = "hidden";
@@ -367,7 +298,7 @@ function GallerySection() {
 
         {/* Photo grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-          {profile.gallery.map((photo, i) => (
+          {content.gallery.map((photo, i) => (
             <motion.button
               key={i}
               {...fadeUp(i * 0.08)}
@@ -410,7 +341,7 @@ function GallerySection() {
               ✕
             </button>
             <span className="absolute top-6 left-6 z-10 font-body text-sm text-soft-white/60">
-              {lightboxIdx + 1} / {profile.gallery.length}
+              {lightboxIdx + 1} / {content.gallery.length}
             </span>
 
             {lightboxIdx > 0 && (
@@ -419,7 +350,7 @@ function GallerySection() {
                 ←
               </button>
             )}
-            {lightboxIdx < profile.gallery.length - 1 && (
+            {lightboxIdx < content.gallery.length - 1 && (
               <button onClick={() => navigate(lightboxIdx + 1)} aria-label="Next"
                 className="absolute right-4 md:right-8 z-10 w-12 h-12 rounded-full bg-soft-white/10 border border-soft-white/20 flex items-center justify-center text-soft-white text-xl hover:bg-electric-blue/40 transition-all duration-200">
                 →
@@ -432,15 +363,15 @@ function GallerySection() {
                 transition={{ duration: 0.3, ease }}
                 className="relative z-10 w-[90vw] max-w-3xl rounded-2xl overflow-hidden"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${profile.gallery[lightboxIdx].gradient}`} />
+                <div className={`absolute inset-0 bg-gradient-to-br ${content.gallery[lightboxIdx].gradient}`} />
                 <img
-                  src={profile.gallery[lightboxIdx].src}
-                  alt={profile.gallery[lightboxIdx].caption}
+                  src={content.gallery[lightboxIdx].src}
+                  alt={content.gallery[lightboxIdx].caption}
                   className="relative w-full max-h-[80vh] object-contain"
                   onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-dark-navy/80 to-transparent">
-                  <p className="font-body text-sm text-soft-white font-medium text-center">{profile.gallery[lightboxIdx].caption}</p>
+                  <p className="font-body text-sm text-soft-white font-medium text-center">{content.gallery[lightboxIdx].caption}</p>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -463,7 +394,7 @@ function QuotesSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {profile.quotes.map((q, i) => (
+          {content.quotes.map((q, i) => (
             <motion.div
               key={i}
               {...fadeUp(i * 0.1)}
@@ -506,7 +437,7 @@ function EducationSection() {
             style={{ background: "linear-gradient(to bottom, #5080F0, #40C8A0)" }} />
 
           <div className="flex flex-col gap-12 md:gap-16">
-            {profile.education.map((edu, i) => {
+            {education.map((edu, i) => {
               const isLeft = i % 2 === 0;
               const rotation = isLeft ? "rotate-[0.5deg]" : "rotate-[-0.5deg]";
               return (
@@ -544,19 +475,19 @@ function EducationSection() {
   );
 }
 
-function EduCard({ edu, rotation, side }: { edu: typeof profile.education[0]; rotation: string; side: "left" | "right" }) {
+function EduCard({ edu, rotation, side }: { edu: Education; rotation: string; side: "left" | "right" }) {
   return (
     <div className={`relative ${rotation}`}>
       <div className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-8 border-t-2 border-dashed border-electric-blue/40 ${side === "left" ? "-right-8" : "-left-8"}`} />
       <div className="mb-3">
         <span className="inline-block px-4 py-1 rounded-full bg-vinyl-dark text-sky-cyan font-bold font-mono text-sm border border-electric-blue/30">
-          {edu.year}
+          {edu.dates}
         </span>
       </div>
       <div className="bg-soft-white/90 dark:bg-vinyl-dark/80 border-2 border-dark-navy/10 dark:border-muted-lilac/20 rounded-xl p-6 shadow-md hover:shadow-[0_8px_30px_rgba(80,128,240,0.2)] transition-all duration-300">
         <p className="font-body font-bold text-lg text-electric-blue mb-0.5">{edu.degree}</p>
         <p className="font-display text-xl text-dark-navy dark:text-soft-white mb-3">{edu.school}</p>
-        <p className="font-body text-sm text-dark-navy/70 dark:text-soft-white/70 leading-relaxed">{edu.desc}</p>
+        <p className="font-body text-sm text-dark-navy/70 dark:text-soft-white/70 leading-relaxed">{edu.summary}</p>
       </div>
     </div>
   );
@@ -581,7 +512,7 @@ function ExperienceSection() {
             style={{ background: "linear-gradient(to bottom, #FF2D78, #5080F0, #40C8A0)" }} />
 
           <div className="flex flex-col gap-12 md:gap-16">
-            {profile.experience.map((exp, i) => {
+            {experience.map((exp, i) => {
               const isLeft = i % 2 === 0;
               const rotation = isLeft ? "rotate-[0.5deg]" : "rotate-[-0.5deg]";
               return (
@@ -627,19 +558,19 @@ function ExperienceSection() {
   );
 }
 
-function ExpCard({ exp, rotation, side }: { exp: typeof profile.experience[0]; rotation: string; side: "left" | "right" }) {
+function ExpCard({ exp, rotation, side }: { exp: Experience; rotation: string; side: "left" | "right" }) {
   return (
     <div className={`relative ${rotation}`}>
       <div className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-8 border-t-2 border-dashed border-neon-magenta/40 ${side === "left" ? "-right-8" : "-left-8"}`} />
       <div className="mb-3">
         <span className="inline-block px-4 py-1 rounded-full bg-vinyl-dark text-retro-yellow font-bold font-mono text-sm border border-neon-magenta/30">
-          {exp.year}
+          {exp.dates}
         </span>
       </div>
       <div className="bg-soft-white/90 dark:bg-vinyl-dark/80 border-2 border-dark-navy/10 dark:border-muted-lilac/20 rounded-xl p-6 shadow-md hover:shadow-[0_8px_30px_rgba(255,45,120,0.15)] transition-all duration-300">
         <p className="font-body font-bold text-lg text-neon-magenta mb-0.5">{exp.role}</p>
         <p className="font-display text-xl text-dark-navy dark:text-soft-white mb-3">{exp.company}</p>
-        <p className="font-body text-sm text-dark-navy/70 dark:text-soft-white/70 leading-relaxed mb-4">{exp.desc}</p>
+        <p className="font-body text-sm text-dark-navy/70 dark:text-soft-white/70 leading-relaxed mb-4">{exp.summary}</p>
         <div className="flex flex-wrap gap-2">
           {exp.tech.map((t) => (
             <span key={t} className="px-3 py-1 rounded-full bg-sky-cyan/20 text-dark-navy dark:text-sky-cyan font-body text-xs font-medium border border-sky-cyan/30">
@@ -696,7 +627,7 @@ function HobbiesSection() {
             <motion.div key="anime" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease }}
               className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {profile.anime.map((a, i) => (
+              {content.anime.map((a, i) => (
                 <motion.div key={a.title} {...fadeUp(i * 0.06)}
                   className="group relative rounded-xl overflow-hidden aspect-[3/4] hover:-translate-y-2 hover:shadow-[0_12px_30px_rgba(255,45,120,0.3)] transition-all duration-300">
                   <div className={`absolute inset-0 bg-gradient-to-br ${a.gradient}`} />
@@ -720,7 +651,7 @@ function HobbiesSection() {
             <motion.div key="games" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease }}
               className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {profile.games.map((g, i) => (
+              {content.games.map((g, i) => (
                 <motion.div key={g.title} {...fadeUp(i * 0.06)}
                   className="group relative rounded-xl overflow-hidden aspect-[3/4] hover:-translate-y-2 hover:shadow-[0_12px_30px_rgba(80,128,240,0.3)] transition-all duration-300">
                   <div className={`absolute inset-0 bg-gradient-to-br ${g.gradient}`} />
@@ -744,7 +675,7 @@ function HobbiesSection() {
             <motion.div key="other" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease }}
               className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {profile.otherHobbies.map((h, i) => (
+              {content.otherHobbies.map((h, i) => (
                 <motion.div key={h.title} {...fadeUp(i * 0.1)}
                   className={`group relative rounded-2xl border-2 border-vinyl-dark/20 dark:border-soft-white/10 p-6 bg-gradient-to-br ${h.gradient} hover:-translate-y-2 hover:shadow-[0_12px_30px_rgba(80,128,240,0.2)] transition-all duration-300`}>
                   <span className="text-3xl mb-3 block">{h.emoji}</span>
@@ -871,9 +802,9 @@ function ContactCTA() {
 
           {/* 3D social icons */}
           <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-            <SocialLink href={profile.contact.github} icon={<FiGithub size={22} />} label="GitHub" color="hover:shadow-[0_0_20px_rgba(200,168,232,0.7)]" />
-            <SocialLink href={profile.contact.linkedin} icon={<FiLinkedin size={22} />} label="LinkedIn" color="hover:shadow-[0_0_20px_rgba(80,128,240,0.7)]" />
-            <SocialLink href={`mailto:${profile.contact.email}`} icon={<FiMail size={22} />} label="Email" color="hover:shadow-[0_0_20px_rgba(255,45,120,0.7)]" />
+            <SocialLink href={profile.github} icon={<FiGithub size={22} />} label="GitHub" color="hover:shadow-[0_0_20px_rgba(200,168,232,0.7)]" />
+            <SocialLink href={profile.linkedin} icon={<FiLinkedin size={22} />} label="LinkedIn" color="hover:shadow-[0_0_20px_rgba(80,128,240,0.7)]" />
+            <SocialLink href={`mailto:${profile.email}`} icon={<FiMail size={22} />} label="Email" color="hover:shadow-[0_0_20px_rgba(255,45,120,0.7)]" />
           </div>
         </motion.div>
 
@@ -900,7 +831,7 @@ function ContactCTA() {
                 const message = (f.elements.namedItem("about-message") as HTMLTextAreaElement).value;
                 const subject = encodeURIComponent(`Portfolio contact from ${name}`);
                 const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-                window.location.href = `mailto:${profile.contact.email}?subject=${subject}&body=${body}`;
+                window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
               }}
             >
               <div>

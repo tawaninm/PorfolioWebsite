@@ -44,13 +44,16 @@ export default function WelcomeBurst() {
 
   useEffect(() => {
     // Only show on first visit per browser session
-    if (!sessionStorage.getItem(SESSION_KEY)) {
-      setShow(true);
+    if (sessionStorage.getItem(SESSION_KEY)) return;
+    const showTimer = setTimeout(() => {
       sessionStorage.setItem(SESSION_KEY, "1");
-      // Auto-hide after 1.2s
-      const t = setTimeout(() => setShow(false), 1200);
-      return () => clearTimeout(t);
-    }
+      setShow(true);
+    }, 0);
+    const hideTimer = setTimeout(() => setShow(false), 1200);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
   }, []);
 
   return (

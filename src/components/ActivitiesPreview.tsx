@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import SplitText from "./SplitText";
 import { featuredActivities, typeBadge, typeLabel } from "@/data/activities";
 import type { Activity } from "@/data/activities";
+import { round2 } from "@/lib/round2";
 
 const rotations = ["rotate-[-2deg]", "rotate-[1deg]", "rotate-[2deg]", "rotate-[-1deg]"];
 
@@ -76,8 +77,8 @@ function Starburst({ size, className }: { size: number; className?: string }) {
         return (
           <line
             key={i}
-            x1={50 + 18 * Math.cos(r)} y1={50 + 18 * Math.sin(r)}
-            x2={50 + 48 * Math.cos(r)} y2={50 + 48 * Math.sin(r)}
+            x1={round2(50 + 18 * Math.cos(r))} y1={round2(50 + 18 * Math.sin(r))}
+            x2={round2(50 + 48 * Math.cos(r))} y2={round2(50 + 48 * Math.sin(r))}
             stroke="#5080F0" strokeWidth="3" strokeOpacity="0.35"
           />
         );

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import SplitText from "./SplitText";
 import TiltCard from "./TiltCard";
+import { round2 } from "@/lib/round2";
 
 /* ── Types & data ── */
 export type MiniWorkType = "graphic" | "ui" | "code" | "other";
@@ -152,8 +153,8 @@ function Starburst({ size, className }: { size: number; className?: string }) {
         return (
           <line
             key={i}
-            x1={50 + 18 * Math.cos(r)} y1={50 + 18 * Math.sin(r)}
-            x2={50 + 48 * Math.cos(r)} y2={50 + 48 * Math.sin(r)}
+            x1={round2(50 + 18 * Math.cos(r))} y1={round2(50 + 18 * Math.sin(r))}
+            x2={round2(50 + 48 * Math.cos(r))} y2={round2(50 + 48 * Math.sin(r))}
             stroke="#FF2D78" strokeWidth="3" strokeOpacity="0.35"
           />
         );

@@ -1,6 +1,7 @@
 "use client";
 
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from "react-icons/fi";
+import { profile } from "@/data/profile";
 import { useVibe } from "./VibeProvider";
 
 /* ── Vinyl Record ── */
@@ -67,9 +68,9 @@ export default function Footer() {
 
         {/* ── Social Icons ── */}
         <div className="flex items-center gap-4 mb-6">
-          <SocialIcon href="https://github.com/tawaninm" icon={<FiGithub size={18} />} label="GitHub" />
-          <SocialIcon href="https://www.linkedin.com/in/thanatpat-promthong-9084a4212" icon={<FiLinkedin size={18} />} label="LinkedIn" />
-          <SocialIcon href="mailto:tawaninm13@gmail.com" icon={<FiMail size={18} />} label="Email" />
+          <SocialIcon href={profile.github} icon={<FiGithub size={18} />} label="GitHub" />
+          <SocialIcon href={profile.linkedin} icon={<FiLinkedin size={18} />} label="LinkedIn" />
+          <SocialIcon href={`mailto:${profile.email}`} icon={<FiMail size={18} />} label="Email" />
         </div>
 
         {/* ── Tagline & Copyright ── */}

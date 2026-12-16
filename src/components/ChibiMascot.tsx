@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
 
 /**
  * ChibiMascot — a kawaii blob (Doro-style chibi)
@@ -9,10 +10,10 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
  * Pure DOM/framer-motion — no external assets.
  */
 export default function ChibiMascot() {
-  const [show, setShow] = useState(false);
+  const show = useMediaQuery(FINE_POINTER);
+  const reduced = useMediaQuery(REDUCED_MOTION);
   const [wave, setWave] = useState(false);
   const [wiggle, setWiggle] = useState(0);
-  const [reduced, setReduced] = useState(false);
 
   const eyeX = useMotionValue(0);
   const eyeY = useMotionValue(0);
@@ -20,15 +21,7 @@ export default function ChibiMascot() {
   const sEyeY = useSpring(eyeY, { stiffness: 300, damping: 20 });
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onMqChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onMqChange);
-
-    if (!window.matchMedia("(pointer: fine)").matches) {
-      return () => mq.removeEventListener("change", onMqChange);
-    }
-    setShow(true);
+    if (!show) return;
 
     const onMove = (e: MouseEvent) => {
       const vw = window.innerWidth, vh = window.innerHeight;
@@ -51,12 +44,11 @@ export default function ChibiMascot() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      mq.removeEventListener("change", onMqChange);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("scroll", onScroll);
       if (scrollTimeout) clearTimeout(scrollTimeout);
     };
-  }, [eyeX, eyeY]);
+  }, [show, eyeX, eyeY]);
 
   if (!show) return null;
 

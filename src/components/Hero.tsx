@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import { profile } from "@/data/profile";
 import MagneticButton from "./MagneticButton";
 import { useVibe } from "./VibeProvider";
 
@@ -166,7 +167,7 @@ export default function Hero() {
             </div>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
               <span className="px-3 py-1 rounded-full bg-neon-teal/15 border border-neon-teal/40 font-mono text-xs text-dark-navy dark:text-mint">
-                Summer 2027 Intern · 6 Apr – 30 Jun 2027
+                Summer 2027 Intern · {profile.internshipWindow}
               </span>
               {isRetro && (
                 <span className="font-zen text-xs text-deep-purple dark:text-muted-lilac tracking-widest">

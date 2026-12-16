@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { miniWorks, MiniWorkCard } from "@/components/MiniWorkPreview";
 import TiltCard from "@/components/TiltCard";
 import { useVibe } from "@/components/VibeProvider";
+import { round2 } from "@/lib/round2";
 
 const filters = [
   { key: "all",     label: "All" },
@@ -38,10 +39,10 @@ function Starburst({ size, className }: { size: number; className?: string }) {
         return (
           <line
             key={i}
-            x1={50 + 18 * Math.cos(r)}
-            y1={50 + 18 * Math.sin(r)}
-            x2={50 + 48 * Math.cos(r)}
-            y2={50 + 48 * Math.sin(r)}
+            x1={round2(50 + 18 * Math.cos(r))}
+            y1={round2(50 + 18 * Math.sin(r))}
+            x2={round2(50 + 48 * Math.cos(r))}
+            y2={round2(50 + 48 * Math.sin(r))}
             stroke="#FFB6C1"
             strokeWidth="3"
             strokeOpacity="0.4"

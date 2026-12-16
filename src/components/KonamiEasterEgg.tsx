@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
 
 const KONAMI = [
   "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
@@ -16,16 +17,8 @@ const KONAMI = [
  */
 export default function KonamiEasterEgg() {
   const [active, setActive] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const reduced = useMediaQuery(REDUCED_MOTION);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
 
   useEffect(() => {
     let idx = 0;

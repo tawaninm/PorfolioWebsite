@@ -8,7 +8,7 @@ if (process.platform === "win32" && realDir[0].toLowerCase() !== process.cwd()[0
   throw new Error(`Run this project from its real path: cd "${realDir}"`);
 }
 
-// Retired resume/CV files whose links were already sent to companies.
+// Retired resume/CV files whose links may have been sent to companies.
 const retiredPdfs = [
   "resume.pdf",
   "Resume_Thanatpat_Promthong.pdf",

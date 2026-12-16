@@ -2,6 +2,8 @@
 // Usage: start the site (`npm run dev` or `npm start`), then
 //   node tests/smoke/smoke.mjs [baseUrl]
 
+import { education, experience } from "../../src/data/profile.ts";
+
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const SLUG = "gumon-monstask";
 const INTROGAME_SLUG = "there-there-my-dear";
@@ -69,7 +71,22 @@ for (const pdfPath of RESUME_PDFS) {
   check(`/resume links ${pdfPath}`, resume.html.includes(pdfPath));
 }
 
-// Old resume/CV links already shared with companies land on /resume
+// /about and /resume tell the same story (dates and titles come from src/data/profile.ts)
+const about = await get("/about");
+const visible = (html) =>
+  html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->|<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+const aboutText = visible(about.html);
+const resumeText = visible(resume.html);
+for (const job of experience) {
+  const pages = job.achievements.length ? { "/about": aboutText, "/resume": resumeText } : { "/about": aboutText };
+  for (const [name, text] of Object.entries(pages)) {
+    check(`${name} shows "${job.role}" with ${job.dates}`, text.includes(job.role) && text.includes(job.dates));
+  }
+}
+check("/about and /resume show the same study dates", aboutText.includes(education[0].dates) && resumeText.includes(education[0].dates));
+check("/resume dates EasyDom 2026", /EasyDom[^]{0,60}2026/.test(resumeText));
+
+// Old resume/CV links that may have been shared with companies land on /resume
 for (const oldPdf of [
   "resume.pdf",
   "Resume_Thanatpat_Promthong.pdf",

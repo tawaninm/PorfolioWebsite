@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef, useState, useEffect, useCallback } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 /* ------------------------------------------------------------------ */
@@ -187,7 +187,6 @@ const SakuraPetals = React.memo(function SakuraPetals() {
 /* ------------------------------------------------------------------ */
 
 const MouseParallax = React.memo(function MouseParallax() {
-  const { camera } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
   const reduced = useRef(false);
 
@@ -211,7 +210,7 @@ const MouseParallax = React.memo(function MouseParallax() {
     return () => window.removeEventListener("mousemove", onMouseMove);
   }, [onMouseMove]);
 
-  useFrame(() => {
+  useFrame(({ camera }) => {
     if (reduced.current) return;
     const tx = mouse.current.x * 0.3;
     const ty = -mouse.current.y * 0.3;

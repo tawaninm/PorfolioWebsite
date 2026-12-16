@@ -1,4 +1,5 @@
 "use client";
+import { round2 } from "@/lib/round2";
 
 /**
  * SVG Tarot Card Artwork — Japan City Pop Style
@@ -531,12 +532,12 @@ export function WorldCardArt() {
         {[...Array(16)].map((_, i) => {
           const angle = (i / 16) * Math.PI * 2 - Math.PI / 2;
           const r1 = 100, r2 = 112;
-          const x1 = cx + r1 * Math.cos(angle);
-          const y1 = cy + r1 * Math.sin(angle);
-          const x2 = cx + r2 * Math.cos(angle + 0.2);
-          const y2 = cy + r2 * Math.sin(angle + 0.2);
-          const x3 = cx + r1 * Math.cos(angle + 0.4);
-          const y3 = cy + r1 * Math.sin(angle + 0.4);
+          const x1 = round2(cx + r1 * Math.cos(angle));
+          const y1 = round2(cy + r1 * Math.sin(angle));
+          const x2 = round2(cx + r2 * Math.cos(angle + 0.2));
+          const y2 = round2(cy + r2 * Math.sin(angle + 0.2));
+          const x3 = round2(cx + r1 * Math.cos(angle + 0.4));
+          const y3 = round2(cy + r1 * Math.sin(angle + 0.4));
           const isTop = i < 8;
           return (
             <path key={i}

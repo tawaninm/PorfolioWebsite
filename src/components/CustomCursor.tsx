@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from "@/hooks/useMediaQuery";
 
 /**
  * CustomCursor — neon dot + trailing ring that follows the cursor.
@@ -9,7 +10,9 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
  * Uses mix-blend-difference so it stays visible on any background.
  */
 export default function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  const finePointer = useMediaQuery(FINE_POINTER);
+  const reduced = useMediaQuery(REDUCED_MOTION);
+  const enabled = finePointer && !reduced;
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
@@ -17,16 +20,7 @@ export default function CustomCursor() {
   const ringY = useSpring(y, { stiffness: 350, damping: 30, mass: 0.6 });
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!fine || reduced) {
-      setEnabled(false);
-      document.documentElement.classList.remove("custom-cursor-on");
-      return;
-    }
-
-    setEnabled(true);
+    if (!enabled) return;
     document.documentElement.classList.add("custom-cursor-on");
 
     const onMove = (e: MouseEvent) => {
@@ -38,7 +32,7 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", onMove);
       document.documentElement.classList.remove("custom-cursor-on");
     };
-  }, [x, y]);
+  }, [enabled, x, y]);
 
   if (!enabled) return null;
 

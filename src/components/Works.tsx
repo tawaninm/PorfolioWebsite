@@ -9,6 +9,7 @@ import TiltCard from "./TiltCard";
 import { projects, categoryLabels } from "@/data/projects";
 import type { Project, ProjectCategory } from "@/data/projects";
 import { useVibe } from "./VibeProvider";
+import { round2 } from "@/lib/round2";
 
 const categoryColor: Record<ProjectCategory, string> = {
   "uxui-product": "text-magenta-deep dark:text-sakura-pink",
@@ -38,10 +39,10 @@ function Starburst() {
       {Array.from({ length: 16 }).map((_, i) => {
         const angle = (i * 360) / 16;
         const rad = (angle * Math.PI) / 180;
-        const x1 = 60 + 20 * Math.cos(rad);
-        const y1 = 60 + 20 * Math.sin(rad);
-        const x2 = 60 + 58 * Math.cos(rad);
-        const y2 = 60 + 58 * Math.sin(rad);
+        const x1 = round2(60 + 20 * Math.cos(rad));
+        const y1 = round2(60 + 20 * Math.sin(rad));
+        const x2 = round2(60 + 58 * Math.cos(rad));
+        const y2 = round2(60 + 58 * Math.sin(rad));
         return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#F5C842" strokeWidth="3" strokeOpacity="0.35" />;
       })}
       <circle cx="60" cy="60" r="18" fill="#F5C842" opacity="0.18" />

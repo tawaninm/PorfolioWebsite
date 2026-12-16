@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "smoke": "node tests/smoke/run.mjs"
   },
   "dependencies": {

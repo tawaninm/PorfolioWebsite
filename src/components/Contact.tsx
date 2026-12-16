@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { profile } from "@/data/profile";
 import { useVibe } from "./VibeProvider";
 
 /* ---- Fade-in wrapper ---- */
@@ -159,14 +160,14 @@ export default function Contact() {
           </div>
 
           <p className="font-body text-soft-white/80 text-lg max-w-md mx-auto lg:mx-0 mb-10 leading-relaxed">
-            Open for Summer 2027 internships (6 Apr – 30 Jun 2027) across Fullstack, QA Automation, AI Solution, and UX/UI Product Design.
+            Open for Summer 2027 internships ({profile.internshipWindow}) across Fullstack, QA Automation, AI Solution, and UX/UI Product Design.
           </p>
 
           {/* Social Links */}
           <div className="flex flex-wrap justify-center lg:justify-start gap-4">
-            <SocialLink href="https://github.com/tawaninm" icon={<FiGithub size={22} />} label="GitHub" color="hover:shadow-[0_0_20px_rgba(200,168,232,0.7)]" />
-            <SocialLink href="https://www.linkedin.com/in/thanatpat-promthong-9084a4212" icon={<FiLinkedin size={22} />} label="LinkedIn" color="hover:shadow-[0_0_20px_rgba(80,128,240,0.7)]" />
-            <SocialLink href="mailto:tawaninm13@gmail.com" icon={<FiMail size={22} />} label="Email" color="hover:shadow-[0_0_20px_rgba(255,45,120,0.7)]" />
+            <SocialLink href={profile.github} icon={<FiGithub size={22} />} label="GitHub" color="hover:shadow-[0_0_20px_rgba(200,168,232,0.7)]" />
+            <SocialLink href={profile.linkedin} icon={<FiLinkedin size={22} />} label="LinkedIn" color="hover:shadow-[0_0_20px_rgba(80,128,240,0.7)]" />
+            <SocialLink href={`mailto:${profile.email}`} icon={<FiMail size={22} />} label="Email" color="hover:shadow-[0_0_20px_rgba(255,45,120,0.7)]" />
           </div>
         </FadeSection>
 
@@ -204,7 +205,7 @@ export default function Contact() {
                 const message = (f.elements.namedItem("message") as HTMLTextAreaElement).value;
                 const subject = encodeURIComponent(`Portfolio contact from ${name}`);
                 const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-                window.location.href = `mailto:tawaninm13@gmail.com?subject=${subject}&body=${body}`;
+                window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
               }}
             >
               <div>

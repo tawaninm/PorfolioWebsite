@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 interface Particle {
@@ -12,37 +12,35 @@ interface Particle {
   delay: number;
   isStar: boolean;
   opacity: number;
+  drift: number;
+  pulse: number;
+}
+
+// Hero loads this component with ssr: false, so window and Math.random are safe in the initializer.
+function createParticles(): Particle[] {
+  const count = window.innerWidth < 640 ? 15 : 40;
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100, // random x from 0-100%
+    y: Math.random() * 100 + 10, // start slightly below top
+    size: Math.random() * 4 + 2, // 2px to 6px
+    duration: Math.random() * 20 + 20, // 20-40s upward float
+    delay: Math.random() * -20, // Negative delay so they're visible immediately
+    isStar: Math.random() > 0.7, // 30% are 4-point stars
+    opacity: Math.random() * 0.5 + 0.3, // 0.3 to 0.8 base opacity
+    drift: Math.random() > 0.5 ? 5 : -5,
+    pulse: 3 + Math.random() * 2,
+  }));
 }
 
 export default function Sparkles() {
-  const [particles, setParticles] = useState<Particle[]>([]);
-
-  useEffect(() => {
-    // Determine particle count based on screen width
-    const isMobile = window.innerWidth < 640;
-    const count = isMobile ? 15 : 40;
-
-    const newParticles = Array.from({ length: count }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100, // random x from 0-100%
-      y: Math.random() * 100 + 10, // start slightly below top
-      size: Math.random() * 4 + 2, // 2px to 6px
-      duration: Math.random() * 20 + 20, // 20-40s upward float
-      delay: Math.random() * -20, // Negative delay so they're visible immediately
-      isStar: Math.random() > 0.7, // 30% are 4-point stars
-      opacity: Math.random() * 0.5 + 0.3, // 0.3 to 0.8 base opacity
-    }));
-
-    setParticles(newParticles);
-  }, []);
-
-  if (particles.length === 0) return null;
+  const [particles] = useState(createParticles);
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       {particles.map((p) => {
         const animateY = [p.y, -20];
-        const animateX = [p.x, p.x + (Math.random() > 0.5 ? 5 : -5)];
+        const animateX = [p.x, p.x + p.drift];
         const pulseOpacity = [p.opacity, p.opacity + 0.3, p.opacity];
 
         return (
@@ -81,7 +79,7 @@ export default function Sparkles() {
                 delay: p.delay,
               },
               opacity: {
-                duration: 3 + Math.random() * 2,
+                duration: p.pulse,
                 repeat: Infinity,
                 repeatType: "mirror",
                 ease: "easeInOut",

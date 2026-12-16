@@ -1,3 +1,5 @@
+> Old notes. No page reads this file and some dates are out of date. Edit `src/data/profile.ts` instead.
+
 # My Profile Data
 # Fill in your real info — the About page reads directly from this file's exported data.
 
