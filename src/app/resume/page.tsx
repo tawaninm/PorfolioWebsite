@@ -38,8 +38,8 @@ const featuredProjects = [
     category: "User Research & Prototype",
     period: "Generation Thailand 2026",
     points: [
-      "Reviewed National Statistical Office (NSO) labor data (34% youth unemployment) and interviewed 5 career switchers and 2 HR managers to find where applicant screening breaks down in current ATS software.",
-      "Designed and prototyped a Skill-Proof Radar that scores transferable skills from portfolio work; the proposal was selected as a Top 10 Finalist (5th Reserve) nationwide.",
+      "Worked in a team of 5 that interviewed 5 career switchers and 2 HR staff, and used National Statistical Office data (people aged 20–24 were 34% of the unemployed in Q1 2026) to define the problem.",
+      "Improved the Lovable prototype as a developer: multi-job apply flow, mobile navigation and mascots. The proposal was selected in the Top 10 as the 5th reserve team.",
     ],
     tech: "User Interviews, Problem Framing, Figma, Prototype (Lovable)",
   },
@@ -58,8 +58,8 @@ const featuredProjects = [
     category: "User Research & Usability Testing",
     period: "2026",
     points: [
-      "Interviewed students and dorm owners to understand how dorm vacancies are found and matched.",
-      "Built personas, experience maps and interactive Figma prototypes, then ran usability tests that produced 15+ design insights.",
+      "Interviewed 3 first-year students in a team of 4 to understand how they search for a dorm near campus.",
+      "Led the Figma prototype (9 documented screens), then ran think-aloud usability tests with 3 students that logged 18 issues.",
     ],
     tech: "Figma, User Research, Usability Testing, Personas",
   },
@@ -76,10 +76,10 @@ const featuredProjects = [
     period: "2025 – Present",
     points: [
       "TAWAN-OS: personal multi-agent AI harness connecting local HTTP proxies, MCP servers (Figma, Obsidian, GitHub), and pytest secret-leak verification.",
-      "Disney Lorcana PlayLab: real-time multiplayer card game on AWS Serverless (WebSockets, Lambda, DynamoDB) with Playwright E2E tests grounded in OWASP Top 10.",
+      "Disney Lorcana PlayLab: two-player card game on AWS (EC2 Auto Scaling, WebSocket, Lambda, DynamoDB), load tested with 18,270 logins and 0 failures, with Playwright E2E tests.",
       "There, There, My Dear (Project_IntroGame): Unity 6 C# event-driven roguelike with anti-save-scum JSON persistence, 11 build scenes, and batch-mode QA tests.",
     ],
-    tech: "Python, TypeScript, C#, Unity 6, MCP, AWS Serverless, Playwright",
+    tech: "Python, TypeScript, C#, Unity 6, MCP, AWS, Playwright",
   },
 ];
 
@@ -136,8 +136,8 @@ const awards = [
     year: "2026",
   },
   {
-    name: "Top 10 Finalist Proposal — Generation Thailand Hackathon 2026",
-    detail: "Nationwide hackathon finalist for HybriCareer AI (BridgeAI) — labor market analytics & AI skill verification radar",
+    name: "Top 10 Proposal (5th Reserve) — Generation Thailand Hackathon 2026",
+    detail: "HybriCareer AI (BridgeAI): a proposal and prototype that help career switchers show their skills to recruiters",
     year: "2026",
   },
   {

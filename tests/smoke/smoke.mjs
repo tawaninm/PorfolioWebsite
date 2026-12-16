@@ -124,6 +124,10 @@ for (const [name, html] of [["home", home.html], ["resume", resume.html], ["case
 for (const [slug, strings] of Object.entries({
   "pilot-shortlink": ["https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev", "pilot-shortlink-b.onrender.com", "https://github.com/tawaninm/pilot-shortlink", "58/58", "20/20", "What AI did and what I decided"],
   contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "registry.webp", "What AI did and what I decided"],
+  "lorcana-cloud-playlab": ["18,270", "166–231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
+  "tawan-os-agent-harness": ["1,513", "ticket-check.webp", "What AI did and what I decided"],
+  "hybricareer-ai": ["5th reserve", "134,900 of 393,073", "no AI model is connected yet"],
+  "chao-dom": ["https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom", "Participant 3", "second round of testing"],
 })) {
   const page = await get(`/projects/${slug}`);
   for (const s of strings) check(`${slug} shows ${s}`, page.status === 200 && page.html.includes(s));

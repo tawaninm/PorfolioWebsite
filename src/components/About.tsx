@@ -24,7 +24,7 @@ const skillCategories = [
   { label: "Python · FastAPI · Node.js", color: "bg-mint text-dark-navy" },
   { label: "Playwright E2E & OWASP QA", color: "bg-electric-blue text-soft-white" },
   { label: "AI Agents · MCP · Evals", color: "bg-lavender text-dark-navy" },
-  { label: "AWS Serverless · SQL", color: "bg-sunset-gold text-dark-navy" },
+  { label: "AWS · SQL", color: "bg-sunset-gold text-dark-navy" },
   { label: "Unity 6 · C# Architecture", color: "bg-retro-yellow text-dark-navy" },
   { label: "Figma · Usability Testing", color: "bg-neon-magenta/20 text-dark-navy dark:text-sakura-white border border-neon-magenta/30" },
 ];
@@ -132,7 +132,7 @@ export default function About() {
 
               <div className="flex-1">
                 <p className="font-body text-dark-navy/90 dark:text-soft-white/90 leading-relaxed transition-colors duration-300">
-                  {profile.standing} IT student at KMITL (Year 3 Sem 1 GPA {profile.termGpa}) bridging UX/UI design systems and production engineering. At Gumon Technology, I authored 32 V1-to-V2 UX/UI requirements and a 121-token design system; across university and personal projects, I build AWS Serverless backends, AI agent workflows, Unity C# architectures, and Playwright/OWASP automated test suites.
+                  {profile.standing} IT student at KMITL (Year 3 Sem 1 GPA {profile.termGpa}) bridging UX/UI design systems and production engineering. At Gumon Technology, I authored 32 V1-to-V2 UX/UI requirements and a 121-token design system; across university and personal projects, I build AWS backends, AI agent workflows, Unity C# architectures, and Playwright/OWASP automated test suites.
                 </p>
 
                 {/* Manga speech bubble quote */}

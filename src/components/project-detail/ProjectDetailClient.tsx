@@ -440,7 +440,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                         <button
                           type="button"
                           aria-label={`View full size: ${section.imageCaption || section.title}`}
-                          className="relative block aspect-video md:aspect-[21/9] w-full cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink"
+                          className="relative block aspect-video w-full cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hot-pink"
                           onClick={() => {
                             const idx = allLightboxImages.indexOf(section.image!);
                             if (idx !== -1) openLightbox(idx);
@@ -614,7 +614,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           {/* Full Gallery */}
           {galleryImages.length > 0 && (
             <SlideInSection id="gallery" delay={0.04} className="py-12">
-              <SectionNumber n="05" />
+              <SectionNumber n={project.sections?.length ? String(project.sections.length).padStart(2, "0") : "05"} />
               <h2 className="font-display text-2xl md:text-3xl text-dark-navy dark:text-soft-white mb-6 -mt-2">
                 Visual Showcase &amp; Gallery
               </h2>

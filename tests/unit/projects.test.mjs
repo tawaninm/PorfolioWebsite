@@ -1,0 +1,65 @@
+// Lead case studies: English copy, and no claim that its source contradicts.
+// Usage: npm run test:unit
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const { projects } = await import("../../src/data/projects.ts");
+
+const LEADS = ["gumon-monstask", "pilot-shortlink", "contextforge", "lorcana-cloud-playlab", "tawan-os-agent-harness", "hybricareer-ai", "chao-dom"];
+// Thai names that may stay in Thai. Empty: no lead entry needs one today.
+const ALLOWED_THAI = [];
+
+const bySlug = (slug) => {
+  const entry = projects.find((p) => p.slug === slug);
+  assert.ok(entry, `${slug} exists`);
+  return entry;
+};
+
+for (const slug of LEADS) {
+  test(`${slug} has no Thai text`, () => {
+    let text = JSON.stringify(bySlug(slug));
+    for (const name of ALLOWED_THAI) text = text.replaceAll(name, "");
+    assert.deepEqual(text.match(/[\u0E00-\u0E7F][^"]{0,40}/g) ?? [], []);
+  });
+
+  test(`${slug} images exist in public/`, () => {
+    const p = bySlug(slug);
+    const images = [p.thumbnail, p.heroImage, ...p.gallery, ...(p.sections ?? []).map((s) => s.image)].filter((i) => i?.startsWith("/"));
+    assert.deepEqual(images.filter((i) => !existsSync(`${root}public${i}`)), []);
+    // The Next image optimizer answers 400 for a path with "&", so the file exists but never shows.
+    assert.deepEqual(images.filter((i) => i.includes("&")), []);
+  });
+}
+
+// Each pattern was on the site until 2026-12-16 and its source says otherwise.
+const CONTRADICTED = {
+  // STAGE3_EXPERIMENT_RESULTS.md: latency never measured, $10.29 billed in September, rules run in the browser, $connect checks no token
+  "lorcana-cloud-playlab": [/100 ?ms/i, /\$0(\.00)?\b/, /3,129/, /100% (serverless|unbiased|true)/i, /crypto-grade/i, /zero trust/i, /CloudFront/i],
+  // Not measured, or the count is different today
+  "tawan-os-agent-harness": [/500\+/, /\b[56]0%/, /self-healing/i, /dynamic (high-tier )?model balancing/i],
+  // The prototype calls no AI model and issues no signed badge; 34% is a share of the unemployed, not a rate
+  "hybricareer-ai": [/gemini/i, /cryptographic/i, /nationwide/i, /full-stack/i, /34% youth unemployment/i, /zero[- ]bias/i],
+  // Testers were second-year students, two dorms are compared, and the report proposes fixes without a second round
+  "chao-dom": [/3 (target )?freshmen/i, /up to (three|3)/i, /clustering/i, /100%/],
+};
+
+for (const [slug, patterns] of Object.entries(CONTRADICTED)) {
+  test(`${slug} makes no claim its source contradicts`, () => {
+    const text = JSON.stringify(bySlug(slug));
+    assert.deepEqual(patterns.filter((re) => re.test(text)).map(String), []);
+  });
+}
+
+test("pages outside the case studies do not repeat those claims", () => {
+  const wrong = [/youth unemployment/i, /nationwide/i, /AWS Serverless/, /dorm owners to understand/i];
+  const files = readdirSync(`${root}src`, { recursive: true }).filter((f) => /\.tsx?$/.test(f));
+  assert.ok(files.length > 20, "source files were found");
+  const hits = files.flatMap((f) => {
+    const source = readFileSync(`${root}src/${f}`, "utf8");
+    return wrong.filter((re) => re.test(source)).map((re) => `${f}: ${re}`);
+  });
+  assert.deepEqual(hits, []);
+});

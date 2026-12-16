@@ -42,7 +42,7 @@ export const education: Education[] = [
     summary: "Module: Multimedia & Game Development. Majoring in IT with focus on UX/UI design, and game development.",
     notes: [
       "Relevant coursework: Information System Analysis & Design (A), Visual Design Fundamentals (A), Game Design (A), Human Interface Design (B+), OOP Java (B+), Computer Graphics (B+), Cloud Computing, Web Development",
-      "Academic projects: There, There, My Dear (Unity 6 C# roguelike + batch QA), Disney Lorcana PlayLab (AWS Serverless + Playwright), Drive@KMITL (FastAPI/Next.js WebSocket)",
+      "Academic projects: There, There, My Dear (Unity 6 C# roguelike + batch QA), Disney Lorcana PlayLab (AWS + Playwright), Drive@KMITL (FastAPI/Next.js WebSocket)",
     ],
   },
   {

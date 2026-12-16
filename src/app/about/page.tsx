@@ -16,7 +16,7 @@ const content = {
   bio: [
     "Third-year Information Technology student at KMITL combining UX/UI design systems with full-stack TypeScript/Cloud engineering, AI agent workflows, and automated Playwright/OWASP QA.",
     "During my UX internship at Gumon Technology, I redesigned the MonsTask productivity UI with my mentor, authored 32 V1-to-V2 UX/UI requirements for the Business Analyst, and structured a 121-token 4-tier design system and 22-component MVP roadmap.",
-    "Across university and personal engineering work—including Disney Lorcana PlayLab (AWS Serverless + Playwright), There, There, My Dear (Unity 6 C# event architecture), and TAWAN-OS (multi-agent proxy harness)—I focus on verifiable reliability, clean boundaries, and clear cross-functional communication.",
+    "Across university and personal engineering work—including Disney Lorcana PlayLab (AWS + Playwright), There, There, My Dear (Unity 6 C# event architecture), and TAWAN-OS (multi-agent proxy harness)—I focus on verifiable reliability, clean boundaries, and clear cross-functional communication.",
   ],
   quotes: [
     { text: "stay hungry stay foolish  —Steve Jobs", bg: "bg-lavender/20", rotate: "-rotate-1" },
