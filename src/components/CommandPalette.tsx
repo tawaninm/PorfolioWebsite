@@ -77,7 +77,7 @@ export default function CommandPalette() {
 
     const items: ActionItem[] = [
       { id: "nav-home", group: "Navigation", title: "Home", subtitle: "Overview, Featured Projects & Tracks", onSelect: () => navigate("/") },
-      { id: "nav-projects", group: "Navigation", title: "All Projects (14)", subtitle: "Filter by Software & QA, AI & Agents, UX/UI, Game", onSelect: () => navigate("/projects") },
+      { id: "nav-projects", group: "Navigation", title: `All Projects (${projects.length})`, subtitle: "Filter by Software & QA, AI & Agents, UX/UI, Game", onSelect: () => navigate("/projects") },
       { id: "nav-resume", group: "Navigation", title: "Resume & 3-Track CV", subtitle: "Interactive CV & ATS PDF Downloads", onSelect: () => navigate("/resume") },
       { id: "nav-about", group: "Navigation", title: "About & Experience", subtitle: "KMITL Year 3, Gumon Technology, Teaching", onSelect: () => navigate("/about") },
       { id: "nav-activities", group: "Navigation", title: "Activities & Leadership", subtitle: "IT Openhouse, ITCAMP 22, Workshops", onSelect: () => navigate("/activities") },

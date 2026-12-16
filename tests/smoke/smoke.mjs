@@ -113,10 +113,27 @@ for (const [name, html] of [["home", home.html], ["resume", resume.html], ["case
   check(`${name} target=_blank links use noopener`, unsafe.length === 0, `${unsafe.length} unsafe`);
 }
 
-// Every route and all 14 project detail pages return 200 with real content
+// Retired project: old links land on the project list
+{
+  const res = await fetch(`${base}/projects/polygon-mesh`, { redirect: "manual" });
+  const location = res.headers.get("location") ?? "";
+  check("/projects/polygon-mesh redirects to /projects", res.status === 308 && new URL(location || "/", base).pathname === "/projects", `${res.status} ${location}`);
+}
+
+// Engineering case studies: live links, source links, and who did what
+for (const [slug, strings] of Object.entries({
+  "pilot-shortlink": ["https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev", "pilot-shortlink-b.onrender.com", "https://github.com/tawaninm/pilot-shortlink", "58/58", "20/20", "What AI did and what I decided"],
+  contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "What AI did and what I decided"],
+})) {
+  const page = await get(`/projects/${slug}`);
+  for (const s of strings) check(`${slug} shows ${s}`, page.status === 200 && page.html.includes(s));
+  check(`${slug} has no Thai text`, !/[\u0E00-\u0E7F]/.test(visible(page.html).replaceAll("ธนัทภัทร พรหมทอง", "")));
+}
+
+// Every route and all 15 project detail pages return 200 with real content
 const projectsHtml = projectsPage.html;
 const slugs = [...new Set([...projectsHtml.matchAll(/\/projects\/([a-z0-9-]+)/g)].map((m) => m[1]))];
-check("projects page lists 14 projects", slugs.length === 14, `found ${slugs.length}`);
+check("projects page lists 15 projects", slugs.length === 15, `found ${slugs.length}`);
 for (const path of ["/about", "/mini-work", "/activities", ...slugs.map((s) => `/projects/${s}`)]) {
   const page = await get(path);
   const text = page.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");

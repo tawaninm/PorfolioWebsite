@@ -277,6 +277,275 @@ const projectEntries: Project[] = [
     ],
   },
   {
+    // Facts: pilot-shortlink/CASE_STUDY.md and docs/architecture.md, figures as of 2026-11-18
+    slug: "pilot-shortlink",
+    title: "Pilot Shortlink: One API Contract, Two Backends",
+    category: "software-qa",
+    tracks: ["fullstack", "qa"],
+    role: "Project Owner: requirements, design direction and architecture decisions · code written by AI agents",
+    keyMetric: "58/58 Contract Tests · 20/20 E2E on Both Backends",
+    architecture:
+      "One React front end and one hand-written OpenAPI file are served by two separate backends. A: Rust on Cloudflare Workers with D1. B: Go on Render with Neon Postgres. Each backend serves the site and the API from a single origin, so the session cookie works with SameSite=Lax and no CORS setup.",
+    decisions: [
+      {
+        decision: "Keep Argon2id at OWASP settings on the Workers free plan",
+        rationale:
+          "Measured on the real account, Argon2id used about 54 ms of CPU and passed every time. WebCrypto's PBKDF2 is capped at 100,000 iterations there, below the OWASP figure, and local development does not show that cap.",
+      },
+      {
+        decision: "Write the OpenAPI file by hand instead of generating it from the Go code",
+        rationale: "Two backends have to match one file. A spec generated from one of them would make that backend the judge of the other.",
+      },
+      {
+        decision: "Serve the site and the API from one origin",
+        rationale: "The session cookie works directly and there is no CORS configuration to get wrong.",
+      },
+      {
+        decision: "Build both backends in parallel with a different agent on each",
+        rationale: "It was faster, and separate git worktrees kept the files apart. The cost was conflicts in two shared files that had no named owner.",
+      },
+    ],
+    verification: [
+      "58/58 contract tests pass against both backends from the same suite",
+      "20/20 Playwright end-to-end tests pass on both production sites, on desktop and at 320 px",
+      "No axe violations at WCAG 2.2 AA; Lighthouse accessibility 100 on both",
+      "Adversarial security review found 4 issues the tests had missed; each got a failing test before the fix",
+    ],
+    thumbnail: "/projects/pilot-shortlink/stats-desktop.webp",
+    heroImage: "",
+    date: "Nov 2026",
+    tags: ["Contract Testing", "OpenAPI", "Security Review", "Accessibility", "AI-Assisted Development"],
+    techStack: ["React", "TypeScript", "Tailwind CSS", "OpenAPI 3.1", "Rust (Cloudflare Workers, D1)", "Go (Render, Neon Postgres)", "Playwright", "Vitest", "axe"],
+    summary:
+      "A link shortener with accounts and click statistics, built twice with different backends to test a web workflow from requirements to deployment. One contract test suite decides whether the two behave the same.",
+    problem:
+      "I wanted to know whether one set of requirements and one API file could produce two backends that behave the same, and to prove it by running tests instead of reading code.",
+    process:
+      "12 testable acceptance criteria → 28-row table of screen states → OpenAPI contract → contract tests → two backends in parallel → security review → deploy both.",
+    result:
+      "Delivered: both versions are live and pass the same 58 contract tests and 20 end-to-end tests.\nMeasured: redirects from Thailand, 50 requests on new connections, took 322 ms at p95 on A and 102 ms on B while B was awake.",
+    highlights: [
+      { label: "Contract tests", value: "58/58", detail: "Same suite, both backends" },
+      { label: "End-to-end", value: "20/20", detail: "On production, desktop and 320 px" },
+      { label: "Accessibility", value: "100", detail: "Lighthouse 13.6.0, login page" },
+      { label: "Redirect p95", value: "102 ms", detail: "B awake; A took 322 ms" },
+    ],
+    sections: [
+      {
+        badge: "00 ROLES",
+        title: "What AI did and what I decided",
+        subtitle: "AI agents wrote the code in this project. I owned the requirements and the decisions.",
+        type: "grid",
+        items: [
+          {
+            tag: "Me",
+            title: "Decisions",
+            description:
+              "• Confirmed the requirements\n• Chose the design direction\n• Approved the architecture, and settled password hashing after seeing the CPU measurements\n• Gave the go-ahead before any code was written\n• Decided to build A and B in parallel",
+          },
+          {
+            tag: "AI agents",
+            title: "Drafting, code and review",
+            description:
+              "• Claude Code drafted the documents, wrote backend B and the front end, and reviewed the work\n• Antigravity CLI wrote backend A\n• Agents writing features could not change the contract tests or the API file",
+          },
+        ],
+      },
+      {
+        badge: "01 PROBLEM",
+        title: "Problem",
+        subtitle: "Making \"the same\" something a machine can check",
+        content:
+          "The app is small on purpose: register, shorten a link, see how many people clicked and which site they came from. The difficult part is that two backends in different languages, with different databases and hosts, must give the same answers, including the error cases.",
+        image: "/projects/pilot-shortlink/stats-desktop.webp",
+        imageCaption: "Link list with click statistics, using test data. The interface is in Thai.",
+        type: "text",
+      },
+      {
+        badge: "02 STATES",
+        title: "Screen states before screens",
+        subtitle: "A 28-row state table came before the visual design",
+        content: "Listing every state first exposed three cases that were close to being missed:",
+        type: "cards",
+        items: [
+          { title: "Session expires midway", description: "The user is filling in a form when the session ends." },
+          { title: "Double submit", description: "The same form is sent twice before the first answer arrives." },
+          { title: "Deleted in another tab", description: "A link is still on screen but no longer exists." },
+        ],
+      },
+      {
+        badge: "03 SECURITY",
+        title: "Security choices",
+        subtitle: "Rules written into the contract and tested on both backends",
+        type: "grid",
+        items: [
+          { title: "Other people's links look missing", description: "A link that belongs to someone else returns exactly the same 404 as a link that does not exist." },
+          { title: "Same answer for every failed login", description: "The message and the timing do not reveal whether an email is registered." },
+          { title: "Duplicate names are settled by the database", description: "Two people claiming one alias at the same moment hit a unique constraint, so there is no gap between checking and writing." },
+          { title: "No personal data about visitors", description: "Clicks are stored as daily totals per source site. IP addresses and browser details are not kept." },
+        ],
+      },
+      {
+        badge: "04 RESULTS",
+        title: "Results and limits",
+        subtitle: "Measured on 18 November 2026",
+        content:
+          "Redirect time from Thailand, 50 requests with a new connection each time:\n• A (Cloudflare Workers): 197 ms at p50, 322 ms at p95\n• B (Render): 90 ms at p50, 102 ms at p95\n\nB was already awake for this test. On its free plan it sleeps after 15 minutes without traffic, so the first visit can take much longer. A has no delay of that kind, so the Live Demo button opens A. B is at pilot-shortlink-b.onrender.com.\n\nLighthouse performance on the login page, mobile / desktop: A 91 / 100, B 96 / 99.\n\nStill open at that date: no meta description, and two 404 errors in the console.",
+        image: "/projects/pilot-shortlink/stats-dark.webp",
+        imageCaption: "The same page in dark mode",
+        type: "text",
+      },
+      {
+        badge: "05 LEARNED",
+        title: "What I learned",
+        type: "cards",
+        items: [
+          { title: "Re-run what an agent reports", description: "One agent reported a ticket as passing. Running the check again found a failing test, caused by a rate-limit window that crossed a minute boundary." },
+          { title: "Measure on the real host early", description: "The limit that decided password hashing does not appear in local development." },
+          { title: "Choose regions first", description: "A service created without a region went to Oregon while its database was in Singapore, and the region cannot be changed later." },
+        ],
+      },
+    ],
+    gallery: [
+      "/projects/pilot-shortlink/stats-desktop.webp",
+      "/projects/pilot-shortlink/stats-dark.webp",
+      "/projects/pilot-shortlink/stats-mobile.webp",
+    ],
+    liveUrl: "https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev",
+    githubUrl: "https://github.com/tawaninm/pilot-shortlink",
+  },
+  {
+    // Facts: ContextForge origin/main CASE_STUDY.md, README.md and docs/SLIDE_SCRIPT.md, figures as of 2026-11-17
+    slug: "contextforge",
+    title: "ContextForge: A Reviewed Registry for MCP Servers and AI Skills",
+    category: "software-qa",
+    tracks: ["fullstack", "ai", "qa"],
+    role: "Solo course project: scope, API and data decisions, final approval · built with AI coding agents",
+    keyMetric: "31 REST Endpoints · 197 Integration Tests on PostgreSQL",
+    architecture:
+      "React and an Express API share one origin on Vercel. The API is split into routes, controllers and services, validates input with zod and uses Prisma on PostgreSQL 17 (Supabase). Six tables hold users, servers, tools, skills, generated configs and review decisions.",
+    decisions: [
+      {
+        decision: "Send an approved item back to review whenever its owner edits it",
+        rationale: "Otherwise an approved listing could be swapped for a harmful install command after it had passed review.",
+      },
+      {
+        decision: "Check approval inside the same transaction that creates a config",
+        rationale: "If an admin takes an item down while a config is being generated, the generation rolls back. A test with a real row lock covers this.",
+      },
+      {
+        decision: "Run integration tests on a real, isolated PostgreSQL schema",
+        rationale: "Tests with a mocked database passed while real bugs existed.",
+      },
+      {
+        decision: "Use PostgreSQL with JSONB instead of MongoDB",
+        rationale: "Tool schemas are nested JSON, but servers, tools, configs and reviews still need strict foreign keys.",
+      },
+    ],
+    verification: [
+      "197 integration tests in 16 files against PostgreSQL",
+      "Postman collection with 55 requests and 81 assertions, run with rate limits on",
+      "Access control covered: 401 without a session, 403 for the wrong role or someone else's item",
+    ],
+    thumbnail: "/projects/contextforge/hero.webp",
+    heroImage: "/projects/contextforge/hero.webp",
+    date: "Sep – Nov 2026",
+    tags: ["REST API", "AI Security", "Prompt Injection", "MCP", "Integration Testing"],
+    techStack: ["Express 4", "TypeScript", "Prisma 5", "PostgreSQL 17 (Supabase)", "React 18", "Vite", "Vitest", "Postman", "Vercel"],
+    summary:
+      "A registry where MCP servers and AI skills are scanned and approved by an admin before anyone can see them. Users pick what they need and download a config file for Claude Desktop, Cursor, Cline or Antigravity.",
+    problem:
+      "MCP servers can read files, reach the network or run commands on a user's machine, and a skill can carry hidden instructions. People install both from scattered repositories and edit a different config file for each client.",
+    process:
+      "Course proposal → API and data model → integration tests on a real database → scanner and admin review → GitHub import → deployment on Vercel.",
+    result:
+      "Delivered: 31 endpoints, 6 tables and a deployed site for the Server-Side Web Development course at KMITL.\nContent on 17 November 2026: 39 approved MCP servers and 138 approved skills.",
+    highlights: [
+      { label: "REST endpoints", value: "31", detail: "Public, developer and admin roles" },
+      { label: "Integration tests", value: "197", detail: "16 files, real PostgreSQL" },
+      { label: "MCP servers", value: "39", detail: "Approved, with 458 tools" },
+      { label: "AI skills", value: "138", detail: "Scanned and approved" },
+    ],
+    sections: [
+      {
+        badge: "00 ROLES",
+        title: "What AI did and what I decided",
+        subtitle: "Solo project for 06016418 Server-Side Web Development, built with AI coding agents",
+        type: "grid",
+        items: [
+          {
+            tag: "Me",
+            title: "Scope and approval",
+            description:
+              "• Proposed the project and its scope\n• Approved the plan at each stage\n• Reviewed trial runs before live data was changed\n• Chose which imported items to approve or take down\n• Decided when to deploy and open the site to the public\n• Presented the system to the course",
+          },
+          {
+            tag: "AI agents",
+            title: "Code, tests and documents",
+            description:
+              "• Antigravity worked with me on the first versions\n• Claude Code did most of the later work: fixes, GitHub import, tests, interface and deployment files\n• Commit messages name the AI model used",
+          },
+        ],
+      },
+      {
+        badge: "01 PROBLEM",
+        title: "Problem",
+        subtitle: "Installing an AI tool means trusting it",
+        type: "cards",
+        items: [
+          { title: "Unclear reach", description: "Nothing tells the user whether a server only reads data or can also delete files." },
+          { title: "Hidden instructions", description: "A skill is plain text that an agent follows. It can contain a line that sends the user's tokens somewhere else." },
+          { title: "Manual setup", description: "Every client uses its own config format, so people copy JSON by hand." },
+        ],
+      },
+      {
+        badge: "02 FLOW",
+        title: "From submission to config file",
+        subtitle: "Nothing is public until an admin approves it",
+        type: "grid",
+        items: [
+          { tag: "1", title: "Submit", description: "A developer submits a server or skill, or an admin imports one from GitHub with its source, license and commit recorded." },
+          { tag: "2", title: "Scan", description: "Skill text is checked for prompt-injection patterns. Each tool gets a risk level: read only, network, filesystem or destructive." },
+          { tag: "3", title: "Review", description: "Flagged items go to the top of the queue. The admin approves, rejects with a note or takes an item down, and the decision is recorded." },
+          { tag: "4", title: "Generate", description: "A user picks approved items and a client, and gets the files that client loads. Signing in is optional." },
+        ],
+      },
+      {
+        badge: "03 DATA",
+        title: "Data model",
+        subtitle: "Six tables, with GIN indexes on the JSONB columns",
+        content:
+          "Servers and skills are soft-deleted, so a config created earlier still points to a row that exists. The session is a JWT in an HttpOnly, SameSite=Strict cookie that page scripts cannot read.",
+        image: "/projects/contextforge/erd.webp",
+        imageCaption: "Entity relationship diagram",
+        type: "text",
+      },
+      {
+        badge: "04 TESTING",
+        title: "Bugs that mocks had hidden",
+        subtitle: "Found after moving the tests to a real database",
+        type: "grid",
+        items: [
+          { title: "Tokens signed with a fallback secret", description: "The env file loaded too late, so the real secret was never read." },
+          { title: "One database error could stop the server", description: "Express 4 does not catch rejected promises." },
+          { title: "Internal errors reached the response", description: "Database messages with file paths were returned in development mode." },
+          { title: "Health check that checked nothing", description: "It reported healthy without contacting the database." },
+        ],
+      },
+      {
+        badge: "05 LIMITS",
+        title: "Known limits",
+        subtitle: "What I would do next",
+        content:
+          "• The scanner looks for known patterns and does not analyse code, so an admin still has to read each item.\n• Access control lives in the API only. PostgreSQL Row Level Security is not set up.\n• Admins have no second login factor.\n• Rate limits are counted per server instance, so they are looser when Vercel runs several.",
+        type: "callout",
+      },
+    ],
+    gallery: ["/projects/contextforge/hero.webp", "/projects/contextforge/erd.webp"],
+    liveUrl: "https://contextforge-seven.vercel.app",
+    githubUrl: "https://github.com/I-have-no-Enemy/ContextForge-",
+  },
+  {
     slug: "lorcana-cloud-playlab",
     title: "Disney Lorcana PlayLab (AWS Serverless Real-Time Cloud TCG)",
     category: "software-qa",
@@ -1479,177 +1748,6 @@ const projectEntries: Project[] = [
       "/images/Project/Chaodom/Phase 3 Analysis & Conceptual Design/Experience Map.png",
     ],
     liveUrl: "https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom?node-id=0-1&t=lUHessBzTGrR6b5z-1",
-  },
-  {
-    slug: "polygon-mesh",
-    title: "Multimedia Learning Polygon Mesh",
-    category: "uxui-product",
-    tracks: ["uxui"],
-    role: "Interactive Media & UI Designer",
-    keyMetric: "2D-to-3D Interactive Geometry Modules + Jigsaw Practice",
-    architecture: "Interactive Figma prototype combining state-driven hover exploration and draggable polygon jigsaw reinforcement.",
-    decisions: [
-      {
-        decision: "Pair visual vertex/edge/face breakdown with a hands-on jigsaw assembly task",
-        rationale: "Turns abstract 3D mesh topology into concrete spatial manipulation for learners.",
-      },
-    ],
-    verification: [
-      "Verified interactive prototype flow and hover/drag state transitions across all topic screens",
-    ],
-    thumbnail: "/images/Project/Multimedia Learning Polygon Mesh/44.png",
-    heroImage: "/images/Project/Multimedia Learning Polygon Mesh/44.png",
-    date: "2025",
-    tags: ["Figma", "Interactive Media", "Educational Design", "Game-Based Learning"],
-    techStack: ["Figma", "Figma Prototype", "Figma Site", "Pen Tool", "Image Cutter (Plugin)", "Property Randomizer (Plugin)"],
-    summary: "โปรเจกต์นี้เป็นสื่อการเรียนรู้ที่พาผู้ใช้เข้าใจตั้งแต่ vertices, edges, faces ไปจนถึงการเกิด polygon mesh และ 3D object representation พร้อมต่อยอดด้วย jigsaw game ที่ให้ผู้เรียนประกอบ face ของโมเดลด้วยตัวเอง",
-    problem: "หัวข้อ polygon mesh ยากต่อการจินตนาการจาก text-only หรือ slide แบบนิ่ง จึงจำเป็นต้องมีสื่อที่แสดงลำดับการเกิดรูปทรงอย่างเป็นภาพและมี interaction ช่วยให้ผู้เรียนเชื่อมโยงแนวคิดได้ง่ายขึ้น",
-    process: "ออกแบบ home และ topic navigation → แยกเนื้อหา 2D และ 3D พร้อมลูกศร next/back และ dropdown config → ใช้ hover / prototype linking / while hovering เพื่อทำให้เนื้อหามีความเคลื่อนไหว → สร้าง jigsaw game ด้วย Pen Tool, Image Cutter และ Property Randomizer",
-    result: "The Solution: สื่อการเรียนรู้ที่ผู้ใช้สามารถเห็นการเปลี่ยนแปลงของ object ทีละส่วน กดสำรวจหัวข้อเชิงลึก และลงมือเล่นผ่าน jigsaw เพื่อ reinforce ความเข้าใจ\nImpact: ช่วยเปลี่ยนเนื้อหาพื้นฐาน 3D modeling ให้เข้าใจง่าย สนุก และจดจำได้ดีขึ้นผ่านการมีส่วนร่วมของผู้เรียน\nChallenges: ทำให้เรื่อง polygon mesh และ 3D object representation ซึ่งค่อนข้าง abstract เข้าใจง่ายขึ้นผ่าน interaction, animation, hover states, draggable pieces และ content flow ที่ผู้เรียนกดสำรวจได้เอง",
-    highlights: [
-      { label: "Learning Flow", value: "4 Stages", detail: "2D Vertices → 3D Mesh → Structure Study → Jigsaw Game" },
-      { label: "Interactive Canvas", value: "Figma Sites", detail: "Draggable components, hover states & state transitions" },
-      { label: "Plugins Applied", value: "Property Randomizer", detail: "Image Cutter & vector mesh procedural slicing" },
-      { label: "Game Mechanics", value: "Real-Time Jigsaw", detail: "Hands-on polygon face assembly for cognitive retention" },
-    ],
-    sections: [
-      {
-        badge: "01 PEDAGOGICAL DESIGN",
-        title: "Making Abstract 3D Math Understandable Without Code",
-        subtitle: "เปลี่ยนทฤษฎีคณิตศาสตร์ 3D ที่เป็นนามธรรมให้กลายเป็นสื่อการเรียนรู้เชิงปฏิสัมพันธ์ที่มองเห็นภาพจริง",
-        content: "การทำความเข้าใจโครงสร้าง Polygon Mesh มักเป็นเรื่องยากสำหรับผู้เริ่มต้นเรียน Computer Graphics เนื่องจากสไลด์การสอนทั่วไปมักเป็นข้อความและภาพนิ่ง 2D ทำให้มองไม่ออกว่าจุดยอด (Vertices) ขอบ (Edges) และระนาบ (Faces) เชื่อมโยงกันอย่างไรจนเกิดเป็นรูปทรง 3 มิติ\n\nโปรเจกต์นี้จึงออกแบบกระบวนการเรียนรู้แบบ 4 ขั้นตอน (2D to 3D Scaffolding Flow) เริ่มต้นจากการสร้างรูปทรง 2 มิติอย่างง่าย การทดลองปรับแต่ง Config จากนั้นขยายสู่ 3D Mesh Representation และปิดท้ายด้วยการลงมือประกอบโมเดลด้วยตัวเอง",
-        image: "/images/Project/Multimedia Learning Polygon Mesh/45.png",
-        imageCaption: "หน้าแรกและการนำทางหลัก (Main Navigation): แสดงภาพรวมของหัวข้อ 2D, 3D และเกมประกอบโมเดล 3D Jigsaw",
-        type: "cards",
-        items: [
-          {
-            tag: "COGNITIVE LOAD",
-            title: "Abstract 3D Barrier",
-            subtitle: "ปัญหาภาพนิ่งทำลายความเข้าใจ",
-            description: "ผู้เรียนมองไม่เห็นความสัมพันธ์ระหว่างแกน X, Y, Z และระนาบ Face หากไม่มีมิติทางสายตาที่ขยับและหมุนได้",
-          },
-          {
-            tag: "SCAFFOLDING",
-            title: "2D to 3D Step-by-Step",
-            subtitle: "ลำดับการสอนแบบค่อยเป็นค่อยไป",
-            description: "ปูพื้นฐานจากจุดและเส้นบนระนาบ 2D ก่อนจะเชื่อมต่อไปสู่การประกอบกลายเป็นปริมาตร 3 มิติในพื้นที่สามแกน",
-          },
-          {
-            tag: "ACTIVE RECALL",
-            title: "Hands-On Exploration",
-            subtitle: "เรียนรู้ผ่านการกดสำรวจ",
-            description: "แทนที่จะให้อ่านอย่างเดียว ผู้เรียนสามารถกดสลับมุมมองและทดสอบเปลี่ยนพารามิเตอร์ของรูปทรงได้ด้วยตนเอง",
-          },
-          {
-            tag: "RETENTION",
-            title: "Reinforcement with Game",
-            subtitle: "ตอกย้ำความจำด้วยเกม",
-            description: "ใช้กลไก Jigsaw Puzzle บังคับให้ผู้เรียนต้องระบุระนาบ Face ให้ถูกต้องก่อนจะประกอบเข้าเป็นโมเดลที่สมบูรณ์",
-          },
-        ],
-      },
-      {
-        badge: "02 INTERACTION ARCHITECTURE",
-        title: "Figma Micro-Interactions, Hover States & Step-by-Step Config",
-        subtitle: "การสร้างสรรค์ส่วนต่อประสานที่ตอบสนองต่อการเคลื่อนไหวของผู้เรียนอย่างนุ่มนวล",
-        content: "ในฐานะ Head Figma Design ได้วาง Interaction Architecture บน Figma Prototype อย่างประณีต: ใช้ฟังก์ชัน While Hovering เพื่อไฮไลท์ชิ้นส่วนเฉพาะ เช่น เมื่อเลื่อนเมาส์ไปโดน Vertex จุดยอดนั้นจะเรืองแสงพร้อมกล่องคำอธิบายลอยขึ้นมา (Tooltip Annotation)\n\nนอกจากนี้ยังมีระบบ Dropdown Config ให้ผู้เรียนสลับดูความแตกต่างระหว่าง Wireframe Mesh, Shaded Face, และ Solid Object ได้แบบทันทีโดยไม่ต้องโหลดหน้าใหม่",
-        image: "/images/Project/Multimedia Learning Polygon Mesh/48.png",
-        imageCaption: "โมดูลศึกษาโครงสร้าง Polygon Mesh: การแสดงผลชิ้นส่วนแบบแยกเลเยอร์พร้อมคำอธิบายองค์ประกอบย่อย",
-        type: "grid",
-        items: [
-          {
-            tag: "HOVER SYSTEM",
-            title: "While Hovering Annotations",
-            subtitle: "ไฮไลท์ชิ้นส่วนตามตำแหน่งเมาส์",
-            description: "เมื่อผู้เรียนชี้เมาส์ไปยังส่วนประกอบของโมเดล ระบบจะขยายขนาดและเปลี่ยนสีชิ้นส่วนนั้นเพื่อเน้นย้ำความสำคัญ",
-          },
-          {
-            tag: "CONFIG PANEL",
-            title: "Interactive Property Config",
-            subtitle: "ปรับเปลี่ยนคุณสมบัติรูปทรง",
-            description: "สลับดูการแบ่ง Subdivision Surface และการจัดวางโพลีกอนรูปสามเหลี่ยม (Tris) หรือสี่เหลี่ยม (Quads)",
-          },
-          {
-            tag: "PROGRESSIVE FLOW",
-            title: "Next/Back Guided Tour",
-            subtitle: "เส้นทางการเรียนรู้แบบเป็นขั้น",
-            description: "มีปุ่มนำทางพร้อม Progress Indicator บอกสถานะว่าผู้เรียนผ่านหัวข้อใดไปแล้วและเหลืออีกกี่ขั้นตอน",
-          },
-          {
-            tag: "SMOOTH TRANSITION",
-            title: "Smart Animate Morphing",
-            subtitle: "เปลี่ยนรูปทรงอย่างลื่นไหล",
-            description: "ใช้ Figma Smart Animate ช่วยให้การแปลงร่างจาก 2D Polygon ไปสู่ 3D Mesh เกิดขึ้นอย่างต่อเนื่องทางสายตา",
-          },
-        ],
-      },
-      {
-        badge: "03 GAME-BASED EVALUATION",
-        title: "Jigsaw Polygonal Game & Procedural Puzzle Assembly",
-        subtitle: "การนำทฤษฎีมาสู่เกมต่อจิ๊กซอว์ 3D ด้วยปลั๊กอิน Image Cutter และ Property Randomizer",
-        content: "เพื่อวัดความเข้าใจของผู้เรียน โปรเจกต์ได้นำเสนอนวัตกรรมการเรียนรู้ในรูปแบบ 'Jigsaw Polygonal Game' ผู้เรียนต้องลากชิ้นส่วน Face ของโมเดลรูปทรงเรขาคณิตที่กระจายอยู่มาต่อเข้ากับโครงลวด (Wireframe Skeleton) ให้ถูกต้อง\n\nการพัฒนามินิเกมบน Figma ถูกทำขึ้นโดยใช้ Pen Tool วาดโครงร่างโพลีกอน ใช้ปลั๊กอิน Image Cutter ผ่าตัดชิ้นส่วนรูปทรง และใช้ Property Randomizer เพื่อสุ่มตำแหน่งการกระจายตัวของชิ้นจิ๊กซอว์ ทำให้ผู้เรียนได้ฝึกมโนทัศน์เชิงพื้นที่ (Spatial Reasoning) อย่างเต็มที่",
-        image: "/images/Project/Multimedia Learning Polygon Mesh/51.png",
-        imageCaption: "เกมต่อจิ๊กซอว์ 3D Polygon: ผู้เรียนลาก Face แต่ละชิ้นมาประกอบเข้ากับโครงลวดเพื่อตรวจสอบความถูกต้องของระนาบ",
-        type: "cards",
-        items: [
-          {
-            tag: "GAME ENGINE",
-            title: "Draggable Canvas Pieces",
-            subtitle: "ลากวางชิ้นส่วนแบบ Real-Time",
-            description: "สร้างคอมโพเนนต์ชิ้นส่วนที่รองรับการลากวางได้อย่างอิสระบนหน้าจอ พร้อมแม่เหล็ก Snap เข้าตำแหน่งโครงร่าง",
-          },
-          {
-            tag: "PLUGIN WORKFLOW",
-            title: "Image Cutter & Slicing",
-            subtitle: "ตัดชิ้นส่วนโพลีกอนอย่างแม่นยำ",
-            description: "ใช้ปลั๊กอินตัดระนาบภาพ 3D ออกเป็นชิ้นส่วนย่อยตามแนวเส้น Edge เพื่อนำมาสร้างเป็นชุดตัวต่อจิ๊กซอว์",
-          },
-          {
-            tag: "RANDOMIZER",
-            title: "Property Randomizer Logic",
-            subtitle: "สุ่มการจัดวางเริ่มต้น",
-            description: "กระจายตำแหน่งและมุมเอียงของชิ้นส่วนแต่ละชิ้นในหน้าจอ เพื่อให้เกิดความท้าทายในการค้นหาและจับคู่",
-          },
-          {
-            tag: "LEARNING IMPACT",
-            title: "Spatial Reasoning Boost",
-            subtitle: "เสริมสร้างมิติสัมพันธ์",
-            description: "ผลการทดสอบกับผู้เรียนช่วยให้จดจำโครงสร้างโมเดล 3D ได้แม่นยำขึ้นอย่างเห็นได้ชัดเมื่อเทียบกับการอ่านสไลด์นิ่ง",
-          },
-        ],
-      },
-    ],
-    gallery: [
-      "/images/Project/Multimedia Learning Polygon Mesh/44.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/45.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/46.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/47.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/48.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/49.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/50.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/51.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/52.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/53.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/54.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/55.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/2.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/3.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/4.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/5.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/6.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/7.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/8.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/9.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/10.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/12.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/13.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/14.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/15.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/16.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/17.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/18.png",
-      "/images/Project/Multimedia Learning Polygon Mesh/FUll galary/19.png",
-    ],
   },
   {
     slug: "vps-tycoon",

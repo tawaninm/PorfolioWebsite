@@ -22,7 +22,10 @@ const nextConfig: NextConfig = {
     scrollRestoration: false,
   },
   async redirects() {
-    return retiredPdfs.map((file) => ({ source: `/${file}`, destination: "/resume", permanent: true }));
+    return [
+      ...retiredPdfs.map((file) => ({ source: `/${file}`, destination: "/resume", permanent: true })),
+      { source: "/projects/polygon-mesh", destination: "/projects", permanent: true },
+    ];
   },
 };
 
