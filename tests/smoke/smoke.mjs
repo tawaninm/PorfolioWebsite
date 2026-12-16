@@ -113,11 +113,11 @@ for (const [name, html] of [["home", home.html], ["resume", resume.html], ["case
   check(`${name} target=_blank links use noopener`, unsafe.length === 0, `${unsafe.length} unsafe`);
 }
 
-// Retired project: old links land on the project list
-{
-  const res = await fetch(`${base}/projects/polygon-mesh`, { redirect: "manual" });
+// Retired projects: old links land on the project list
+for (const path of ["/projects/polygon-mesh", "/projects/hybricareer-ai"]) {
+  const res = await fetch(`${base}${path}`, { redirect: "manual" });
   const location = res.headers.get("location") ?? "";
-  check("/projects/polygon-mesh redirects to /projects", res.status === 308 && new URL(location || "/", base).pathname === "/projects", `${res.status} ${location}`);
+  check(`${path} redirects to /projects`, res.status === 308 && new URL(location || "/", base).pathname === "/projects", `${res.status} ${location}`);
 }
 
 // Engineering case studies: live links, source links, and who did what
@@ -126,22 +126,27 @@ for (const [slug, strings] of Object.entries({
   contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "registry.webp", "What AI did and what I decided"],
   "lorcana-cloud-playlab": ["18,270", "166–231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
   "tawan-os-agent-harness": ["1,513", "ticket-check.webp", "What AI did and what I decided"],
-  "hybricareer-ai": ["5th reserve", "134,900 of 393,073", "no AI model is connected yet"],
   "chao-dom": ["https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom", "Participant 3", "second round of testing"],
+  "gumon-monstask": ["Token explorer", "mapped.surface.action.default", "v0.1 token file"],
 })) {
   const page = await get(`/projects/${slug}`);
   for (const s of strings) check(`${slug} shows ${s}`, page.status === 200 && page.html.includes(s));
-  check(`${slug} has no Thai text`, !/[\u0E00-\u0E7F]/.test(visible(page.html).replaceAll("ธนัทภัทร พรหมทอง", "")));
+  check(`${slug} has no Thai text`, !/[\u0E00-\u0E7F]/.test(visible(page.html.replace(/<nav[\s\S]*?<\/nav>/g, "")).replaceAll("ธนัทภัทร พรหมทอง", "")));
 }
 
-// Every route and all 15 project detail pages return 200 with real content
+// Every route and all 14 project detail pages return 200 with real content
 const projectsHtml = projectsPage.html;
 const slugs = [...new Set([...projectsHtml.matchAll(/\/projects\/([a-z0-9-]+)/g)].map((m) => m[1]))];
-check("projects page lists 15 projects", slugs.length === 15, `found ${slugs.length}`);
+check("projects page lists 14 projects", slugs.length === 14, `found ${slugs.length}`);
 for (const path of ["/about", "/mini-work", "/activities", ...slugs.map((s) => `/projects/${s}`)]) {
   const page = await get(path);
   const text = page.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");
   check(`${path} returns 200 with content`, page.status === 200 && text.replace(/\s+/g, " ").length > 500, `status ${page.status}`);
+
+  // The optimizer answers 400 for some characters in a path, so a file that exists can still be a broken image
+  const images = [...new Set([...page.html.matchAll(/src="(\/_next\/image\?url=[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&#x27;/g, "'")))];
+  const broken = (await Promise.all(images.map(async (src) => ((await fetch(`${base}${src}`)).ok ? null : src)))).filter(Boolean);
+  check(`${path} images all load`, broken.length === 0, broken.join(" "));
 }
 
 // Verify all /activities optimized images return 200 (catches non-ASCII / Next Image optimizer 400s)

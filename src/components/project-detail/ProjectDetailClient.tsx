@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -10,6 +11,9 @@ import ParallaxShapes from "./ParallaxShapes";
 import ImageLightbox from "./ImageLightbox";
 import ProjectNav from "./ProjectNav";
 import { useVibe } from "../VibeProvider";
+
+// Loaded only on the page that has the block
+const TokenExplorer = dynamic(() => import("./TokenExplorer"));
 
 /* ---- Category tag color map ---- */
 const categoryBg: Record<ProjectCategory, string> = {
@@ -505,6 +509,8 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                         ))}
                       </div>
                     )}
+
+                    {section.widget === "gumon-tokens" && <TokenExplorer />}
                   </SlideInSection>
                   <div className="h-px bg-gradient-to-r from-transparent via-vinyl-dark/15 dark:via-soft-white/10 to-transparent" />
                 </div>

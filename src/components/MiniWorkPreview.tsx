@@ -36,7 +36,7 @@ export const miniWorks: MiniWork[] = [
     type: "ui",
     date: "2025",
     gradient: "from-sky-cyan/40 to-mint/30",
-    image: "/images/miniwork/Challenge2 Onboarding spotlight.png",
+    image: "/images/miniwork/Challenge2 Onboarding spotlight.webp",
     figmaLink: "https://www.figma.com/design/EhXJEMz5R40cT9YnEGa5Ki/Design-challenge02-Onboarding--spotlight-?node-id=0-1&t=bIXNKvHTyEmsWYgM-1",
   },
   {
@@ -45,7 +45,7 @@ export const miniWorks: MiniWork[] = [
     type: "ui",
     date: "2025",
     gradient: "from-retro-yellow/40 to-peach/30",
-    image: "/images/miniwork/Design challenge03 Entering data.png",
+    image: "/images/miniwork/Design challenge03 Entering data.webp",
     figmaLink: "https://www.figma.com/design/12kUTYNxw1FN7LTPdjKrnB/Design-challenge03-Entering-data?node-id=0-1&t=w6FsVXh2iIUP7Ic6-1",
   },
   {

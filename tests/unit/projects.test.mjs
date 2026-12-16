@@ -1,14 +1,14 @@
 // Lead case studies: English copy, and no claim that its source contradicts.
 // Usage: npm run test:unit
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const { projects } = await import("../../src/data/projects.ts");
 
-const LEADS = ["gumon-monstask", "pilot-shortlink", "contextforge", "lorcana-cloud-playlab", "tawan-os-agent-harness", "hybricareer-ai", "chao-dom"];
+const LEADS = ["gumon-monstask", "pilot-shortlink", "contextforge", "lorcana-cloud-playlab", "tawan-os-agent-harness", "chao-dom"];
 // Thai names that may stay in Thai. Empty: no lead entry needs one today.
 const ALLOWED_THAI = [];
 
@@ -40,8 +40,6 @@ const CONTRADICTED = {
   "lorcana-cloud-playlab": [/100 ?ms/i, /\$0(\.00)?\b/, /3,129/, /100% (serverless|unbiased|true)/i, /crypto-grade/i, /zero trust/i, /CloudFront/i],
   // Not measured, or the count is different today
   "tawan-os-agent-harness": [/500\+/, /\b[56]0%/, /self-healing/i, /dynamic (high-tier )?model balancing/i],
-  // The prototype calls no AI model and issues no signed badge; 34% is a share of the unemployed, not a rate
-  "hybricareer-ai": [/gemini/i, /cryptographic/i, /nationwide/i, /full-stack/i, /34% youth unemployment/i, /zero[- ]bias/i],
   // Testers were second-year students, two dorms are compared, and the report proposes fixes without a second round
   "chao-dom": [/3 (target )?freshmen/i, /up to (three|3)/i, /clustering/i, /100%/],
 };
@@ -62,4 +60,20 @@ test("pages outside the case studies do not repeat those claims", () => {
     return wrong.filter((re) => re.test(source)).map((re) => `${f}: ${re}`);
   });
   assert.deepEqual(hits, []);
+});
+
+const sources = readdirSync(`${root}src`, { recursive: true })
+  .filter((f) => /\.(tsx?|css)$/.test(f))
+  .map((f) => [f, readFileSync(`${root}src/${f}`, "utf8")]);
+
+test("HybriCareer is off the site (Tawan, 2026-12-16)", () => {
+  assert.deepEqual(sources.filter(([, text]) => /hybricareer|bridgeai/i.test(text)).map(([f]) => f), []);
+});
+
+test("images used in src exist and stay under 1 MB", () => {
+  const used = new Set(sources.flatMap(([, text]) => text.match(/\/(?:images|projects)\/[^"'`\n]+?\.(?:png|jpe?g|webp|gif|avif)/gi) ?? []).map(decodeURI));
+  assert.ok(used.size > 100, `found ${used.size}`);
+  const missing = [...used].filter((i) => !existsSync(`${root}public${i}`));
+  const heavy = [...used].filter((i) => !missing.includes(i) && statSync(`${root}public${i}`).size > 1_000_000);
+  assert.deepEqual({ missing, heavy }, { missing: [], heavy: [] });
 });

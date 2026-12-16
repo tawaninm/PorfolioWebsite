@@ -34,16 +34,6 @@ const RESUME_TRACKS: Record<
 
 const featuredProjects = [
   {
-    name: "HybriCareer AI (BridgeAI) — Career Transition Platform Proposal",
-    category: "User Research & Prototype",
-    period: "Generation Thailand 2026",
-    points: [
-      "Worked in a team of 5 that interviewed 5 career switchers and 2 HR staff, and used National Statistical Office data (people aged 20–24 were 34% of the unemployed in Q1 2026) to define the problem.",
-      "Improved the Lovable prototype as a developer: multi-job apply flow, mobile navigation and mascots. The proposal was selected in the Top 10 as the 5th reserve team.",
-    ],
-    tech: "User Interviews, Problem Framing, Figma, Prototype (Lovable)",
-  },
-  {
     name: "NOSE TEA 'Sip to Scale' — Customer Journey Redesign & Business Case",
     category: "Customer Journey",
     period: "Business Case Comp 2026",
@@ -59,7 +49,7 @@ const featuredProjects = [
     period: "2026",
     points: [
       "Interviewed 3 first-year students in a team of 4 to understand how they search for a dorm near campus.",
-      "Led the Figma prototype (9 documented screens), then ran think-aloud usability tests with 3 students that logged 18 issues.",
+      "Led the Figma prototype (9 documented screens), then ran think-aloud usability tests with 3 students that logged 18 issues, and revised the design from the findings.",
     ],
     tech: "Figma, User Research, Usability Testing, Personas",
   },
@@ -133,11 +123,6 @@ const awards = [
   {
     name: "Google Student Ambassador Thailand",
     detail: "Google Student Ambassador program, Thailand",
-    year: "2026",
-  },
-  {
-    name: "Top 10 Proposal (5th Reserve) — Generation Thailand Hackathon 2026",
-    detail: "HybriCareer AI (BridgeAI): a proposal and prototype that help career switchers show their skills to recruiters",
     year: "2026",
   },
   {
@@ -321,7 +306,7 @@ export default function ResumePage() {
             <div className="relative mx-auto md:mx-0 shrink-0">
               <div className="w-[150px] h-[150px] rounded-full border-4 border-neon-magenta/60 p-1.5 overflow-hidden">
                 <img
-                  src="/images/gallery/Profile.jpg"
+                  src="/images/gallery/Profile.webp"
                   alt={profile.name}
                   className="w-full h-full rounded-full object-cover"
                   onError={(e) => {

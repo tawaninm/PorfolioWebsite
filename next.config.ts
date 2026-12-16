@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     return [
       ...retiredPdfs.map((file) => ({ source: `/${file}`, destination: "/resume", permanent: true })),
       { source: "/projects/polygon-mesh", destination: "/projects", permanent: true },
+      { source: "/projects/hybricareer-ai", destination: "/projects", permanent: true },
     ];
   },
 };

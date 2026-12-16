@@ -24,26 +24,26 @@ const content = {
     { text: "What is not started today is never finished tomorrow. —Johann Wolfgang von Goethe", bg: "bg-sakura-pink/20", rotate: "-rotate-[0.5deg]" },
   ],
   gallery: [
-    { src: "/images/gallery/Profile.jpg", caption: "Profile", gradient: "from-lavender/40 to-sakura-pink/30" },
-    { src: "/images/gallery/ITKMITL-OpenHouse.jpg", caption: "2567 Open house IT KMITL", gradient: "from-sky-cyan/40 to-mint/30" },
-    { src: "/images/gallery/ITCamp21_Day02_staff.jpg", caption: "ITCamp21 staff", gradient: "from-neon-magenta/25 to-deep-purple/30" },
+    { src: "/images/gallery/Profile.webp", caption: "Profile", gradient: "from-lavender/40 to-sakura-pink/30" },
+    { src: "/images/gallery/ITKMITL-OpenHouse.webp", caption: "2567 Open house IT KMITL", gradient: "from-sky-cyan/40 to-mint/30" },
+    { src: "/images/gallery/ITCamp21_Day02_staff.webp", caption: "ITCamp21 staff", gradient: "from-neon-magenta/25 to-deep-purple/30" },
     { src: "/images/gallery/Life style.jpg", caption: "2568 Open house IT KMITL", gradient: "from-retro-yellow/25 to-peach/30" },
     { src: "/images/gallery/catTorawaheng.jpg", caption: "Cat Tora wanHeng", gradient: "from-mint/35 to-sky-cyan/25" },
-    { src: "/images/gallery/Acane.jpg", caption: "Acane world", gradient: "from-sakura-pink/30 to-lavender/25" },
-    { src: "/images/gallery/Japanpro.jpg", caption: "Japan lover", gradient: "from-sunset-gold/30 to-peach/25" },
+    { src: "/images/gallery/Acane.webp", caption: "Acane world", gradient: "from-sakura-pink/30 to-lavender/25" },
+    { src: "/images/gallery/Japanpro.webp", caption: "Japan lover", gradient: "from-sunset-gold/30 to-peach/25" },
   ],
   anime: [
     { title: "Full Metal Alchemist", genre: "Adventure / Fantasy", gradient: "from-sakura-pink/40 to-lavender/30", src: "/images/gallery/fullmetal.jpg" },
-    { title: "Frieren: Beyond Journey's End", genre: "Adventure / Fantasy", gradient: "from-mint/40 to-sky-cyan/30", src: "/images/gallery/Frieren Beyond Journeys End.jpg" },
+    { title: "Frieren: Beyond Journey's End", genre: "Adventure / Fantasy", gradient: "from-mint/40 to-sky-cyan/30", src: "/images/gallery/Frieren Beyond Journeys End.webp" },
     { title: "Demon Slayer: Kimetsu no Yaiba", genre: "Action / Adventure", gradient: "from-neon-magenta/30 to-deep-purple/40", src: "/images/gallery/Demon SlayerKimetsu no Yaiba.jpg" },
-    { title: "Delicious in Dungeon", genre: "Adventure / Fantasy", gradient: "from-retro-yellow/30 to-peach/30", src: "/images/gallery/Delicious in Dungeon.jpg" },
+    { title: "Delicious in Dungeon", genre: "Adventure / Fantasy", gradient: "from-retro-yellow/30 to-peach/30", src: "/images/gallery/Delicious in Dungeon.webp" },
     { title: "86 EIGHTY-SIX", genre: "Sci-Fi / Drama", gradient: "from-sky-cyan/30 to-ocean-blue/40", src: "/images/gallery/86 EIGHTY-SIX.jpg" },
     { title: "The Apothecary Diaries", genre: "Mystery / Historical", gradient: "from-sunset-gold/30 to-peach/40", src: "/images/gallery/The Apothecary Diaries.jpg" },
   ],
   games: [
     { title: "Goddess of Victory: Nikke", genre: "Action RPG", gradient: "from-deep-purple/50 to-lavender/20", src: "/images/gallery/nikke.jpg" },
     { title: "League of Legends Wild Rift", genre: "MOBA", gradient: "from-mint/40 to-retro-yellow/25", src: "/images/gallery/league of legends wild rift.jpg" },
-    { title: "Wuthering Waves", genre: "Action RPG", gradient: "from-sakura-pink/35 to-sky-cyan/30", src: "/images/gallery/wuthering waves.png" },
+    { title: "Wuthering Waves", genre: "Action RPG", gradient: "from-sakura-pink/35 to-sky-cyan/30", src: "/images/gallery/wuthering waves.webp" },
     { title: "Stardew Valley", genre: "Simulation / RPG", gradient: "from-coral-red/30 to-neon-magenta/25", src: "/images/gallery/Stardew Valley.jpg" },
     { title: "Golden Spatula", genre: "Auto Battler", gradient: "from-ocean-blue/40 to-muted-lilac/30", src: "/images/gallery/Goden spatula.jpg" },
     { title: "Zenless Zone Zero", genre: "Action RPG", gradient: "from-electric-blue/30 to-sky-cyan/25", src: "/images/gallery/Zenless zone zero.jpg" },
@@ -155,7 +155,7 @@ function HeroBanner() {
             {/* Avatar */}
             <div className="w-full h-full rounded-full bg-gradient-to-br from-ocean-blue via-electric-blue to-lavender border-2 border-electric-blue/50 overflow-hidden">
               <img
-                src="/images/gallery/Profile.jpg"
+                src="/images/gallery/Profile.webp"
                 alt={profile.name}
                 className="w-full h-full object-cover"
                 onError={(e) => {
