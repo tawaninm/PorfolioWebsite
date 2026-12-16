@@ -1,0 +1,754 @@
+{
+"/images/ACTIVITIES/IT Ladkrabang Open House 2024.jpg": [
+1080,
+1080
+],
+"/images/ACTIVITIES/ITCAMP 21 The Glacial Horizon.jpg": [
+1080,
+720
+],
+"/images/ACTIVITIES/ITCAMP 22 The Auspicious Jamboree.jpg": [
+2048,
+758
+],
+"/images/ACTIVITIES/Infotech GateGame ITGG 2024.jpg": [
+1080,
+608
+],
+"/images/ACTIVITIES/Java OOP Teaching Assistant.jpeg": [
+2048,
+1536
+],
+"/images/ACTIVITIES/LINE Developers University Workshop 2025.jpg": [
+819,
+1024
+],
+"/images/ACTIVITIES/Luckpim Book Fair Staff.jpg": [
+2460,
+936
+],
+"/images/ACTIVITIES/Phoenix Next Bangkok International Book Fair 2025  Staff.webp": [
+1125,
+2000
+],
+"/images/ACTIVITIES/TobelT68 The Golden Mist.jpg": [
+853,
+568
+],
+"/images/ACTIVITIES/altv-camp.webp": [
+1920,
+1080
+],
+"/images/ACTIVITIES/code-genius-tutor.webp": [
+1125,
+2000
+],
+"/images/ACTIVITIES/game-business-workshop.jpg": [
+819,
+1024
+],
+"/images/ACTIVITIES/it-openhouse-2025-roblox-workshop.webp": [
+2000,
+1125
+],
+"/images/ACTIVITIES/kmitl-openhouse-2024-tcas-fair.jpg": [
+1080,
+1080
+],
+"/images/ACTIVITIES/login-learning-tutor.webp": [
+2000,
+1333
+],
+"/images/ACTIVITIES/phoenix-next-bookfair-2025.webp": [
+1125,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/19.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/20.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/21.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/22.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/23.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/24.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/25.webp": [
+920,
+2000
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/26.png": [
+1080,
+2348
+],
+"/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/previewDetectcheat.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/27.png": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/29.png": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/30.png": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/31.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/32.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/33.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/34.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/35.webp": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/36.png": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/37.png": [
+1920,
+1080
+],
+"/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/preview-gallery.png": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/10.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/11.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/3.png": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/4.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/6.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/7.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/App Screens Overview/9.webp": [
+1920,
+1080
+],
+"/images/Project/Chaodom/UI Component Map/1.png": [
+1414,
+2000
+],
+"/images/Project/Chaodom/UI Component Map/2.webp": [
+1414,
+2000
+],
+"/images/Project/Chaodom/UI Component Map/4.png": [
+1920,
+1080
+],
+"/images/Project/Drive@KMITL/gallery2.png": [
+1920,
+1080
+],
+"/images/Project/Drive@KMITL/gallery3.png": [
+1920,
+1080
+],
+"/images/Project/Drive@KMITL/gallery4.png": [
+1920,
+1080
+],
+"/images/Project/Drive@KMITL/gallery5.png": [
+1920,
+1080
+],
+"/images/Project/Drive@KMITL/preview-gallery.png": [
+1920,
+1080
+],
+"/images/Project/Lorcana/04_deck_builder.webp": [
+1600,
+1000
+],
+"/images/Project/Lorcana/05_match_lobby.png": [
+2880,
+1800
+],
+"/images/Project/Lorcana/06_match_create_room_modal.webp": [
+2000,
+1250
+],
+"/images/Project/Lorcana/07_realtime_room_play.png": [
+1600,
+1000
+],
+"/images/Project/Lorcana/09_deck_analytics.png": [
+2880,
+1800
+],
+"/images/Project/Lorcana/11_user_dashboard.webp": [
+2000,
+1250
+],
+"/images/Project/Lorcana/Card_Inspector.png": [
+1917,
+915
+],
+"/images/Project/Lorcana/Match_found.png": [
+1915,
+912
+],
+"/images/Project/Lorcana/Mulligan.png": [
+1917,
+922
+],
+"/images/Project/Lorcana/attacke_opponent.webp": [
+1917,
+962
+],
+"/images/Project/Lorcana/landing_full.webp": [
+1323,
+2000
+],
+"/images/Project/NoseTea/1.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/10.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/11.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/12.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/13.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/14.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/15.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/16.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/17.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/18.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/19.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/2.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/20.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/21.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/22.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/23.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/24.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/25.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/26.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/27.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/28.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/29.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/3.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/30.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/31.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/4.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/5.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/6.png": [
+1920,
+1080
+],
+"/images/Project/NoseTea/7.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/8.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/9.webp": [
+1920,
+1080
+],
+"/images/Project/NoseTea/Banner.jpg": [
+1638,
+1106
+],
+"/images/Project/RedBull-F1/1.webp": [
+1886,
+912
+],
+"/images/Project/RedBull-F1/2.webp": [
+1890,
+902
+],
+"/images/Project/RedBull-F1/3.webp": [
+1887,
+907
+],
+"/images/Project/RedBull-F1/4.webp": [
+1890,
+915
+],
+"/images/Project/RedBull-F1/5.webp": [
+1887,
+907
+],
+"/images/Project/Synchro/84.webp": [
+2000,
+957
+],
+"/images/Project/Synchro/85.webp": [
+2000,
+957
+],
+"/images/Project/Synchro/86.png": [
+2256,
+1080
+],
+"/images/Project/Synchro/87.webp": [
+2000,
+957
+],
+"/images/Project/Synchro/88.png": [
+1463,
+1080
+],
+"/images/Project/Synchro/89.png": [
+1463,
+1080
+],
+"/images/Project/Synchro/90.png": [
+1463,
+1080
+],
+"/images/Project/Synchro/91.png": [
+1812,
+1080
+],
+"/images/Project/Synchro/92.png": [
+1812,
+1080
+],
+"/images/Project/Synchro/SYNCHROPoster.webp": [
+1412,
+2000
+],
+"/images/Project/Synchro/preview-gallery.webp": [
+2000,
+1011
+],
+"/images/Project/VPS-Tycoon/58.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/59.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/61.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/62.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/63.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/64.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/65.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/66.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/67.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/69.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/70.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/71.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/72.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/73.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/74.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/75.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/76.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/77.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/78.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/79.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/80.png": [
+1450,
+1080
+],
+"/images/Project/VPS-Tycoon/81.png": [
+2015,
+1080
+],
+"/images/Project/VPS-Tycoon/preview and galleryVpstycoon.webp": [
+2000,
+1072
+],
+"/images/Project/VPS-Tycoon/preview-gallery.webp": [
+2000,
+1072
+],
+"/images/gallery/86 EIGHTY-SIX.jpg": [
+1064,
+1596
+],
+"/images/gallery/Delicious in Dungeon.webp": [
+1469,
+2000
+],
+"/images/gallery/Demon SlayerKimetsu no Yaiba.jpg": [
+452,
+678
+],
+"/images/gallery/Frieren Beyond Journeys End.webp": [
+1500,
+2000
+],
+"/images/gallery/Goden spatula.jpg": [
+2048,
+1531
+],
+"/images/gallery/ITCamp21_Day02_staff.webp": [
+2000,
+1333
+],
+"/images/gallery/ITKMITL-OpenHouse.webp": [
+2000,
+1333
+],
+"/images/gallery/Stardew Valley.jpg": [
+1024,
+683
+],
+"/images/gallery/The Apothecary Diaries.jpg": [
+1000,
+1500
+],
+"/images/gallery/Zenless zone zero.jpg": [
+1920,
+1080
+],
+"/images/gallery/fullmetal.jpg": [
+1143,
+1600
+],
+"/images/gallery/league of legends wild rift.jpg": [
+350,
+225
+],
+"/images/gallery/nikke.jpg": [
+1080,
+1920
+],
+"/images/gallery/wuthering waves.webp": [
+2000,
+1125
+],
+"/images/miniwork/Challenge1 SignUp.png": [
+1440,
+1024
+],
+"/images/miniwork/Challenge2 Onboarding spotlight.webp": [
+1920,
+1080
+],
+"/images/miniwork/Clone Duolingo.png": [
+1440,
+1024
+],
+"/images/miniwork/Design challenge03 Entering data.webp": [
+2000,
+1125
+],
+"/projects/chao-dom/compare.webp": [
+1920,
+1080
+],
+"/projects/chao-dom/dorm-detail-components.webp": [
+1920,
+1080
+],
+"/projects/chao-dom/dorm-detail.webp": [
+1920,
+1080
+],
+"/projects/chao-dom/experience-map-wide.webp": [
+2694,
+1515
+],
+"/projects/chao-dom/persona.webp": [
+1920,
+1080
+],
+"/projects/chao-dom/preview.webp": [
+2400,
+1106
+],
+"/projects/contextforge/erd.webp": [
+1920,
+971
+],
+"/projects/contextforge/hero.webp": [
+1280,
+720
+],
+"/projects/contextforge/landing.webp": [
+1800,
+1013
+],
+"/projects/contextforge/registry.webp": [
+1800,
+1013
+],
+"/projects/contextforge/risk-levels.webp": [
+1800,
+1013
+],
+"/projects/contextforge/server-mobile.webp": [
+780,
+1560
+],
+"/projects/contextforge/server-page.webp": [
+1800,
+1013
+],
+"/projects/contextforge/skills.webp": [
+1800,
+1013
+],
+"/projects/drive-kmitl/logo.webp": [
+1920,
+1080
+],
+"/projects/gumon-monstask/monstask-landing-features.webp": [
+1425,
+620
+],
+"/projects/gumon-monstask/monstask-landing-hero-desktop.webp": [
+1440,
+900
+],
+"/projects/gumon-monstask/monstask-landing-hero-mobile.webp": [
+390,
+844
+],
+"/projects/gumon-monstask/monstask-landing-pricing.webp": [
+1425,
+610
+],
+"/projects/lorcana/aws-architecture.webp": [
+1900,
+1069
+],
+"/projects/pilot-shortlink/login-desktop.webp": [
+1800,
+1013
+],
+"/projects/pilot-shortlink/login-mobile.webp": [
+780,
+1560
+],
+"/projects/pilot-shortlink/stats-dark.webp": [
+1264,
+640
+],
+"/projects/pilot-shortlink/stats-desktop.webp": [
+1264,
+711
+],
+"/projects/pilot-shortlink/stats-mobile.webp": [
+304,
+700
+],
+"/projects/tawan-os/request-flow.webp": [
+1600,
+900
+],
+"/projects/tawan-os/ticket-check.webp": [
+1200,
+675
+],
+"/projects/there-there-my-dear/editor_07_combat.png": [
+1920,
+1029
+],
+"/projects/there-there-my-dear/play_01_mainmenu.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_05_map.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_07_combat_board.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_08_meru.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_10_shop.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_14_boss.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_15_victory_1.jpg": [
+1600,
+900
+],
+"/projects/there-there-my-dear/play_16_cardbook.jpg": [
+1600,
+900
+]
+}

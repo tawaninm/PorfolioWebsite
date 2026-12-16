@@ -1,97 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Mitr, Prompt, JetBrains_Mono, Zen_Maru_Gothic } from "next/font/google";
-import { ViewTransitions } from "next-view-transitions";
+import { Anybody, IBM_Plex_Sans_Thai_Looped } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MotionProvider from "@/components/MotionProvider";
-import ThemeProvider from "@/components/ThemeProvider";
-import { VibeProvider } from "@/components/VibeProvider";
-import VibeGate from "@/components/VibeGate";
-import CommandPalette from "@/components/CommandPalette";
-import KonamiEasterEgg from "@/components/KonamiEasterEgg";
+import Footer from "@/components/ink/Footer";
+import { Navbar, PageChange, ScrollFeel } from "@/components/ink/Shell";
 
-/* ---- Google Fonts via next/font ----
-   Thai + Latin support: Mitr (display, rounded retro) + Prompt (body).
-   Zen Maru Gothic stays for Japanese labels; JetBrains Mono for code. */
-const mitr = Mitr({
-  subsets: ["thai", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mitr",
-  display: "swap",
-});
+/* Anybody carries the headings and stretches with its width axis. IBM Plex Sans Thai Looped carries all running text:
+   its Thai letters keep their loops, which are easier to tell apart at body size than loopless ones. */
+const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
+const plex = IBM_Plex_Sans_Thai_Looped({ subsets: ["latin", "thai"], weight: ["500", "700"], variable: "--font-plex", display: "swap" });
 
-const prompt = Prompt({
-  subsets: ["thai", "latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-prompt",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const zenMaruGothic = Zen_Maru_Gothic({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-zen",
-  display: "swap",
-});
-
-/* ---- Metadata ---- */
 export const metadata: Metadata = {
   title: `${profile.name} | Software, AI & UX/UI Portfolio`,
-  description:
-    `Portfolio of ${profile.name} (${profile.thaiName}), ${profile.standing.toLowerCase()} IT student at KMITL: Fullstack & Cloud engineering, AI & QA systems, and UX/UI design systems.`,
+  description: `Portfolio of ${profile.name} (${profile.thaiName}), ${profile.standing.toLowerCase()} IT student at KMITL: UX/UI design, full-stack web apps, QA and AI tools.`,
 };
 
-// Ensure proper mobile viewport so the site doesn't render as a tiny desktop page.
-// NOTE: maximumScale intentionally omitted — blocking pinch-zoom breaks WCAG 1.4.4.
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
+// maximumScale is left out: blocking pinch-zoom breaks WCAG 1.4.4
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-/* ---- Root Layout ---- */
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/** Runs before the first paint: Recruiter view, and the opening screen once per visit on the home page. */
+const beforePaint = `try{var d=document.documentElement;if(localStorage.getItem("portfolio-view")==="plain")d.classList.add("plain");else if(location.pathname==="/"&&!sessionStorage.getItem("portfolio-opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("opening")}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ViewTransitions>
-      <html
-        lang="en"
-        suppressHydrationWarning
-        className={`${mitr.variable} ${prompt.variable} ${jetbrainsMono.variable} ${zenMaruGothic.variable}`}
-      >
-        <body className="font-body antialiased bg-soft-white text-dark-navy dark:bg-space-navy dark:text-soft-white flex flex-col min-h-screen transition-colors duration-300">
-          <ThemeProvider>
-          <VibeProvider>
-          <MotionProvider>
-            <VibeGate />
-            {/* Scroll progress bar */}
-            <div
-              aria-hidden="true"
-              className="scroll-progress-bar fixed top-0 left-0 right-0 h-[3px] z-[80] bg-gradient-to-r from-neon-magenta via-electric-blue to-neon-teal"
-            />
-            <Navbar />
-              <div className="flex-grow">
-                  {children}
-                </div>
-                <Footer />
-                <CommandPalette />
-                <KonamiEasterEgg />
-            </MotionProvider>
-          </VibeProvider>
-          </ThemeProvider>
-        </body>
-      </html>
-    </ViewTransitions>
+    <html lang="en" suppressHydrationWarning className={`${anybody.variable} ${plex.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: beforePaint }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Navbar />
+        {children}
+        <Footer />
+        <PageChange />
+        <ScrollFeel />
+      </body>
+    </html>
   );
 }

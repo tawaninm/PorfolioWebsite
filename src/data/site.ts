@@ -1,0 +1,112 @@
+import type { HiringTrack, Project } from "./projects.ts";
+import { projects } from "./projects.ts";
+
+export type Palette = "red" | "blue" | "lime" | "orange" | "teal" | "pink" | "yellow" | "paper";
+
+/** Short name and colours of each project on tiles, strips and the case page. */
+const look: Record<string, { short: string; palette: Palette }> = {
+  "gumon-monstask": { short: "Gumon MonsTask", palette: "blue" },
+  "chao-dom": { short: "EasyDom", palette: "lime" },
+  "lorcana-cloud-playlab": { short: "Lorcana PlayLab", palette: "pink" },
+  contextforge: { short: "ContextForge", palette: "teal" },
+  "pilot-shortlink": { short: "Pilot Shortlink", palette: "yellow" },
+  "tawan-os-agent-harness": { short: "TAWAN-OS", palette: "red" },
+  "nose-tea-case-competition": { short: "NOSE TEA", palette: "orange" },
+  "vps-tycoon": { short: "VPS-Tycoon", palette: "blue" },
+  "drive-kmitl": { short: "Drive@KMITL", palette: "pink" },
+  synchro: { short: "Synchro", palette: "teal" },
+  "redbull-f1-verstappen": { short: "Red Bull F1", palette: "red" },
+  "detect-cheat": { short: "สืบ-ล่า-โกง", palette: "yellow" },
+  "criminal-mind": { short: "ห้วงลึกภายในจิตใจ", palette: "lime" },
+  "there-there-my-dear": { short: "ขวัญเอ้ย ขวัญมา", palette: "orange" },
+};
+
+/** The six projects to open first, in this order. */
+export const leadSlugs = ["gumon-monstask", "chao-dom", "lorcana-cloud-playlab", "contextforge", "pilot-shortlink", "tawan-os-agent-harness"];
+
+export interface Tile {
+  slug: string;
+  short: string;
+  palette: Palette;
+  role: string;
+  date: string;
+  category: Project["category"];
+  thumbnail: string;
+}
+
+export const lookOf = (slug: string) => look[slug] ?? { short: slug, palette: "red" as Palette };
+const rank = (slug: string) => (leadSlugs.indexOf(slug) + 1 || 99);
+
+/** Every project as a tile, lead projects first. */
+export const tiles: Tile[] = [...projects]
+  .sort((a, b) => rank(a.slug) - rank(b.slug))
+  .map((p) => ({ slug: p.slug, ...lookOf(p.slug), role: p.role.split(" · ")[0], date: p.date, category: p.category, thumbnail: p.thumbnail }));
+
+export const leads = tiles.slice(0, leadSlugs.length);
+
+/** Page colours by address, also used for the colour of the page change. */
+export const paletteOf = (path: string): Palette => {
+  const slug = path.match(/^\/projects\/([^/?#]+)/)?.[1];
+  if (slug) return lookOf(slug).palette;
+  const page = path.split(/[?#]/)[0];
+  return ({ "/about": "blue", "/projects": "lime", "/mini-work": "orange", "/activities": "teal", "/resume": "paper" } as Record<string, Palette>)[page] ?? "red";
+};
+
+/** Which measured result stands for each role. The numbers come from the project data. */
+const proofOf: Record<HiringTrack, [slug: string, label: string][]> = {
+  uxui: [["gumon-monstask", "Design tokens"], ["chao-dom", "Issues logged"], ["gumon-monstask", "Requirements for BA"]],
+  fullstack: [["lorcana-cloud-playlab", "Load test"], ["contextforge", "REST endpoints"], ["pilot-shortlink", "Redirect p95"]],
+  qa: [["contextforge", "Integration tests"], ["pilot-shortlink", "Contract tests"], ["pilot-shortlink", "End-to-end"]],
+  ai: [["tawan-os-agent-harness", "Automated tests"], ["contextforge", "AI skills"], ["tawan-os-agent-harness", "Second reply"]],
+};
+
+export interface Proof {
+  slug: string;
+  short: string;
+  value: string;
+  label: string;
+}
+
+export const proof = Object.fromEntries(
+  Object.entries(proofOf).map(([track, rows]) => [
+    track,
+    rows.map(([slug, label]) => {
+      const value = projects.find((p) => p.slug === slug)?.highlights?.find((h) => h.label === label)?.value;
+      if (!value) throw new Error(`No highlight "${label}" in ${slug}`);
+      return { slug, label, value, short: lookOf(slug).short };
+    }),
+  ]),
+) as Record<HiringTrack, Proof[]>;
+
+const gallery = (file: string) => `/images/gallery/${file}`;
+
+export const photos = [
+  { name: "IT KMITL Open House", image: gallery("ITKMITL-OpenHouse.webp") },
+  { name: "ITCAMP 21 staff", image: gallery("ITCamp21_Day02_staff.webp") },
+];
+
+export const likes = {
+  anime: [
+    { name: "Fullmetal Alchemist", image: gallery("fullmetal.jpg") },
+    { name: "Frieren", image: gallery("Frieren Beyond Journeys End.webp") },
+    { name: "Demon Slayer", image: gallery("Demon SlayerKimetsu no Yaiba.jpg") },
+    { name: "Delicious in Dungeon", image: gallery("Delicious in Dungeon.webp") },
+    { name: "86 Eighty-Six", image: gallery("86 EIGHTY-SIX.jpg") },
+    { name: "The Apothecary Diaries", image: gallery("The Apothecary Diaries.jpg") },
+  ],
+  games: [
+    { name: "Nikke", image: gallery("nikke.jpg") },
+    { name: "Wild Rift", image: gallery("league of legends wild rift.jpg") },
+    { name: "Wuthering Waves", image: gallery("wuthering waves.webp") },
+    { name: "Stardew Valley", image: gallery("Stardew Valley.jpg") },
+    { name: "Golden Spatula", image: gallery("Goden spatula.jpg") },
+    { name: "Zenless Zone Zero", image: gallery("Zenless zone zero.jpg") },
+  ],
+};
+
+export const miniWorks = [
+  { name: "Sign up", image: "/images/miniwork/Challenge1 SignUp.png", href: "https://www.figma.com/design/ygyd83HIavVHj9Id7i0tIz/Design-challenge01?node-id=0-1" },
+  { name: "Onboarding spotlight", image: "/images/miniwork/Challenge2 Onboarding spotlight.webp", href: "https://www.figma.com/design/EhXJEMz5R40cT9YnEGa5Ki/Design-challenge02-Onboarding--spotlight-?node-id=0-1" },
+  { name: "Entering data", image: "/images/miniwork/Design challenge03 Entering data.webp", href: "https://www.figma.com/design/12kUTYNxw1FN7LTPdjKrnB/Design-challenge03-Entering-data?node-id=0-1" },
+  { name: "Duolingo clone", image: "/images/miniwork/Clone Duolingo.png", href: "https://www.figma.com/design/nQOAaMnfTuXVm8NKG19N0T/Duolingo-%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99?node-id=1-3" },
+];

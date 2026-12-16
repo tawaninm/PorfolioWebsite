@@ -11,8 +11,6 @@ export interface Activity {
   organizer: string;
   image?: string;
   imagePosition?: string;
-  gradient: string;
-  featured?: boolean;
 }
 
 export const activities: Activity[] = [
@@ -25,8 +23,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วม ITCAMP ครั้งที่ 22 ในธีม The Auspicious Jamboree ค่ายพัฒนาทักษะด้าน IT สำหรับนักศึกษาคณะ IT สจล. พร้อมทำกิจกรรมและ workshop ร่วมกับรุ่นพี่และเพื่อนนักศึกษา",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/ITCAMP 22 The Auspicious Jamboree.jpg",
-    gradient: "from-retro-yellow/40 to-sunset-gold/30",
-    featured: true,
   },
   {
     id: "itcamp21",
@@ -36,8 +32,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วม ITCAMP ครั้งที่ 21 ในธีม The Glacial Horizon ค่าย IT 4 วัน 3 คืน ฝึกทักษะการทำงานเป็นทีม การออกแบบ และพัฒนาโปรเจกต์เทคโนโลยีภายใต้การดูแลของรุ่นพี่",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/ITCAMP 21 The Glacial Horizon.jpg",
-    gradient: "from-mint/40 to-sky-cyan/30",
-    featured: true,
   },
   {
     id: "tobelt68",
@@ -47,8 +41,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วมกิจกรรม TobelT'68 งานรับน้องใหม่คณะ IT สจล. ในธีม The Golden Mist จัดขึ้น 4 วัน เพื่อสร้างความสัมพันธ์และปรับตัวเข้าสู่ชีวิตมหาวิทยาลัยร่วมกับเพื่อนนักศึกษาปีหนึ่ง",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/TobelT68 The Golden Mist.jpg",
-    gradient: "from-sunset-gold/40 to-peach/30",
-    featured: true,
   },
   {
     id: "altv-camp",
@@ -58,7 +50,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วมรายการภารกิจพิชิตฝัน ออกอากาศทาง ALTV ร่วมทำกิจกรรม workshop ด้านการออกแบบและเทคโนโลยีกับ Daydev ณ มหาวิทยาลัย DPU",
     organizer: "DPU University & Daydev",
     image: "/images/ACTIVITIES/altv-camp.webp",
-    gradient: "from-electric-blue/35 to-lavender/30",
   },
 
   // ── Workshops ─────────────────────────────────────────────
@@ -70,8 +61,6 @@ export const activities: Activity[] = [
     description: "รับหน้าที่ Project Head ของโปรแกรม Roblox Training ในงาน IT Openhouse 2025 ออกแบบหลักสูตร คัดเลือก TA/TD และนำทีมจัดสอน workshop แบบ hands-on ให้กับนักเรียนที่สนใจด้านเกมและการเขียนโค้ด",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/it-openhouse-2025-roblox-workshop.webp",
-    gradient: "from-sky-cyan/40 to-lavender/30",
-    featured: true,
   },
   {
     id: "game-biz-workshop",
@@ -81,8 +70,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วม workshop 4 วัน ในหัวข้อการนำเกมมาประยุกต์ใช้กับธุรกิจจริง เรียนรู้แนวคิด gamification, game design สำหรับองค์กร และฝึกออกแบบ game mechanic ที่ตอบโจทย์ธุรกิจ",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/game-business-workshop.jpg",
-    gradient: "from-neon-magenta/30 to-deep-purple/25",
-    featured: true,
   },
   {
     id: "line-dev-workshop",
@@ -92,8 +79,6 @@ export const activities: Activity[] = [
     description: "เข้าร่วม workshop พัฒนา LINE Chatbot ด้วย Dialogflow โดยทีม LINE Developers Thailand เรียนรู้การสร้าง conversational AI เชื่อมต่อกับ LINE Messaging API แบบลงมือทำจริง",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/LINE Developers University Workshop 2025.jpg",
-    gradient: "from-mint/35 to-electric-blue/25",
-    featured: true,
   },
 
   // ── Training / TA ─────────────────────────────────────────
@@ -105,7 +90,6 @@ export const activities: Activity[] = [
     description: "ทำหน้าที่ Teaching Assistant วิชา Object-Oriented Programming ด้วย Java ช่วยอาจารย์ตรวจ lab ตั้งคำถามเชิงแนวคิด และช่วยนักศึกษาทำความเข้าใจหลักการ OOP ในชั้นเรียน",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/Java OOP Teaching Assistant.jpeg",
-    gradient: "from-retro-yellow/30 to-mint/20",
   },
 
   // ── Volunteer ─────────────────────────────────────────────
@@ -117,7 +101,6 @@ export const activities: Activity[] = [
     description: "เป็นอาสาสมัครในงาน Infotech GateGame 2024 กิจกรรมรับน้องผ่านเกมและกิจกรรมสันทนาการของคณะ IT สจล. ช่วยดูแลฐานกิจกรรมและประสานงานในงาน",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/Infotech GateGame ITGG 2024.jpg",
-    gradient: "from-sakura-pink/35 to-hot-pink/25",
   },
   {
     id: "openhouse2024",
@@ -127,7 +110,6 @@ export const activities: Activity[] = [
     description: "เป็นอาสาสมัครในงาน Open House คณะ IT สจล. ช่วยแนะนำคณะและหลักสูตรให้นักเรียนมัธยมที่สนใจเข้าศึกษาต่อ ดูแลบูธและพาชมสิ่งอำนวยความสะดวกภายในคณะ",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/IT Ladkrabang Open House 2024.jpg",
-    gradient: "from-lavender/35 to-sky-cyan/25",
   },
   {
     id: "kmitl-openhouse2025",
@@ -137,7 +119,6 @@ export const activities: Activity[] = [
     description: "เป็นอาสาสมัครประจำบูธคณะ IT สจล. ในงาน KMITL Open House ร่วมกับ Dek-D's TCAS Fair ให้ข้อมูลหลักสูตร รับฟังคำถาม และแนะแนวทางการเข้าศึกษาให้กับนักเรียนและผู้ปกครอง",
     organizer: "ไบเทค บางนา",
     image: "/images/ACTIVITIES/kmitl-openhouse-2024-tcas-fair.jpg",
-    gradient: "from-sky-cyan/35 to-mint/25",
   },
 
   // ── Work ──────────────────────────────────────────────────
@@ -149,7 +130,6 @@ export const activities: Activity[] = [
     description: "สอน Godot game engine และคณิตศาสตร์ให้กับนักเรียนมัธยมต้น-ปลาย ดูแลทีมแข่งขันที่ต้องการสร้าง portfolio สมัครมหาวิทยาลัย และแนะแนวด้านเทคโนโลยีสำหรับการเรียนต่อ",
     organizer: "Login Learning",
     image: "/images/ACTIVITIES/login-learning-tutor.webp",
-    gradient: "from-sakura-pink/30 to-lavender/25",
   },
   {
     id: "code-genius-tutor",
@@ -159,7 +139,6 @@ export const activities: Activity[] = [
     description: "สอนทักษะคอมพิวเตอร์เบื้องต้นให้กับนักเรียนระดับประถมในรูปแบบ group class ทั้งภาษาไทยและอังกฤษ ครอบคลุม Scratch, Python และ Microbit",
     organizer: "Code Genius Emquartier",
     image: "/images/ACTIVITIES/code-genius-tutor.webp",
-    gradient: "from-electric-blue/30 to-mint/25",
   },
   {
     id: "phoenix-bibf2025",
@@ -170,7 +149,6 @@ export const activities: Activity[] = [
     organizer: "Queen Sirikit National Convention Center",
     image: "/images/ACTIVITIES/Phoenix Next Bangkok International Book Fair 2025  Staff.webp",
     imagePosition: "center 15%",
-    gradient: "from-sunset-gold/30 to-peach/25",
   },
   {
     id: "phoenix-bookfair2025",
@@ -181,7 +159,6 @@ export const activities: Activity[] = [
     organizer: "Queen Sirikit National Convention Center",
     image: "/images/ACTIVITIES/phoenix-next-bookfair-2025.webp",
     imagePosition: "center 10%",
-    gradient: "from-peach/30 to-retro-yellow/20",
   },
   {
     id: "luckpim-bookfair",
@@ -191,20 +168,8 @@ export const activities: Activity[] = [
     description: "ทำงานเป็น staff ประจำบูธ Luckpim ในงาน Book Fair ดูแลการจัดวางหนังสือ รับชำระเงิน ให้คำแนะนำกับลูกค้า และช่วยเก็บบูธเมื่อสิ้นสุดงาน",
     organizer: "Queen Sirikit National Convention Center",
     image: "/images/ACTIVITIES/Luckpim Book Fair Staff.jpg",
-    gradient: "from-coral-red/25 to-retro-yellow/20",
   },
 ];
-
-export const featuredActivities = activities.filter((a) => a.featured);
-
-export const typeBadge: Record<ActivityType, string> = {
-  camp: "bg-mint text-dark-navy",
-  workshop: "bg-sky-cyan text-dark-navy",
-  hackathon: "bg-neon-magenta text-white",
-  training: "bg-retro-yellow text-deep-black",
-  volunteer: "bg-sakura-pink text-deep-purple",
-  work: "bg-lavender text-dark-navy",
-};
 
 export const typeLabel: Record<ActivityType, string> = {
   camp: "Camp",

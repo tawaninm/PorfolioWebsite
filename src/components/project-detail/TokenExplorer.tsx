@@ -12,10 +12,10 @@ const RADII = ["mapped.radius.component", "mapped.radius.control"];
 const radiusOptions = ["0", "4", "8", "16", "full"];
 
 const chip = (active: boolean) =>
-  `rounded-lg border px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue ${
+  `rounded-lg border px-3 py-2 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
     active
-      ? "border-dark-navy bg-dark-navy text-soft-white dark:border-soft-white dark:bg-soft-white dark:text-dark-navy"
-      : "border-dark-navy/25 text-dark-navy hover:border-dark-navy/60 dark:border-soft-white/25 dark:text-soft-white dark:hover:border-soft-white/60"
+      ? "border-ink bg-ink text-pale"
+      : "border-ink/25 text-ink hover:border-ink/60"
   }`;
 
 const isColour = (value: string | number): value is string => typeof value === "string" && value.startsWith("#");
@@ -25,7 +25,7 @@ function Swatch({ value }: { value: string | number }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-block size-4 shrink-0 rounded border border-dark-navy/25 dark:border-soft-white/30"
+      className="inline-block size-4 shrink-0 rounded border border-ink/25"
       style={{ background: value }}
     />
   );
@@ -63,15 +63,15 @@ export default function TokenExplorer() {
 
   return (
     <div className="mt-10">
-      <h3 className="font-display text-xl text-dark-navy dark:text-soft-white">Token explorer</h3>
-      <p className="mt-1 max-w-[65ch] font-body text-sm leading-relaxed text-dark-navy/80 dark:text-soft-white/80">
+      <h3 className="font-display text-xl text-ink">Token explorer</h3>
+      <p className="mt-1 max-w-[65ch] font-body text-sm leading-relaxed text-ink/80">
         Change one value and see which tokens follow. This runs on the v0.1 token file; nothing here changes the real design system.
       </p>
 
-      <div className="mt-5 grid gap-6 rounded-2xl border border-dark-navy/15 bg-white/75 p-4 md:grid-cols-2 md:p-6 dark:border-soft-white/15 dark:bg-soft-white/5">
+      <div className="mt-5 grid gap-6 rounded-2xl border border-ink/15 bg-white/75 p-4 md:grid-cols-2 md:p-6">
         <div className="flex min-w-0 flex-col gap-5">
           <fieldset>
-            <legend className="mb-2 font-body text-sm font-semibold text-dark-navy dark:text-soft-white">Primary colour points to</legend>
+            <legend className="mb-2 font-body text-sm font-semibold text-ink">Primary colour points to</legend>
             <div className="flex flex-wrap gap-2">
               {primaryOptions.map((option) => (
                 <button key={option} type="button" aria-pressed={primary === option} onClick={() => setPrimary(option)} className={`${chip(primary === option)} inline-flex items-center gap-2`}>
@@ -82,7 +82,7 @@ export default function TokenExplorer() {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 font-body text-sm font-semibold text-dark-navy dark:text-soft-white">Corner radius points to</legend>
+            <legend className="mb-2 font-body text-sm font-semibold text-ink">Corner radius points to</legend>
             <div className="flex flex-wrap gap-2">
               {radiusOptions.map((option) => (
                 <button key={option} type="button" aria-pressed={radius === option} onClick={() => setRadius(option)} className={chip(radius === option)}>
@@ -91,7 +91,7 @@ export default function TokenExplorer() {
               ))}
             </div>
           </fieldset>
-          <div aria-live="polite" className="font-body text-sm leading-relaxed text-dark-navy dark:text-soft-white">
+          <div aria-live="polite" className="font-body text-sm leading-relaxed text-ink">
             <p>
               {changed.length === 0 ? "Original values. No token has changed." : `${changed.length} of ${tokens.length} tokens changed:`}
             </p>
@@ -125,7 +125,7 @@ export default function TokenExplorer() {
 
       <div className="mt-8 flex flex-wrap items-end gap-4">
         <div className="min-w-0 flex-1 basis-60">
-          <label htmlFor={`${id}-search`} className="mb-1 block font-body text-sm font-semibold text-dark-navy dark:text-soft-white">
+          <label htmlFor={`${id}-search`} className="mb-1 block font-body text-sm font-semibold text-ink">
             Search tokens
           </label>
           <input
@@ -134,7 +134,7 @@ export default function TokenExplorer() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="text.error or #2563EB"
-            className="w-full rounded-lg border border-dark-navy/40 bg-white px-3 py-2 font-body text-base text-dark-navy placeholder:text-dark-navy/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue dark:border-soft-white/40 dark:bg-dark-navy dark:text-soft-white dark:placeholder:text-soft-white/65"
+            className="w-full rounded-lg border border-ink/40 bg-white px-3 py-2 font-body text-base text-ink placeholder:text-ink/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
         </div>
         <div role="group" aria-label="Filter by tier" className="flex flex-wrap gap-2">
@@ -146,20 +146,19 @@ export default function TokenExplorer() {
         </div>
       </div>
 
-      <p aria-live="polite" className="mt-3 font-body text-sm text-dark-navy/80 dark:text-soft-white/80">
+      <p aria-live="polite" className="mt-3 font-body text-sm text-ink/80">
         Showing {rows.length} of {tokens.length} tokens
       </p>
       <div
         role="region"
         aria-label="Design tokens"
         tabIndex={0}
-        data-lenis-prevent
-        className="mt-2 max-h-[28rem] overflow-auto rounded-2xl border border-dark-navy/15 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-blue dark:border-soft-white/15 dark:bg-vinyl-dark"
+        className="mt-2 max-h-[28rem] overflow-auto rounded-2xl border border-ink/15 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        <table className="w-full border-collapse text-left font-mono text-xs text-dark-navy dark:text-soft-white">
+        <table className="w-full border-collapse text-left font-mono text-xs text-ink">
           <caption className="sr-only">Name, final value, the token it points to, and how many tokens use it</caption>
-          <thead className="sticky top-0 bg-white dark:bg-vinyl-dark">
-            <tr className="border-b border-dark-navy/20 font-body dark:border-soft-white/20">
+          <thead className="sticky top-0 bg-white">
+            <tr className="border-b border-ink/20 font-body">
               <th scope="col" className="px-3 py-2 font-semibold">Token</th>
               <th scope="col" className="px-3 py-2 font-semibold">Value</th>
               <th scope="col" className="hidden px-3 py-2 font-semibold md:table-cell">Points to</th>
@@ -168,7 +167,7 @@ export default function TokenExplorer() {
           </thead>
           <tbody>
             {rows.map((t) => (
-              <tr key={t.name} className={`border-b border-dark-navy/10 last:border-0 dark:border-soft-white/10 ${changed.includes(t.name) ? "bg-retro-yellow/25" : ""}`}>
+              <tr key={t.name} className={`border-b border-ink/10 last:border-0 ${changed.includes(t.name) ? "bg-retro-yellow/25" : ""}`}>
                 <th scope="row" className="px-3 py-2 font-medium break-all">
                   {t.name}
                   {t.chain[1] && <span className="mt-0.5 block font-normal opacity-80 md:hidden">→ {t.chain[1]}</span>}
@@ -185,7 +184,7 @@ export default function TokenExplorer() {
             ))}
           </tbody>
         </table>
-        {rows.length === 0 && <p className="p-6 font-body text-sm text-dark-navy dark:text-soft-white">No token matches. Try another word or choose All.</p>}
+        {rows.length === 0 && <p className="p-6 font-body text-sm text-ink">No token matches. Try another word or choose All.</p>}
       </div>
     </div>
   );

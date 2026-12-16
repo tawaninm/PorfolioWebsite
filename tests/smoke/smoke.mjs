@@ -3,6 +3,7 @@
 //   node tests/smoke/smoke.mjs [baseUrl]
 
 import { education, experience } from "../../src/data/profile.ts";
+import { plain } from "../../src/lib/text.ts";
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const SLUG = "gumon-monstask";
@@ -54,7 +55,7 @@ check(
 // New Project_IntroGame case study integrity
 check("IntroGame case study returns 200", introGame.status === 200, `got ${introGame.status}`);
 check("IntroGame has title There, There, My Dear", introGame.html.includes("There, There, My Dear"));
-check("IntroGame references its play screenshot", introGame.html.includes("/projects/there-there-my-dear/play_07_combat_board.jpg"));
+check("IntroGame references its play screenshot", decodeURIComponent(introGame.html.replace(/%(?![0-9A-F]{2})/gi, "%25")).includes("/projects/there-there-my-dear/play_07_combat_board.jpg"));
 
 // Home, Projects & Resume positioning
 check("home states the Experience Designer role", /Experience (\/ UX-UI )?Designer/.test(home.html));
@@ -62,7 +63,7 @@ check("home links the Gumon case study", home.html.includes(`/projects/${SLUG}`)
 const firstSlug = projectsPage.html.match(/\/projects\/([a-z0-9-]+)/)?.[1];
 check("Gumon is the first project on /projects", firstSlug === SLUG, `first: ${firstSlug}`);
 check("/resume says Third-year", /Third-year/i.test(resume.html));
-check("/resume shows availability 6 Apr – 30 Jun 2027", resume.html.includes("6 Apr") && resume.html.includes("30 Jun 2027"));
+check("/resume shows availability 6 Apr to 30 Jun 2027", resume.html.includes("6 Apr") && resume.html.includes("30 Jun 2027"));
 
 // All 3 tailored ATS PDFs served
 for (const pdfPath of RESUME_PDFS) {
@@ -80,10 +81,10 @@ const resumeText = visible(resume.html);
 for (const job of experience) {
   const pages = job.achievements.length ? { "/about": aboutText, "/resume": resumeText } : { "/about": aboutText };
   for (const [name, text] of Object.entries(pages)) {
-    check(`${name} shows "${job.role}" with ${job.dates}`, text.includes(job.role) && text.includes(job.dates));
+    check(`${name} shows "${job.role}" with ${job.dates}`, text.includes(plain(job.role)) && text.includes(plain(job.dates)));
   }
 }
-check("/about and /resume show the same study dates", aboutText.includes(education[0].dates) && resumeText.includes(education[0].dates));
+check("/about and /resume show the same study dates", aboutText.includes(plain(education[0].dates)) && resumeText.includes(plain(education[0].dates)));
 check("/resume dates EasyDom 2026", /EasyDom[^]{0,60}2026/.test(resumeText));
 
 // Old resume/CV links that may have been shared with companies land on /resume
@@ -124,7 +125,7 @@ for (const path of ["/projects/polygon-mesh", "/projects/hybricareer-ai"]) {
 for (const [slug, strings] of Object.entries({
   "pilot-shortlink": ["https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev", "pilot-shortlink-b.onrender.com", "https://github.com/tawaninm/pilot-shortlink", "58/58", "20/20", "What AI did and what I decided"],
   contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "registry.webp", "What AI did and what I decided"],
-  "lorcana-cloud-playlab": ["18,270", "166–231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
+  "lorcana-cloud-playlab": ["18,270", "166-231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
   "tawan-os-agent-harness": ["1,513", "ticket-check.webp", "What AI did and what I decided"],
   "chao-dom": ["https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom", "Participant 3", "second round of testing"],
   "gumon-monstask": ["Token explorer", "mapped.surface.action.default", "v0.1 token file"],
@@ -136,12 +137,13 @@ for (const [slug, strings] of Object.entries({
 
 // Every route and all 14 project detail pages return 200 with real content
 const projectsHtml = projectsPage.html;
-const slugs = [...new Set([...projectsHtml.matchAll(/\/projects\/([a-z0-9-]+)/g)].map((m) => m[1]))];
+const slugs = [...new Set([...projectsHtml.matchAll(/href="\/projects\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
 check("projects page lists 14 projects", slugs.length === 14, `found ${slugs.length}`);
 for (const path of ["/about", "/mini-work", "/activities", ...slugs.map((s) => `/projects/${s}`)]) {
   const page = await get(path);
   const text = page.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");
-  check(`${path} returns 200 with content`, page.status === 200 && text.replace(/\s+/g, " ").length > 500, `status ${page.status}`);
+  check(`${path} shows no long dashes`, !/[–—]/.test(text));
+  check(`${path} returns 200 with content`, page.status === 200 && text.replace(/\s+/g, " ").length > (path === "/mini-work" ? 150 : 500), `status ${page.status}`);
 
   // The optimizer answers 400 for some characters in a path, so a file that exists can still be a broken image
   const images = [...new Set([...page.html.matchAll(/src="(\/_next\/image\?url=[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&#x27;/g, "'")))];

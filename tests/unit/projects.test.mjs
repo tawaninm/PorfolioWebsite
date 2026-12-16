@@ -7,6 +7,8 @@ import { test } from "node:test";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const { projects } = await import("../../src/data/projects.ts");
+const { diagrams } = await import("../../src/data/diagrams.ts");
+const { album } = await import("../../src/data/pictures.ts");
 
 const LEADS = ["gumon-monstask", "pilot-shortlink", "contextforge", "lorcana-cloud-playlab", "tawan-os-agent-harness", "chao-dom"];
 // Thai names that may stay in Thai. Empty: no lead entry needs one today.
@@ -23,6 +25,18 @@ for (const slug of LEADS) {
     let text = JSON.stringify(bySlug(slug));
     for (const name of ALLOWED_THAI) text = text.replaceAll(name, "");
     assert.deepEqual(text.match(/[\u0E00-\u0E7F][^"]{0,40}/g) ?? [], []);
+  });
+
+  test(`${slug} explains itself with at least 6 pictures, all captioned or in a titled section`, () => {
+    const p = bySlug(slug);
+    const inSections = (p.sections ?? []).flatMap((s) => [s.image, ...(s.items ?? []).map((i) => i.image)]).filter(Boolean);
+    const shots = album(p);
+    const drawn = diagrams[slug] ?? {};
+    assert.deepEqual(shots.filter((s) => !s.caption).map((s) => s.src), []);
+    const titles = (p.sections ?? []).map((s) => s.title);
+    assert.deepEqual(Object.keys(drawn).filter((t) => !titles.includes(t)), [], "every diagram has its section");
+    const total = new Set([p.heroImage || p.thumbnail, ...inSections, ...shots.map((s) => s.src)]).size + Object.values(drawn).flat().length;
+    assert.ok(total >= 6, `${total} pictures`);
   });
 
   test(`${slug} images exist in public/`, () => {
