@@ -415,7 +415,7 @@ const projectEntries: Project[] = [
     githubUrl: "https://github.com/tawaninm/pilot-shortlink",
   },
   {
-    // Facts: ContextForge origin/main CASE_STUDY.md, README.md and docs/SLIDE_SCRIPT.md, figures as of 2026-11-17
+    // Facts: ContextForge origin/main CASE_STUDY.md, README.md and docs/SLIDE_SCRIPT.md; registry counts read from the live site on 2026-12-16
     slug: "contextforge",
     title: "ContextForge: A Reviewed Registry for MCP Servers and AI Skills",
     category: "software-qa",
@@ -447,7 +447,7 @@ const projectEntries: Project[] = [
       "Postman collection with 55 requests and 81 assertions, run with rate limits on",
       "Access control covered: 401 without a session, 403 for the wrong role or someone else's item",
     ],
-    thumbnail: "/projects/contextforge/hero.webp",
+    thumbnail: "/projects/contextforge/landing.webp",
     heroImage: "/projects/contextforge/hero.webp",
     date: "Sep – Nov 2026",
     tags: ["REST API", "AI Security", "Prompt Injection", "MCP", "Integration Testing"],
@@ -459,11 +459,11 @@ const projectEntries: Project[] = [
     process:
       "Course proposal → API and data model → integration tests on a real database → scanner and admin review → GitHub import → deployment on Vercel.",
     result:
-      "Delivered: 31 endpoints, 6 tables and a deployed site for the Server-Side Web Development course at KMITL.\nContent on 17 November 2026: 39 approved MCP servers and 138 approved skills.",
+      "Delivered: 31 endpoints, 6 tables and a deployed site for the Server-Side Web Development course at KMITL.\nContent on 16 December 2026: 39 approved MCP servers and 138 approved skills.",
     highlights: [
       { label: "REST endpoints", value: "31", detail: "Public, developer and admin roles" },
       { label: "Integration tests", value: "197", detail: "16 files, real PostgreSQL" },
-      { label: "MCP servers", value: "39", detail: "Approved, with 458 tools" },
+      { label: "MCP servers", value: "39", detail: "Approved, with 457 tools" },
       { label: "AI skills", value: "138", detail: "Scanned and approved" },
     ],
     sections: [
@@ -483,7 +483,7 @@ const projectEntries: Project[] = [
             tag: "AI agents",
             title: "Code, tests and documents",
             description:
-              "• Antigravity worked with me on the first versions\n• Claude Code did most of the later work: fixes, GitHub import, tests, interface and deployment files\n• Commit messages name the AI model used",
+              "• Antigravity worked with me on the first versions\n• Claude Code did most of the later work: fixes, GitHub import, tests, interface and deployment files\n• Commit messages name the AI model used\n• Google Flow generated the film behind the landing page",
           },
         ],
       },
@@ -491,6 +491,8 @@ const projectEntries: Project[] = [
         badge: "01 PROBLEM",
         title: "Problem",
         subtitle: "Installing an AI tool means trusting it",
+        image: "/projects/contextforge/risk-levels.webp",
+        imageCaption: "The answer on the landing page: 457 tools sorted by the most they can do on a user's machine",
         type: "cards",
         items: [
           { title: "Unclear reach", description: "Nothing tells the user whether a server only reads data or can also delete files." },
@@ -502,6 +504,8 @@ const projectEntries: Project[] = [
         badge: "02 FLOW",
         title: "From submission to config file",
         subtitle: "Nothing is public until an admin approves it",
+        image: "/projects/contextforge/registry.webp",
+        imageCaption: "The public registry: each server shows its highest-risk tool, and the cart builds the config file",
         type: "grid",
         items: [
           { tag: "1", title: "Submit", description: "A developer submits a server or skill, or an admin imports one from GitHub with its source, license and commit recorded." },
@@ -541,7 +545,12 @@ const projectEntries: Project[] = [
         type: "callout",
       },
     ],
-    gallery: ["/projects/contextforge/hero.webp", "/projects/contextforge/erd.webp"],
+    gallery: [
+      "/projects/contextforge/landing.webp",
+      "/projects/contextforge/risk-levels.webp",
+      "/projects/contextforge/registry.webp",
+      "/projects/contextforge/erd.webp",
+    ],
     liveUrl: "https://contextforge-seven.vercel.app",
     githubUrl: "https://github.com/I-have-no-Enemy/ContextForge-",
   },
