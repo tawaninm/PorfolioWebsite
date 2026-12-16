@@ -52,6 +52,12 @@ export const paletteOf = (path: string): Palette => {
   return ({ "/about": "blue", "/projects": "lime", "/mini-work": "orange", "/activities": "teal", "/resume": "paper" } as Record<string, Palette>)[page] ?? "red";
 };
 
+const highlight = (slug: string, label: string) => {
+  const value = projects.find((p) => p.slug === slug)?.highlights?.find((h) => h.label === label)?.value;
+  if (!value) throw new Error(`No highlight "${label}" in ${slug}`);
+  return value;
+};
+
 /** Which measured result stands for each role. The numbers come from the project data. */
 const proofOf: Record<HiringTrack, [slug: string, label: string][]> = {
   uxui: [["gumon-monstask", "Design tokens"], ["chao-dom", "Issues logged"], ["gumon-monstask", "Requirements for BA"]],
@@ -59,6 +65,15 @@ const proofOf: Record<HiringTrack, [slug: string, label: string][]> = {
   qa: [["contextforge", "Integration tests"], ["pilot-shortlink", "Contract tests"], ["pilot-shortlink", "End-to-end"]],
   ai: [["tawan-os-agent-harness", "Automated tests"], ["contextforge", "AI skills"], ["tawan-os-agent-harness", "Second reply"]],
 };
+
+/** The manga page on the home page: one project, or one class, for each step of the work. */
+export const panels = [
+  { word: "Ask", text: `${highlight("chao-dom", "Issues logged")} issues logged in usability tests of EasyDom`, image: "/ink/p-ask.webp", href: "/projects/chao-dom" },
+  { word: "Draw", text: `${highlight("gumon-monstask", "Design tokens")} design tokens for Gumon`, image: "/ink/p-draw.webp", href: "/projects/gumon-monstask" },
+  { word: "Build", text: `${highlight("contextforge", "REST endpoints")} REST endpoints in ContextForge`, image: "/ink/p-build.webp", href: "/projects/contextforge" },
+  { word: "Test", text: `${highlight("pilot-shortlink", "Contract tests")} contract tests pass on two backends`, image: "/ink/p-test.webp", href: "/projects/pilot-shortlink" },
+  { word: "Teach", text: "100+ first-year students in Java OOP labs", image: "/ink/p-teach.webp", href: "/about" },
+];
 
 export interface Proof {
   slug: string;
@@ -70,11 +85,7 @@ export interface Proof {
 export const proof = Object.fromEntries(
   Object.entries(proofOf).map(([track, rows]) => [
     track,
-    rows.map(([slug, label]) => {
-      const value = projects.find((p) => p.slug === slug)?.highlights?.find((h) => h.label === label)?.value;
-      if (!value) throw new Error(`No highlight "${label}" in ${slug}`);
-      return { slug, label, value, short: lookOf(slug).short };
-    }),
+    rows.map(([slug, label]) => ({ slug, label, value: highlight(slug, label), short: lookOf(slug).short })),
   ]),
 ) as Record<HiringTrack, Proof[]>;
 

@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Anybody, IBM_Plex_Sans_Thai_Looped } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import CutIn from "@/components/ink/CutIn";
 import Footer from "@/components/ink/Footer";
+import InkTrail from "@/components/ink/InkTrail";
 import { Navbar, PageChange, ScrollFeel } from "@/components/ink/Shell";
+import Stickers from "@/components/ink/Stickers";
 
 /* Anybody carries the headings and stretches with its width axis. IBM Plex Sans Thai Looped carries all running text:
    its Thai letters keep their loops, which are easier to tell apart at body size than loopless ones. */
@@ -34,6 +37,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         {children}
         <Footer />
+        <Stickers />
+        <InkTrail />
+        <CutIn />
         <PageChange />
         <ScrollFeel />
       </body>

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { paletteOf } from "@/data/site";
+import { StickerTray } from "./Stickers";
 import { calm, repaint, smear } from "./engine";
 
 const links = [
@@ -58,6 +59,7 @@ export function Navbar() {
           </Link>
         ))}
       </nav>
+      <StickerTray />
       <button type="button" className="view" aria-pressed={plain} onClick={toggleView}>
         {plain ? "Creative view" : "Recruiter view"}
       </button>

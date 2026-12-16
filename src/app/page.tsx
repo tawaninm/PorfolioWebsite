@@ -1,15 +1,18 @@
 import Link from "next/link";
 import HomeHero from "@/components/ink/HomeHero";
+import Manga from "@/components/ink/Manga";
+import Opening from "@/components/ink/Opening";
 import { Fill } from "@/components/ink/Picture";
 import Roles from "@/components/ink/Roles";
 import Strips from "@/components/ink/Strips";
 import { experience, profile } from "@/data/profile";
-import { leads, proof } from "@/data/site";
+import { leads, panels, proof } from "@/data/site";
 import { plain } from "@/lib/text";
 
 export default function Home() {
   return (
     <main id="main" data-page="red">
+      <Opening />
       <HomeHero name={profile.name} projects={leads} />
       <section className="quick wrap">
         <h2>At a glance</h2>
@@ -35,6 +38,10 @@ export default function Home() {
       <section className="work">
         <h2 className="wrap">Six projects to start with</h2>
         <Strips projects={leads} />
+      </section>
+      <section className="way">
+        <h2 className="wrap">Ask, draw, build, test, teach</h2>
+        <Manga panels={panels} />
       </section>
       <section className="tracks wrap">
         <h2>Pick the role you are hiring for</h2>

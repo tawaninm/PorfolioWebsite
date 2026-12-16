@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Tile } from "@/data/site";
+import Charge from "./Charge";
 import InkArt, { type InkHandle } from "./InkArt";
 import { Fill } from "./Picture";
 import { calm } from "./engine";
@@ -73,6 +74,7 @@ export default function HomeHero({ name, projects }: { name: string; projects: T
           </Link>
         </p>
       </div>
+      <Charge />
       <nav className="bar pick" aria-label="Selected projects">
         {projects.map((p) => (
           <Link

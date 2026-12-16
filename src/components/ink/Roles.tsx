@@ -1,25 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { HiringTrack } from "@/data/projects";
-import type { Proof } from "@/data/site";
+import type { Palette, Proof } from "@/data/site";
+import { cutIn } from "./fx";
 
-const roles: [HiringTrack, string][] = [
-  ["uxui", "UX/UI"],
-  ["fullstack", "Full-stack"],
-  ["qa", "QA"],
-  ["ai", "AI"],
+const roles: [HiringTrack, string, Palette][] = [
+  ["uxui", "UX/UI", "blue"],
+  ["fullstack", "Full-stack", "teal"],
+  ["qa", "QA", "yellow"],
+  ["ai", "AI", "pink"],
 ];
 
-/** Pick a role, get the three strongest measured results for it. */
+/** Pick a role, get the three strongest measured results for it. Each role shouts once. */
 export default function Roles({ proof }: { proof: Record<HiringTrack, Proof[]> }) {
   const [role, setRole] = useState<HiringTrack>("uxui");
+  const shouted = useRef(new Set<HiringTrack>(["uxui"]));
+  const pick = (key: HiringTrack, word: string, palette: Palette) => {
+    setRole(key);
+    if (shouted.current.has(key)) return;
+    shouted.current.add(key);
+    cutIn({ word, palette });
+  };
   return (
     <>
       <div className="words" role="group" aria-label="Role">
-        {roles.map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={role === key} onClick={() => setRole(key)}>
+        {roles.map(([key, label, palette]) => (
+          <button key={key} type="button" aria-pressed={role === key} onClick={() => pick(key, label, palette)}>
             {label}
           </button>
         ))}
