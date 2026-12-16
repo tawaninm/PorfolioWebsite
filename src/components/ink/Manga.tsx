@@ -15,7 +15,9 @@ export interface Panel {
 }
 
 /** Where each panel comes from, as it slams onto the page. */
-const from = [{ xPercent: -120 }, { yPercent: -120 }, { xPercent: 120 }, { yPercent: 130 }, { xPercent: 120, yPercent: 60 }];
+const left = () => -innerWidth;
+const right = () => innerWidth;
+const from = [{ x: left }, { yPercent: -120 }, { x: right }, { yPercent: 130 }, { x: right, yPercent: 60 }];
 
 /**
  * A manga page that builds itself panel by panel while the visitor scrolls. The page is held by CSS sticky, so nothing
@@ -31,7 +33,7 @@ export default function Manga({ panels }: { panels: Panel[] }) {
     const media = gsap.matchMedia(el);
     media.add("(min-width: 1024px) and (min-height: 600px)", () => {
       el.dataset.live = "";
-      const line = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 }, scrollTrigger: { trigger: el, start: "top 35%", end: "bottom bottom", scrub: 0.4 } });
+      const line = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 }, scrollTrigger: { trigger: el, start: "top 85%", end: "bottom bottom", scrub: 0.4, invalidateOnRefresh: true } });
       gsap.utils.toArray<HTMLElement>(".panel", el).forEach((panel, i) => {
         line.from(panel, from[i], i * 0.8).from(panel.querySelector(".fact"), { scale: 0, duration: 0.45, ease: "back.out(2.4)" }, i * 0.8 + 0.7);
       });

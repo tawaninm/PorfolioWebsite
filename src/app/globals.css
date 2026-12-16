@@ -180,7 +180,8 @@ main section:not(.hero) { padding-block: clamp(64px, 9vw, 136px); }
 .panel:focus-visible { outline: none; }
 .panel:focus-visible .fact { outline: 4px solid var(--disc); outline-offset: 0; }
 @media (min-width: 1024px) and (min-height: 600px) {
-  .manga[data-live] { height: 300vh; }
+  /* waiting panels are cut off at the top edge, so they never cover the section above */
+  .manga[data-live] { height: 300vh; clip-path: inset(0 -100vw); }
   .manga[data-live] .held { position: sticky; top: calc(var(--bar) + 12px); }
 }
 

@@ -142,7 +142,18 @@ with sync_playwright() as p:
     g.wait_for_timeout(1500)
     check("the pointer leaves ink that dries", n > 200 and g.evaluate(dots) == 0, n)
 
-    # Manga page
+    # Manga page. Panels that wait for their turn must not cover what is above it (seen on a 1913 px screen)
+    w = visit(size=(1913, 950))
+    cover = []
+    for share in (0.9, 0.6, 0.3):
+        w.evaluate("s => scrollTo(0, document.querySelector('.manga').getBoundingClientRect().top + scrollY - innerHeight * s)", share)
+        w.wait_for_timeout(900)
+        snap(w, f"before-manga-{share}")
+        cover += w.evaluate("""() => {const end = document.querySelector('.manga').getBoundingClientRect().top - 2, hit = new Set();
+            for (let x = 5; x < innerWidth; x += 40) for (let y = 80; y < Math.min(end, innerHeight); y += 20) {const p = document.elementFromPoint(x, y)?.closest('.panel'); if (p) hit.add(p.querySelector('b').textContent)}
+            return [...hit]}""")
+    check("waiting panels stay out of the section above", cover == [], cover)
+    w.context.close()
     g.evaluate("document.querySelector('.manga').scrollIntoView()")
     g.mouse.wheel(0, 500)
     g.wait_for_timeout(1200)
