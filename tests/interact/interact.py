@@ -219,6 +219,23 @@ with sync_playwright() as p:
     check("Back works", g.locator(".hero.home").is_visible())
     g.context.close()
 
+    # Inner pages: their own drawing comes with the page, its loop plays, and nothing is fetched for pages that are only linked to
+    got = "re => performance.getEntriesByType('resource').map(r => r.name.split('/').pop()).filter(n => new RegExp(re).test(n)).sort()"
+    for path, art in (("/about", "close"), ("/projects", "reach"), ("/mini-work", "draw"), ("/activities", "crew")):
+        g = visit(path)
+        g.wait_for_function(f"performance.getEntriesByType('resource').some(r => r.name.endsWith('c-{art}.mp4'))", timeout=10000)
+        g.wait_for_timeout(1000)
+        check(f"{path}: only its own drawing and the eyes", g.evaluate(got, "^m-") == sorted([f"m-{art}.webp", "m-eyes.webp"]), g.evaluate(got, "^m-"))
+        check(f"{path}: the footer loop waits until it is seen", "c-eyes.mp4" not in g.evaluate(got, "mp4"))
+        g.locator(".eyes").scroll_into_view_if_needed()
+        g.wait_for_function("performance.getEntriesByType('resource').some(r => r.name.endsWith('c-eyes.mp4'))", timeout=10000)
+        looks = set()
+        for _ in range(8):
+            g.wait_for_timeout(400)
+            looks.add(g.locator(".eyes").screenshot())
+        check(f"{path}: the eyes move when they are seen", len(looks) > 3, f"{len(looks)} different pictures")
+        g.context.close()
+
     # Recruiter view and reduced motion
     for kind in ("plain", "calm"):
         g = visit(**{kind: True})

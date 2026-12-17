@@ -7,8 +7,8 @@ export interface InkHandle {
   hit: (amount?: number) => void;
 }
 
-/** One ink drawing. The parent element feels the pointer, so the drawing smears when it passes. */
-export default function InkArt({ art, ref, className, onShown }: { art: Art; ref?: Ref<InkHandle>; className?: string; onShown?: () => void }) {
+/** One ink drawing. The parent element feels the pointer, so the drawing smears when it passes. `still`: shown too briefly to fetch its loop. */
+export default function InkArt({ art, ref, className, still, onShown }: { art: Art; ref?: Ref<InkHandle>; className?: string; still?: boolean; onShown?: () => void }) {
   const shown = useRef(onShown);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
@@ -22,7 +22,7 @@ export default function InkArt({ art, ref, className, onShown }: { art: Art; ref
     const drawing = (stage.current = new Stage(el, art, (failed) => {
       setFailed(failed);
       if (!failed) shown.current?.();
-    }));
+    }, still));
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
@@ -34,7 +34,7 @@ export default function InkArt({ art, ref, className, onShown }: { art: Art; ref
       drawing.end();
       stage.current = null;
     };
-  }, [art]);
+  }, [art, still]);
 
   return <canvas ref={canvas} hidden={failed} className={className} aria-hidden="true" />;
 }

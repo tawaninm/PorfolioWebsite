@@ -74,7 +74,7 @@ export default function Opening() {
       <div className="half top" />
       <div className="half low" />
       <div className="slit" aria-hidden="true">
-        {on && <InkArt art="eyes" />}
+        {on && <InkArt art="eyes" still />}
       </div>
       <div className="slash" />
       <button type="button" className="btn line">

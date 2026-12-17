@@ -87,7 +87,7 @@ export default function CutIn() {
         </div>
       )}
       <div className="strip">
-        <InkArt art="eyes" onShown={drawn} />
+        <InkArt art="eyes" still onShown={drawn} />
         {!cut.move && <p className="shout">{cut.word}</p>}
       </div>
     </div>

@@ -39,7 +39,7 @@ const FIT: Record<Art, { fx: number; x: number; s: number; mx: number; ms: numbe
 };
 
 /** Drawings that also have a loop, as a video in the same map colours. */
-const LOOPS: Art[] = ["key", "move"];
+const LOOPS: Art[] = ["key", "move", "close", "draw", "crew", "reach", "eyes"];
 const loopOf = (art: Art) => `/ink/c-${art}.mp4`;
 /** Fetch a loop before it is needed, so it plays at once. */
 export const warm = (art: Art) => void (!calm() && fetch(loopOf(art)).catch(() => {}));
@@ -77,6 +77,7 @@ export class Stage {
     private canvas: HTMLCanvasElement,
     private art: Art,
     private onFail: (failed: boolean) => void,
+    private still = false,
   ) {
     this.watch = new ResizeObserver(() => this.kick());
     this.gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true });
@@ -139,7 +140,7 @@ export class Stage {
     this.onFail(false);
     this.watch.observe(this.canvas);
     this.kick();
-    if (LOOPS.includes(this.art) && !this.film) this.roll(gl);
+    if (!this.still && LOOPS.includes(this.art) && !this.film) this.roll(gl);
   }
 
   /** Play the loop of this drawing into its texture while it is on screen. Its first frame is the still drawing. */

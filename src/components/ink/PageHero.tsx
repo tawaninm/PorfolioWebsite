@@ -1,3 +1,4 @@
+import Early from "./Early";
 import InkArt from "./InkArt";
 import type { Art } from "./engine";
 
@@ -5,6 +6,7 @@ import type { Art } from "./engine";
 export default function PageHero({ art, title, intro }: { art: Art; title: string; intro: string }) {
   return (
     <section className="hero sub">
+      <Early art={art} />
       <div className="bar" />
       <div className="frame">
         <div className="disc" />
