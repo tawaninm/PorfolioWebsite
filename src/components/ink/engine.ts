@@ -38,6 +38,12 @@ const FIT: Record<Art, { fx: number; x: number; s: number; mx: number; ms: numbe
   eyes: { fx: 0.5, x: 0.5, s: 0, mx: 0.5, ms: 0, strip: true },
 };
 
+/** Drawings that also have a loop, as a video in the same map colours. */
+const LOOPS: Art[] = ["key", "move"];
+const loopOf = (art: Art) => `/ink/c-${art}.mp4`;
+/** Fetch a loop before it is needed, so it plays at once. */
+export const warm = (art: Art) => void (!calm() && fetch(loopOf(art)).catch(() => {}));
+
 const COLOURS = ["pale", "ink", "disc"] as const;
 const toRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.trim().slice(i, i + 2), 16) / 255);
 
@@ -64,6 +70,8 @@ export class Stage {
   private dir = -1;
   private py = 0.4;
   private watch: ResizeObserver;
+  private film: HTMLVideoElement | null = null;
+  private seen: IntersectionObserver | null = null;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -131,6 +139,29 @@ export class Stage {
     this.onFail(false);
     this.watch.observe(this.canvas);
     this.kick();
+    if (LOOPS.includes(this.art) && !this.film) this.roll(gl);
+  }
+
+  /** Play the loop of this drawing into its texture while it is on screen. Its first frame is the still drawing. */
+  private roll(gl: WebGLRenderingContext) {
+    const film = (this.film = document.createElement("video"));
+    film.muted = film.loop = film.playsInline = true;
+    film.preload = "none";
+    const next = () => {
+      if (!this.ready || film.paused) return;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, film);
+      this.ratio = film.videoWidth / film.videoHeight;
+      this.kick();
+      film.requestVideoFrameCallback(next);
+    };
+    if (!film.requestVideoFrameCallback) return;
+    film.onplaying = () => film.requestVideoFrameCallback(next);
+    this.seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || calm()) return film.pause();
+      if (!film.src) film.src = loopOf(this.art);
+      film.play().catch(() => {}); // refused by the browser: the still drawing stays
+    });
+    this.seen.observe(this.canvas);
   }
 
   /** One smear in the other direction, at a random height. */
@@ -213,6 +244,8 @@ export class Stage {
     stages.delete(this);
     this.ready = false;
     this.watch.disconnect();
+    this.seen?.disconnect();
+    this.film?.pause();
     // Browsers keep about 16 contexts and drop the oldest, which could be the hero: give this one back.
     setTimeout(() => !this.canvas.isConnected && this.gl?.getExtension("WEBGL_lose_context")?.loseContext());
     this.canvas.removeEventListener("webglcontextlost", this.lost);

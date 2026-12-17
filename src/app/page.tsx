@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import HomeHero from "@/components/ink/HomeHero";
 import Manga from "@/components/ink/Manga";
 import Opening from "@/components/ink/Opening";
@@ -10,6 +11,7 @@ import { leads, panels, proof } from "@/data/site";
 import { plain } from "@/lib/text";
 
 export default function Home() {
+  preload("/ink/m-key.webp", { as: "image", fetchPriority: "high" }); // the drawing is asked for by a script, so the browser cannot see it coming
   return (
     <main id="main" data-page="red">
       <Opening />

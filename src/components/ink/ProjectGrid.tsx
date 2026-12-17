@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { ProjectCategory } from "@/data/projects";
 import type { Tile } from "@/data/site";
 import { th } from "@/lib/text";
+import Clip from "./Clip";
 import { Fill } from "./Picture";
 import { paints } from "./paint";
 
@@ -13,6 +14,7 @@ const wide: Record<number, number[]> = { 1: [0], 2: [0, 1], 3: [0], 6: [0, 5], 1
 
 export default function ProjectGrid({ projects, labels }: { projects: Tile[]; labels: Record<ProjectCategory, string> }) {
   const [category, setCategory] = useState<ProjectCategory | "all">("all");
+  const [over, setOver] = useState<string | null>(null);
   const list = projects.filter((p) => category === "all" || p.category === category);
   return (
     <section className="wrap list">
@@ -28,9 +30,10 @@ export default function ProjectGrid({ projects, labels }: { projects: Tile[]; la
       </p>
       <div className="tiles">
         {list.map((p, i) => (
-          <Link key={p.slug} href={`/projects/${p.slug}`} className={wide[list.length]?.includes(i) ? "big" : ""} {...paints(p.palette)}>
+          <Link key={p.slug} href={`/projects/${p.slug}`} className={wide[list.length]?.includes(i) ? "big" : ""} {...paints(p.palette, (on) => setOver(on ? p.slug : null))}>
             <span className="pic">
-              <Fill src={p.thumbnail} width="(max-width: 767px) 100vw, 50vw" eager={i < 2} />
+              <Fill src={p.banner} width="(max-width: 767px) 100vw, 50vw" eager={i < 2} />
+              {p.clip && <Clip src={p.clip} on={over === p.slug} />}
             </span>
             <strong {...th(p.short)}>{p.short}</strong>
             <span className="line">{p.role}</span>

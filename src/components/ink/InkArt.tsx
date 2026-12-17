@@ -8,7 +8,8 @@ export interface InkHandle {
 }
 
 /** One ink drawing. The parent element feels the pointer, so the drawing smears when it passes. */
-export default function InkArt({ art, ref, className }: { art: Art; ref?: Ref<InkHandle>; className?: string }) {
+export default function InkArt({ art, ref, className, onShown }: { art: Art; ref?: Ref<InkHandle>; className?: string; onShown?: () => void }) {
+  const shown = useRef(onShown);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<Stage | null>(null);
   const [failed, setFailed] = useState(false);
@@ -18,7 +19,10 @@ export default function InkArt({ art, ref, className }: { art: Art; ref?: Ref<In
     const el = canvas.current;
     const box = el?.parentElement;
     if (!el || !box) return;
-    const drawing = (stage.current = new Stage(el, art, setFailed));
+    const drawing = (stage.current = new Stage(el, art, (failed) => {
+      setFailed(failed);
+      if (!failed) shown.current?.();
+    }));
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();

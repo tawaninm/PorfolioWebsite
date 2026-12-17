@@ -52,7 +52,7 @@ export default function HomeHero({ name, projects }: { name: string; projects: T
         <div className="disc">
           {projects.map((p) => (
             <span key={p.slug} className={shown === p.slug ? "on" : ""}>
-              <Fill src={p.thumbnail} width="50vw" />
+              <Fill src={p.banner} width="50vw" />
             </span>
           ))}
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { HiringTrack } from "@/data/projects";
 import type { Palette, Proof } from "@/data/site";
+import Figure from "./Figure";
 import { cutIn } from "./fx";
 
 const roles: [HiringTrack, string, Palette][] = [
@@ -24,7 +25,7 @@ export default function Roles({ proof }: { proof: Record<HiringTrack, Proof[]> }
     cutIn({ word, palette });
   };
   return (
-    <>
+    <div className="pickrole">
       <div className="words" role="group" aria-label="Role">
         {roles.map(([key, label, palette]) => (
           <button key={key} type="button" aria-pressed={role === key} onClick={() => pick(key, label, palette)}>
@@ -32,6 +33,7 @@ export default function Roles({ proof }: { proof: Record<HiringTrack, Proof[]> }
           </button>
         ))}
       </div>
+      <Figure role={role} />
       <div className="proof" aria-live="polite">
         {proof[role].map((p) => (
           <Link key={p.slug + p.label} href={`/projects/${p.slug}`}>
@@ -41,6 +43,6 @@ export default function Roles({ proof }: { proof: Record<HiringTrack, Proof[]> }
           </Link>
         ))}
       </div>
-    </>
+    </div>
   );
 }

@@ -31,8 +31,16 @@ export interface Tile {
   role: string;
   date: string;
   category: Project["category"];
-  thumbnail: string;
+  /** Ink drawing of the project's screen. The real screens are on the project page. */
+  banner: string;
+  /** The same drawing as a short loop. */
+  clip?: string;
 }
+
+/** Projects that have an ink banner; the others show their real screen. */
+const drawn: string[] = ["pilot-shortlink", "lorcana-cloud-playlab"];
+/** Banners that have a loop, made by clips.py. */
+const moving: string[] = ["lorcana-cloud-playlab", "pilot-shortlink"];
 
 export const lookOf = (slug: string) => look[slug] ?? { short: slug, palette: "red" as Palette };
 const rank = (slug: string) => (leadSlugs.indexOf(slug) + 1 || 99);
@@ -40,7 +48,7 @@ const rank = (slug: string) => (leadSlugs.indexOf(slug) + 1 || 99);
 /** Every project as a tile, lead projects first. */
 export const tiles: Tile[] = [...projects]
   .sort((a, b) => rank(a.slug) - rank(b.slug))
-  .map((p) => ({ slug: p.slug, ...lookOf(p.slug), role: p.role.split(" · ")[0], date: p.date, category: p.category, thumbnail: p.thumbnail }));
+  .map((p) => ({ slug: p.slug, ...lookOf(p.slug), role: p.role.split(" · ")[0], date: p.date, category: p.category, banner: drawn.includes(p.slug) ? `/ink/b-${p.slug}.webp` : p.thumbnail, clip: moving.includes(p.slug) ? `/ink/c-${p.slug}.mp4` : undefined }));
 
 export const leads = tiles.slice(0, leadSlugs.length);
 

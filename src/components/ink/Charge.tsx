@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { warm } from "./engine";
 import { cutIn } from "./fx";
 
 const HOLD = 700;
@@ -23,6 +24,7 @@ export default function Charge() {
       className="charge"
       style={{ "--hold": `${HOLD}ms` } as React.CSSProperties}
       onPointerDown={() => {
+        warm("move");
         button.current?.setAttribute("data-on", "");
         timer.current = window.setTimeout(() => {
           stop();
