@@ -1,7 +1,7 @@
 import type { Project } from "../projects.ts";
 
 export const thereThereMyDear: Project = {
-  // Facts: Project_IntroGame game and systems reports (Oct 2026), git blame of the repository, checked 2026-12-17
+  // Facts: Project_IntroGame game and systems reports (Oct 2026), git blame of the repository, checked 2026-12-17; deck and event editors, auto-save and tutorial credits from Tawan 2026-12-17
   slug: "there-there-my-dear",
   title: "There, There, My Dear",
   category: "game-interactive",
@@ -12,6 +12,7 @@ export const thereThereMyDear: Project = {
     "Planned, scheduled and tracked the work of the team",
     "Wrote the map generator, its curved paths and the player marker, starting from existing code that I adapted",
     "Kept cards and map settings in data files and built a live card preview, so teammates could change values without code",
+    "Built the starter deck editor and the event editor in Unity, and the auto-save of a run",
     "Set up the audio manager, main menu, settings panel and Thai fonts, and fixed bugs found in playtests",
   ],
   keyMetric: "42 Cards · 8-Floor Map · First Playtest With 9 Players",
@@ -56,7 +57,7 @@ export const thereThereMyDear: Project = {
   sections: [
     {
       title: "What teammates and AI did",
-      content: "• Teammates wrote most of the card engine, the enemy turns and the game flow, and made the art and story\n• AI coding agents helped me write code, most of all for the random map and the camera\n• I checked the agents' work in the game and tuned it",
+      content: "• Teammates wrote most of the card engine, the enemy turns, the game flow and the tutorial, and made the art and story\n• AI coding agents helped me write code, most of all for the random map and the camera\n• I checked the agents' work in the game and tuned it",
       type: "text",
     },
     {
@@ -82,9 +83,14 @@ export const thereThereMyDear: Project = {
           description: "A four-tab settings panel covers audio, graphics, gameplay and controls, including Reduce Motion and frame limits. AudioLibrarySO routes 32 sound entries through four volume channels.",
         },
         {
-          title: "Auto-save and continue dialog",
+          title: "Auto-save",
           tag: "JSON save files",
-          description: "The continue dialog loads JSON saves written automatically on run changes and every 30 seconds. Shop stock, rewards and crematorium state stay locked when resuming.",
+          description: "A run is saved to JSON whenever it changes and every 30 seconds. Shop stock, rewards and crematorium state stay locked when resuming.",
+        },
+        {
+          title: "Starter deck and event editors",
+          tag: "2 custom Inspectors",
+          description: "The deck editor counts cards by type and magic school and takes drag and drop. The event editor outlines the story and has a button to test-play it.",
         },
       ],
     },
@@ -148,9 +154,9 @@ export const thereThereMyDear: Project = {
     "/projects/there-there-my-dear/card-preview-tool.webp": "Custom Unity Inspector for CardDataSO showing a live in-game card preview and a button to create new card files (in Thai)",
     "/projects/there-there-my-dear/settings-and-pause.webp": "Escape pause menu on the map and the four-tab settings panel with separate audio sliders (in Thai)",
     "/projects/there-there-my-dear/continue-save-menu.webp": "Main menu continue dialog showing saved health, incense, deck size and map position from JSON (in Thai)",
-    "/projects/there-there-my-dear/interactive-tutorial.webp": "Interactive 15-step tutorial in the opening fight highlighting the starting hand before moving on, made by the team (in Thai)",
-    "/projects/there-there-my-dear/deck-config-editor.webp": "Starter Deck Config Inspector showing card counts by type and magic school with drag-and-drop editing, made by the team (in Thai)",
-    "/projects/there-there-my-dear/event-editor-tool.webp": "Dark Fog event Inspector with an automatic story outline, test-play button and five-event catalog, made by the team (in Thai)",
+    "/projects/there-there-my-dear/interactive-tutorial.webp": "Interactive 15-step tutorial in the opening fight highlighting the starting hand before moving on, made by teammates (in Thai)",
+    "/projects/there-there-my-dear/deck-config-editor.webp": "Starter Deck Config Inspector showing card counts by type and magic school with drag-and-drop editing, which I built (in Thai)",
+    "/projects/there-there-my-dear/event-editor-tool.webp": "Dark Fog event Inspector with an automatic story outline, test-play button and five-event catalog, which I built (in Thai)",
     "/projects/there-there-my-dear/shared-middle-pile.webp": "Shared four-card middle pile in combat where the player and ghost take turns drafting a card, made by the team (in Thai)",
     "/projects/there-there-my-dear/node-profiles.webp": "Four NodeProfileSO data files in Unity setting the icon, colors and text for boss, event, treasure and temple nodes (in Thai)",
     "/projects/there-there-my-dear/map-editor.webp": "The map scene in Unity with the generator settings on the right",
