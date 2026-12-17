@@ -13,7 +13,7 @@ export const hd2dExplorer: Project = {
     "Approved the pixel-art explorer, Blender diorama, lighting, and UI scale",
     "Play-tested WASD movement, camera, lighting, and UI in both editors",
   ],
-  keyMetric: "2 Engines · 3.8x & 4.2x Lit Ratio · 25 EditMode, 3 PlayMode Tests",
+  keyMetric: "2 Engines · 3.8x & 4.2x Lit Ratio · 26 EditMode, 3 PlayMode Tests",
   architecture:
     "One shared asset bundle feeds two private engine repositories: a 224x576 sprite atlas (56x64 cells), DirectX and OpenGL normal sheets, an emissive lantern mask, a Blender diorama (glTF for Unreal, FBX for Unity) at 32 px per metre, and pixel FX/UI sheets. Headless Python scripts in Unreal 5.8 and C# editor scripts run through the unity CLI in Unity 6 rebuild every texture, material, shader, Blueprint, prefab, and scene from scratch so automated checks verify each build.",
   decisions: [
@@ -42,7 +42,7 @@ export const hd2dExplorer: Project = {
     "Engine-neutral capture checks (check_captures.py) verify normal-map lighting from all four sides in both facings (3.8x left/right ratio in Unreal, about 4.2x in Unity; threshold >1.1), real cast shadows, and emissive lantern glow",
     "FX and UI checks (check_fx.py) confirm the dialog box renders at integer scale 3 with every 3x3 pixel block one colour, and unlit dust and lantern sparkle stay visible in the dark",
     "Asset checks (check_diorama.py, check_unreal.py, check_unity.py) verify Nearest/Point filtering, no mips, no lossy compression, and 32 px per metre density across sprite and diorama",
-    "Unity Test Framework passes 25 EditMode tests and 3 PlayMode tests; Tawan play-tested both editors on 11 December 2026",
+    "Unity Test Framework passes 26 EditMode tests and 3 PlayMode tests; Tawan play-tested both editors on 11 December 2026",
   ],
   thumbnail: "/projects/hd2d-explorer/unreal-diorama-walk.webp",
   heroImage: "/projects/hd2d-explorer/unreal-diorama-walk.webp",
@@ -65,12 +65,12 @@ export const hd2dExplorer: Project = {
   process:
     "Shared pixel-art bundle and Blender diorama -> independent check scripts written first -> headless Unreal 5.8 build and play test -> CLI Unity 6 URP rebuild, automated tests, and play test.",
   result:
-    "Delivered: two private repositories running the same HD-2D explorer and 8 x 8 x 3.2 m diorama in Unreal 5.8 and Unity 6, with matched camera framing (3.66 to 3.67 screen px per sprite px at 1280x720), WASD movement, shadows, unlit FX, and a 3x Thai dialog box.\nMeasured: normal-map left/right lighting ratio reached 3.8x in Unreal and about 4.2x in Unity (threshold >1.1), Unity passed 25 EditMode and 3 PlayMode tests, and I accepted both versions after play testing on 11 December 2026.",
+    "Delivered: two private repositories running the same HD-2D explorer and 8 x 8 x 3.2 m diorama in Unreal 5.8 and Unity 6, with matched camera framing (3.66 to 3.67 screen px per sprite px at 1280x720), WASD movement, shadows, unlit FX, and a 3x Thai dialog box.\nMeasured: normal-map left/right lighting ratio reached 3.8x in Unreal and about 4.2x in Unity (threshold >1.1), Unity passed 26 EditMode and 3 PlayMode tests, and I accepted both versions after play testing on 11 December 2026.",
   highlights: [
     { label: "Engines", value: "2", detail: "Unreal 5.8 (Paper 2D) and Unity 6 (URP)" },
     { label: "Lit ratio (Unreal)", value: "3.8x", detail: "Left vs right light, needs >1.1" },
     { label: "Lit ratio (Unity)", value: "~4.2x", detail: "Left vs right light, needs >1.1" },
-    { label: "Unity tests", value: "25 + 3", detail: "EditMode and PlayMode, all passing" },
+    { label: "Unity tests", value: "26 + 3", detail: "EditMode and PlayMode, all passing" },
   ],
   sections: [
     {
@@ -168,7 +168,7 @@ export const hd2dExplorer: Project = {
     {
       title: "Measured results and open limit",
       content:
-        "• Normal-map shading ratio (left light vs right light): 3.8x in Unreal 5.8 and about 4.2x in Unity 6, both above the 1.1 check threshold.\n• Real cast shadow: the floor under the explorer's feet is darker with Cast Shadow on than off in both engines.\n• Pixel UI check: check_fx.py confirmed the dialog box at integer scale 3 with every 3x3 block one colour.\n• Unity tests: 25 EditMode and 3 PlayMode tests pass.\n• Open limit in Unreal: pinning UIScaleCurve to 1.0 keeps 720p crisp, so the dialog box looks small on a 4K screen.",
+        "• Normal-map shading ratio (left light vs right light): 3.8x in Unreal 5.8 and about 4.2x in Unity 6, both above the 1.1 check threshold.\n• Real cast shadow: the floor under the explorer's feet is darker with Cast Shadow on than off in both engines.\n• Pixel UI check: check_fx.py confirmed the dialog box at integer scale 3 with every 3x3 block one colour.\n• Unity tests: 26 EditMode and 3 PlayMode tests pass.\n• Open limit in Unreal: pinning UIScaleCurve to 1.0 keeps 720p crisp, so the dialog box looks small on a 4K screen.",
       type: "callout",
     },
   ],

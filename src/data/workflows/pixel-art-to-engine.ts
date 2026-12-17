@@ -129,7 +129,7 @@ export const workflow: Workflow = {
     },
     {
       value: "28 Unity tests",
-      label: "25 EditMode and 3 PlayMode tests passing on import settings, animation timing, billboard, and 3x dialog UI",
+      label: "26 EditMode and 3 PlayMode tests passing on import settings, animation timing, billboard, and 3x dialog UI",
     },
     {
       value: "0 stray pixels",
