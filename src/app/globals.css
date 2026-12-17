@@ -380,16 +380,19 @@ dialog { margin: auto; border: 0; padding: 0; background: var(--pale); color: va
 dialog::backdrop { background: color-mix(in srgb, var(--field) 82%, transparent); }
 .card { width: min(980px, calc(100vw - 32px)); max-height: 88vh; border-top: 14px solid var(--ink); }
 .card[open] { display: grid; grid-template-columns: 1fr 1fr; }
+.card [data-zoom] { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .card img { width: 100%; height: 100%; object-fit: cover; max-height: 76vh; }
 .card div { padding: 30px; display: grid; gap: 14px; align-content: start; justify-items: start; overflow: auto; max-height: 76vh; }
 .card h2 { font-size: 32px; line-height: 1.15; }
 .card h2:lang(th) { font-size: 27px; line-height: 1.45; }
 .viewer { max-width: none; max-height: none; width: 100vw; height: 100dvh; background: var(--ink); color: var(--pale); }
 .viewer[open] { display: grid; grid-template-rows: 1fr auto; }
-.viewer figure { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 20px 20px 0; }
-.viewer img { max-height: 100%; width: auto; object-fit: contain; min-height: 0; }
-.viewer figcaption { text-align: center; max-width: 60em; }
-.keys { display: flex; justify-content: center; gap: 10px; padding: 8px 16px 20px; }
+.viewer figure { min-height: 0; min-width: 0; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); justify-items: center; }
+.stage { width: 100%; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; container-type: size; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); cursor: zoom-in; }
+.stage img { margin: auto; max-width: none; width: min(100cqw, 100cqh * var(--w) / var(--h), var(--w) * 1px); height: auto; }
+.stage[data-zoomed] { grid-template: auto / auto; cursor: zoom-out; }
+.viewer figcaption { text-align: center; max-width: 60em; padding: 12px 20px 0; }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 8px 16px 20px; }
 .keys .btn { background: var(--pale); color: var(--ink); }
 .viewer :focus-visible { outline-color: var(--disc); }
 

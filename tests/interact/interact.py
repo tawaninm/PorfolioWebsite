@@ -266,6 +266,51 @@ with sync_playwright() as p:
     check("phone: a tap adds a sticker", g.locator(".sticker").count() == 1, g.locator(".sticker").count())
     snap(g, "phone-sticker")
     g.context.close()
+
+    # Picture viewer: centred, and zooms by tap, two fingers and button
+    box = "() => { const r = document.querySelector('.viewer img').getBoundingClientRect(), s = document.querySelector('.viewer .stage').getBoundingClientRect(); return { w: r.width, dx: Math.abs((r.left + r.right) - (s.left + s.right)) / 2, dy: Math.abs((r.top + r.bottom) - (s.top + s.bottom)) / 2 } }"
+    for size, touch in (((390, 844), True), ((844, 390), True), ((1440, 900), False)):
+        g = visit("/projects/contextforge", size=size, touch=touch)
+        name = f"viewer {size[0]}x{size[1]}"
+        g.locator("button[data-zoom]").first.click()
+        g.wait_for_timeout(700)
+        fit = g.evaluate(box)
+        check(f"{name}: the picture is in the middle", fit["dx"] < 2 and fit["dy"] < 2, fit)
+        snap(g, f"viewer-{size[0]}")
+        g.locator(".viewer img").click()
+        check(f"{name}: a tap makes it larger", g.evaluate(box)["w"] > fit["w"] * 2, g.evaluate(box)["w"])
+        g.evaluate("document.querySelector('.stage').scrollBy(120, 0)")
+        check(f"{name}: the larger picture can be moved", g.evaluate("document.querySelector('.stage').scrollLeft") > 100)
+        snap(g, f"viewer-{size[0]}-zoom")
+        g.get_by_role("button", name="Fit", exact=True).click()
+        check(f"{name}: Fit shows all of it again", abs(g.evaluate(box)["w"] - fit["w"]) < 1)
+        g.get_by_role("button", name="Zoom", exact=True).press("Enter")
+        check(f"{name}: Zoom works with the keyboard", g.evaluate(box)["w"] > fit["w"] * 2)
+        g.get_by_role("button", name="Next", exact=True).click()
+        g.wait_for_timeout(500)
+        check(f"{name}: the next picture starts whole", g.evaluate("!document.querySelector('.stage').hasAttribute('data-zoomed')"))
+        keys = g.evaluate("[...document.querySelectorAll('.viewer .keys button')].every(b => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight })")
+        check(f"{name}: every button is on the screen", keys)
+        if touch:
+            before = g.evaluate(box)["w"]
+            cdp, x, y = g.context.new_cdp_session(g), size[0] / 2, size[1] / 3
+            for kind, gap in (("touchStart", 30), ("touchMove", 45), ("touchMove", 60), ("touchMove", 90)):
+                cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": x - gap, "y": y, "id": 0}, {"x": x + gap, "y": y, "id": 1}]})
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            ratio = g.evaluate(box)["w"] / before
+            check(f"{name}: two fingers zoom it", 2.5 < ratio < 3.5, round(ratio, 2))
+            check(f"{name}: the page itself does not zoom", g.evaluate("visualViewport.scale") == 1)
+        g.get_by_role("button", name="Close", exact=True).click()
+        check(f"{name}: Close closes it", g.locator(".viewer[open]").count() == 0)
+        g.context.close()
+    g = visit("/activities", size=(390, 844), touch=True)
+    g.locator(".wall button").first.tap()
+    g.locator(".card [data-zoom]").tap()
+    g.wait_for_timeout(700)
+    check("activities: the card's picture opens whole", g.evaluate(box)["dy"] < 2 and g.locator(".viewer[open]").count() == 1)
+    g.get_by_role("button", name="Close", exact=True).last.tap()
+    check("activities: closing it goes back to the card", g.locator(".card[open]").count() == 1 and g.locator(".viewer[open]").count() == 0)
+    g.context.close()
     browser.close()
 
 check("no errors in the console", not errors, "; ".join(errors[:5]))

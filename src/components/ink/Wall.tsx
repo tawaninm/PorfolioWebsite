@@ -41,7 +41,11 @@ export default function Wall({ activities, labels }: { activities: Activity[]; l
       <dialog ref={dialog} className="card" aria-labelledby="picked" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         {picked && (
           <>
-            {picked.image && <Picture src={picked.image} alt={plain(picked.name)} width="(max-width: 767px) 100vw, 470px" />}
+            {picked.image && (
+              <button type="button" data-zoom={picked.image} data-alt={plain(picked.name)} aria-label={`Enlarge: ${plain(picked.name)}`}>
+                <Picture src={picked.image} alt={plain(picked.name)} width="(max-width: 767px) 100vw, 470px" />
+              </button>
+            )}
             <div>
               <h2 id="picked" {...th(picked.name)}>
                 {plain(picked.name)}
