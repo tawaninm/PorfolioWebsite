@@ -631,6 +631,18 @@
 2400,
 1106
 ],
+"/projects/contextforge/admin.webp": [
+1440,
+838
+],
+"/projects/contextforge/cart.webp": [
+1440,
+838
+],
+"/projects/contextforge/config.webp": [
+1440,
+838
+],
 "/projects/contextforge/erd.webp": [
 1920,
 971
@@ -647,9 +659,17 @@
 1800,
 1013
 ],
+"/projects/contextforge/review.webp": [
+1440,
+838
+],
 "/projects/contextforge/risk-levels.webp": [
 1800,
 1013
+],
+"/projects/contextforge/scan-result.webp": [
+1440,
+838
 ],
 "/projects/contextforge/server-mobile.webp": [
 780,
@@ -683,9 +703,29 @@
 1425,
 610
 ],
+"/projects/lorcana/ability.webp": [
+1600,
+765
+],
 "/projects/lorcana/aws-architecture.webp": [
 1900,
 1069
+],
+"/projects/lorcana/cpu-alarm.webp": [
+1162,
+720
+],
+"/projects/lorcana/match-point.webp": [
+1600,
+760
+],
+"/projects/lorcana/rejoin.webp": [
+1600,
+765
+],
+"/projects/lorcana/scaling-activity.webp": [
+1518,
+730
 ],
 "/projects/pilot-shortlink/login-desktop.webp": [
 1800,
@@ -707,6 +747,10 @@
 304,
 700
 ],
+"/projects/tawan-os/discord-run.webp": [
+1153,
+743
+],
 "/projects/tawan-os/request-flow.webp": [
 1600,
 900
@@ -715,15 +759,23 @@
 1200,
 675
 ],
-"/projects/there-there-my-dear/editor_07_combat.png": [
-1920,
-1029
-],
-"/projects/there-there-my-dear/play_01_mainmenu.jpg": [
+"/projects/there-there-my-dear/boss.webp": [
 1600,
 900
 ],
-"/projects/there-there-my-dear/play_05_map.jpg": [
+"/projects/there-there-my-dear/event.webp": [
+1600,
+900
+],
+"/projects/there-there-my-dear/map-editor.webp": [
+1600,
+858
+],
+"/projects/there-there-my-dear/map-links.webp": [
+1600,
+600
+],
+"/projects/there-there-my-dear/menu.webp": [
 1600,
 900
 ],
@@ -731,24 +783,28 @@
 1600,
 900
 ],
-"/projects/there-there-my-dear/play_08_meru.jpg": [
-1600,
-900
-],
-"/projects/there-there-my-dear/play_10_shop.jpg": [
-1600,
-900
-],
-"/projects/there-there-my-dear/play_14_boss.jpg": [
-1600,
-900
-],
-"/projects/there-there-my-dear/play_15_victory_1.jpg": [
-1600,
-900
-],
 "/projects/there-there-my-dear/play_16_cardbook.jpg": [
 1600,
 900
+],
+"/projects/there-there-my-dear/reward.webp": [
+1600,
+900
+],
+"/projects/there-there-my-dear/shop.webp": [
+1600,
+900
+],
+"/projects/there-there-my-dear/systems.webp": [
+1600,
+1177
+],
+"/projects/there-there-my-dear/temple.webp": [
+1600,
+900
+],
+"/projects/there-there-my-dear/upgrade.webp": [
+1280,
+720
 ]
 }

@@ -45,4 +45,12 @@ export const diagrams: Record<string, Record<string, Diagram[]>> = {
       { kind: "bars", caption: "First and second reply through the proxy, one measurement", unit: " s", bars: [["First", 206], ["Second", 5.7]] },
     ],
   },
+  "there-there-my-dear": {
+    "A different map every run": [
+      { kind: "flow", caption: "How one map is made", steps: [["Random seed", "or a fixed one for tests"], ["Places", "1 to 3 on each floor"], ["Links", "never cross"], ["Rules", "every path has a rest stop"], ["Map", "a fixed one after 50 failed tries"]] },
+    ],
+    "What the first playtest found": [
+      { kind: "bars", caption: "Average answer of 9 players, 5 is best", unit: "", bars: [["Mood", 4.89], ["Variety", 4.44], ["Overall", 4.33], ["Difficulty", 3.78], ["First run", 3.67], ["Attacks", 3.33], ["Merit, curse", 3.22], ["Prices", 3.11]] },
+    ],
+  },
 };

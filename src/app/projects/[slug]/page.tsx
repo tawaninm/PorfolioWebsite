@@ -9,6 +9,7 @@ import Viewer from "@/components/ink/Viewer";
 import TokenExplorer from "@/components/project-detail/TokenExplorer";
 import { diagrams, type Diagram as DiagramData } from "@/data/diagrams";
 import { album } from "@/data/pictures";
+import { displayUrl } from "@/data/profile";
 import { projects, type ProjectSection } from "@/data/projects";
 import { lookOf, tiles } from "@/data/site";
 import { plain, th } from "@/lib/text";
@@ -136,6 +137,34 @@ export default async function ProjectPage({ params }: Params) {
                 )}
               </p>
             )}
+          </section>
+          <section className="wrap glance">
+            <div>
+              <h2>My part</h2>
+              <ul>
+                {project.myPart.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <dl>
+              <dt>Team</dt>
+              <dd>{project.team}</dd>
+              <dt>When</dt>
+              <dd>{plain(project.date)}</dd>
+              <dt>Built with</dt>
+              <dd>{project.techStack.join(", ")}</dd>
+              <dt>Code</dt>
+              <dd>
+                {project.githubUrl ? (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    {displayUrl(project.githubUrl)}
+                  </a>
+                ) : (
+                  project.noSource
+                )}
+              </dd>
+            </dl>
           </section>
           {!!project.highlights?.length && (
             <section className="band">

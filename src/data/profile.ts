@@ -9,8 +9,8 @@ export const profile = {
   thaiName: "ธนัทภัทร พรหมทอง",
   headline: "Software, AI & UX/UI Designer",
   standing: "Third-year",
-  termGpa: "3.63",
-  gpax: "2.93",
+  termGpa: "3.64",
+  gpax: "3.02",
   location: "Lat Krabang, Bangkok 10520",
   phone: "096-876-5392",
   email: "tawaninm13@gmail.com",
@@ -41,8 +41,8 @@ export const education: Education[] = [
     dates: "Aug 2024 – Present",
     summary: "Module: Multimedia & Game Development. Majoring in IT with focus on UX/UI design, and game development.",
     notes: [
-      "Relevant coursework: Information System Analysis & Design (A), Visual Design Fundamentals (A), Game Design (A), Human Interface Design (B+), OOP Java (B+), Computer Graphics (B+), Cloud Computing, Web Development",
-      "Academic projects: There, There, My Dear (Unity 6 C# roguelike + batch QA), Disney Lorcana PlayLab (AWS + Playwright), Drive@KMITL (FastAPI/Next.js WebSocket)",
+      "Relevant coursework: Information System Analysis & Design (A), Server-side Web Development (A), Visual Design Fundamentals (A), Game Design (A), Introduction to Game Design and Development (A), Technopreneurs (A), Human Interface Design (B+), OOP Java (B+), Computer Graphics and Animation (B+), Cloud Computing (B), Database System Concepts (B)",
+      "Course projects: ContextForge (Express, PostgreSQL), Disney Lorcana PlayLab (AWS, team of 6), There, There, My Dear (Unity 6, team of 6), EasyDom (Figma, team of 4)",
     ],
   },
   {

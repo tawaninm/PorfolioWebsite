@@ -24,41 +24,32 @@ export const resumeTracks: { key: ResumeTrack; label: string; pdf: string; proje
 
 export const skillGroups = [
   {
-    label: "Experience Design",
-    items: [
-      "User Flow",
-      "User Journey",
-      "Information Architecture",
-      "Wireframing",
-      "Interactive Prototyping",
-      "User Interviews",
-      "Usability Testing",
-      "UX Writing",
-      "WCAG Accessibility",
-      "Apple HIG",
-    ],
+    label: "Programming languages",
+    items: ["TypeScript", "JavaScript", "Python", "Java", "C#", "SQL", "HTML/CSS"],
   },
   {
-    label: "Design Tools",
-    items: ["Figma (Auto Layout, Variables, Components)", "FigJam", "Adobe Photoshop", "Adobe Illustrator", "Canva"],
+    label: "Frameworks and engines",
+    items: ["React", "Next.js", "Express", "FastAPI", "Tailwind CSS", "Three.js", "GSAP", "Unity 6", "JavaFX"],
   },
   {
-    label: "Design Systems & Front-end",
-    items: ["Design Tokens", "Component Guidelines", "HTML/CSS", "Tailwind CSS", "React", "Next.js", "TypeScript", "Git/GitHub"],
+    label: "Databases and cloud",
+    items: ["PostgreSQL", "Prisma", "Supabase", "DynamoDB", "AWS (EC2, Lambda, API Gateway, SQS)", "Vercel", "Git/GitHub"],
   },
   {
-    label: "Collaboration & Strategy",
-    items: [
-      "Stakeholder Presentation",
-      "Requirement Discussions with BA and Developers",
-      "Customer Journey Mapping (O2O)",
-      "SCQ Problem Framing",
-      "Agile Sprint Planning",
-    ],
+    label: "Testing",
+    items: ["Playwright", "Vitest", "Pytest", "Postman", "axe (WCAG 2.2)", "Contract tests from an OpenAPI file"],
   },
   {
-    label: "AI & Automation",
-    items: ["Claude Code", "Model Context Protocol (MCP)", "Prompt Engineering", "Python Scripting"],
+    label: "AI tools",
+    items: ["Claude Code", "Antigravity CLI", "Model Context Protocol (MCP)", "OpenAI-compatible API proxies in Python"],
+  },
+  {
+    label: "UX and UI design",
+    items: ["Figma (Auto Layout, Variables, Components)", "Design Tokens", "User Flow and Journey", "Wireframes and Prototypes", "User Interviews", "Usability Testing", "Apple HIG", "Photoshop", "Illustrator"],
+  },
+  {
+    label: "Working with a team",
+    items: ["Requirements for Business Analysts", "Presenting to stakeholders", "Project planning", "Code review", "Teaching"],
   },
 ];
 
@@ -76,7 +67,7 @@ export const awards = [
   },
   {
     name: "Business Case Competitor — NOSE TEA 'Sip to Scale' 2026",
-    detail: "Formulated 30-day celebrity-free O2O growth strategy and ฿1.8M financial feasibility model for premium tea brand",
+    detail: "30-day campaign plan with a sales projection of THB 1.8 million for a tea brand",
     year: "2026",
   },
   {

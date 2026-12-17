@@ -47,6 +47,10 @@ export interface Project {
   category: ProjectCategory;
   tracks: HiringTrack[];
   role: string;
+  /** People on the project, for example "6 people" or "Solo". */
+  team: string;
+  /** What I did myself, one line each. */
+  myPart: string[];
   keyMetric: string;
   thumbnail: string;
   heroImage: string;
@@ -65,6 +69,8 @@ export interface Project {
   liveUrl?: string;
   videoUrl?: string;
   githubUrl?: string;
+  /** Why there is no public code. Required when githubUrl is missing. */
+  noSource?: string;
   highlights?: ProjectHighlight[];
   sections?: ProjectSection[];
 }
@@ -91,6 +97,8 @@ const projectEntries: Project[] = [
     category: "uxui-product",
     tracks: ["uxui", "fullstack"],
     role: "UX Designer Intern · Gumon Technology",
+    team: "My mentor and me on design, one Business Analyst and the development team",
+    myPart: ["Redesigned the MonsTask screens with my mentor", "Wrote the requirement document from V1 to V2 for the Business Analyst", "Presented user flows, journeys and a phased work plan", "Set up the 121 design tokens and the Figma file structure"],
     keyMetric: "121 Design Tokens · 32 BA Requirements · 22 Components",
     architecture: "4-tier Design Token structure (Brand -> Alias -> Mapped -> Responsive) mapped between Figma Variables and JSON export for frontend CSS/React consumption.",
     decisions: [
@@ -278,6 +286,7 @@ const projectEntries: Project[] = [
       "/projects/gumon-monstask/monstask-landing-features.webp",
       "/projects/gumon-monstask/monstask-landing-pricing.webp",
     ],
+    noSource: "Company work under NDA: the files and code are not public.",
   },
   {
     // Facts: pilot-shortlink/CASE_STUDY.md and docs/architecture.md, figures as of 2026-11-18
@@ -286,6 +295,8 @@ const projectEntries: Project[] = [
     category: "software-qa",
     tracks: ["fullstack", "qa"],
     role: "Project Owner: requirements, design direction and architecture decisions · code written by AI agents",
+    team: "Solo, with AI coding agents",
+    myPart: ["Wrote down what the app must do and chose the design direction", "Settled the architecture, including password hashing after CPU measurements", "Approved each step before the agents wrote code"],
     keyMetric: "58/58 Contract Tests · 20/20 E2E on Both Backends",
     architecture:
       "One React front end and one hand-written OpenAPI file are served by two separate backends. A: Rust on Cloudflare Workers with D1. B: Go on Render with Neon Postgres. Each backend serves the site and the API from a single origin, so the session cookie works with SameSite=Lax and no CORS setup.",
@@ -426,6 +437,8 @@ const projectEntries: Project[] = [
     category: "software-qa",
     tracks: ["fullstack", "ai", "qa"],
     role: "Solo course project: scope, API and data decisions, final approval · built with AI coding agents",
+    team: "Solo, with AI coding agents",
+    myPart: ["Proposed the project and its scope", "Decided on the API, the data model and the review rules", "Reviewed trial runs, approved items and presented it to the course"],
     keyMetric: "31 REST Endpoints · 197 Integration Tests on PostgreSQL",
     architecture:
       "React and an Express API share one origin on Vercel. The API is split into routes, controllers and services, validates input with zod and uses Prisma on PostgreSQL 17 (Supabase). Six tables hold users, servers, tools, skills, generated configs and review decisions.",
@@ -558,6 +571,11 @@ const projectEntries: Project[] = [
       "/projects/contextforge/server-page.webp",
       "/projects/contextforge/skills.webp",
       "/projects/contextforge/server-mobile.webp",
+      "/projects/contextforge/scan-result.webp",
+      "/projects/contextforge/review.webp",
+      "/projects/contextforge/admin.webp",
+      "/projects/contextforge/cart.webp",
+      "/projects/contextforge/config.webp",
     ],
     liveUrl: "https://contextforge-seven.vercel.app",
     githubUrl: "https://github.com/I-have-no-Enemy/ContextForge-",
@@ -569,6 +587,8 @@ const projectEntries: Project[] = [
     category: "software-qa",
     tracks: ["fullstack", "qa"],
     role: "Team lead and cloud architect, team of 6 · built with AI coding agents",
+    team: "6 people, with AI coding agents",
+    myPart: ["Led the team and planned the AWS architecture", "Set the pull request rules and reviewed code", "Ran the load and failover tests on AWS", "Presented the code map and the live demo"],
     keyMetric: "2 → 4 Servers Under Load · 18,270 Logins, 0 Failed",
     architecture:
       "The web app and REST API run on EC2 behind a load balancer, in two availability zones. Live matches use API Gateway WebSocket, Lambda and DynamoDB. Deck analysis and match results go through SNS and SQS to three more Lambda functions.",
@@ -694,7 +714,13 @@ const projectEntries: Project[] = [
       "/images/Project/Lorcana/attacke_opponent.webp",
       "/images/Project/Lorcana/Card_Inspector.png",
       "/images/Project/Lorcana/11_user_dashboard.webp",
+      "/projects/lorcana/cpu-alarm.webp",
+      "/projects/lorcana/scaling-activity.webp",
+      "/projects/lorcana/rejoin.webp",
+      "/projects/lorcana/ability.webp",
+      "/projects/lorcana/match-point.webp",
     ],
+    githubUrl: "https://github.com/Yu-mai-wai-Yu-mai-wai/Disney_Lorcana_PlayLab",
   },
   {
     // Facts: TAWAN-OS docs/specs/{proxy_tool_bridge,harness_se_upgrade,harness_hardening,plan_folders}.md; counts read from the repo on 2026-12-16
@@ -703,6 +729,8 @@ const projectEntries: Project[] = [
     category: "ai-systems",
     tracks: ["ai", "qa", "fullstack"],
     role: "Solo project: rules, architecture decisions, approval · built with AI coding agents",
+    team: "Solo, with AI coding agents",
+    myPart: ["Decide what the system does and in what order", "Set the safety rules and approve each plan", "Use it every day and report what breaks"],
     keyMetric: "1,513 Automated Tests · 2 Local Model Proxies · 3 Agents",
     architecture:
       "One agent takes requests from Discord or the terminal. Two local proxies with an OpenAI-compatible API pass them to the Antigravity and Claude Code command-line tools. All agents share the same rules, plans and memory, stored as Markdown files.",
@@ -805,7 +833,11 @@ const projectEntries: Project[] = [
         type: "callout",
       },
     ],
-    gallery: ["/projects/tawan-os/request-flow.webp", "/projects/tawan-os/ticket-check.webp"],
+    gallery: [
+      "/projects/tawan-os/request-flow.webp", "/projects/tawan-os/ticket-check.webp",
+      "/projects/tawan-os/discord-run.webp",
+    ],
+    noSource: "The repository is private because it also holds my notes.",
   },
   {
     slug: "redbull-f1-verstappen",
@@ -813,7 +845,9 @@ const projectEntries: Project[] = [
     category: "game-interactive",
     tracks: ["fullstack", "uxui"],
     role: "Creative Front-End Developer",
-    keyMetric: "60fps WebGL Exploded View · GSAP ScrollTrigger",
+    team: "Solo, with AI coding agents",
+    myPart: ["Chose the look, the scroll pace and the light on the car", "Directed the Antigravity agents that worked on the code", "Made the film clips with Google Flow"],
+    keyMetric: "3D Exploded View · Scroll-Driven Story · Built in 1 Week",
     architecture: "Three.js WebGL scene with scroll-driven GSAP ScrollTrigger camera rigging and custom dark-mode design tokens.",
     decisions: [
       {
@@ -828,13 +862,13 @@ const projectEntries: Project[] = [
     heroImage: "/images/Project/RedBull-F1/1.webp",
     date: "2026",
     tags: ["Three.js", "3D Exploded View", "GSAP Parallax", "Antigravity CLI Sprint", "Google Veo Video", "High-Performance Dark"],
-    techStack: ["Three.js", "WebGL", "GSAP (ScrollTrigger)", "Antigravity CLI (Agent Harness)", "NotebookLM", "Google Flow (Veo AI)", "JavaScript", "HTML5/CSS3", "Custom Design Tokens"],
+    techStack: ["Three.js", "WebGL", "GSAP (ScrollTrigger)", "JavaScript", "HTML / CSS", "Google Flow (Veo)", "Antigravity CLI"],
     summary: "เว็บไซต์ประสบการณ์จำลอง 3D Interactive สำหรับทีมแข่ง Oracle Red Bull Racing และแชมป์โลก F1 4 สมัย 'Max Verstappen' พัฒนาขึ้นในระยะเวลา 1 สัปดาห์เต็มผ่านการทดลองใช้ Antigravity CLI (ระบบ Agent Harness แบ่งงาน 17 Subagents และ 25 Skills โดยไม่ใช้ Claude) โดดเด่นด้วยโมเดล 3D รถแข่ง RB19 ที่หมุนสำรวจรอบคันและแสดงมุมมองระเบิดชิ้นส่วน (Exploded View) แยก Body, Aero Wings และ Slick Tires, แอนิเมชัน Parallax ไทม์ไลน์ความเร็วสูงด้วย GSAP ScrollTrigger, ระบบเสียงเครื่องยนต์ F1 และฟุตเทจวิดีโอ AI Cinematic จาก Google Veo",
     problem: "เว็บไซต์มอเตอร์สปอร์ตส่วนใหญ่มักเป็นภาพนิ่ง 2D ขาดความตื่นเต้นและไม่สามารถถ่ายทอดความล้ำสมัยของเทคโนโลยีแอร์โรไดนามิกส์ในรถแข่ง F1 ได้อย่างสมจริง ขณะเดียวกันการพัฒนาเว็บ 3D ด้วย AI มักเจอปัญหาโค้ดหลุดติด Template สำเร็จรูป ขาดเอกลักษณ์ และกิน Token มหาศาลจนไม่สามารถปรับแต่งงานคราฟต์ได้",
     process: "ดึงข้อมูลการแข่งขันและประวัติจาก YouTube เข้า NotebookLM เพื่อสร้าง Knowledge Base -> ใช้ Google Flow เจนวิดีโอ Cinematic ผ่านโมเดล Veo Fast -> ปรับจูนโมเดล 3D RB19 GLB และเขียนสคริปต์ three-exploded.js สำหรับแยกชิ้นส่วนตามแกนกล้อง -> ควบคุม Antigravity CLI 17 Agents จัดการงานเฉพาะจุดพร้อม Balance AI สลับโมเดล -> คุมแอนิเมชัน GSAP ScrollTrigger และวาง Design Tokens สไตล์ High-Performance Dark (#0a1024, Max Red #e01020, Champion Gold #f1c40f)",
-    result: "The Solution: ผลงาน 3D Web Showpiece ระดับ Awwwards ที่ผสานกราฟิก 3D WebGL, แอนิเมชัน Scroll Parallax และวิดีโอ Generative AI ได้อย่างสมบูรณ์แบบ\nImpact: พิสูจน์ขีดความสามารถของ Agentic CLI ที่ทำงานร่วมกับ Taste ของคนในการสร้างสรรค์งาน Front-End ขั้นสูงได้เสร็จสิ้นภายใน 1 สัปดาห์ และรัน 3D ได้ลื่นไหล 60 FPS",
+    result: "The Solution: เว็บ 3D ที่เล่าเรื่องตามการเลื่อน รวมโมเดลรถ RB19 แอนิเมชัน และวิดีโอที่สร้างด้วย Google Flow เปิดใช้งานจริงแล้ว\nImpact: ทำเสร็จภายใน 1 สัปดาห์โดยใช้ AI agent เขียนโค้ด ยังไม่ได้วัดเฟรมเรตบนเครื่องอื่น",
     highlights: [
-      { label: "WebGL Framerate", value: "60 FPS", detail: "Optimized Three.js geometry rendering" },
+      { label: "3D model", value: "RB19", detail: "Splits into body, wings and tyres while scrolling" },
       { label: "Agentic Sprint", value: "1 Week", detail: "17 subagents & 25 skills without Claude" },
       { label: "Generative AI", value: "Google Veo", detail: "Cinematic cutaway videos & audio engine" },
       { label: "Scroll Timeline", value: "GSAP Trigger", detail: "Telemetry-driven parallax animation" },
@@ -844,7 +878,7 @@ const projectEntries: Project[] = [
         badge: "01 AGENTIC SPRINT",
         title: "1-Week Sprint with Antigravity CLI (17 Subagents)",
         subtitle: "ทดลองสร้างงาน Front-End ขั้นสูงด้วยระบบ Multi-Agent Orchestration โดยไม่พึ่งพา Claude",
-        content: "โปรเจกต์นี้เริ่มต้นขึ้นจากการตั้งคำถามว่า 'เราสามารถสร้างเว็บไซต์ 3D Interactive ระดับ Awwwards ได้ภายใน 1 สัปดาห์โดยใช้ Agentic AI ได้หรือไม่?' ทีมงานได้เซ็ตอัป Antigravity CLI รันฝูง Agent แบบขนาน 17 Subagents ครอบคลุมหน้าที่ 3D Math, Shader Writing, GSAP Animation, Content Extraction และ Audio Sync\n\nการมี Dynamic Model Balancing ทำให้สามารถส่งงานคำนวณเวกเตอร์ยากๆ ให้โมเดลระดับสูง และส่งงาน CSS Tweaks ให้โมเดลความเร็วสูง ส่งผลให้แก้ไขและขัดเกลาโค้ดไปมากกว่า 100 Prompt Cycles ได้อย่างลื่นไหลโดยไม่เคยติด Token Limit",
+        content: "โปรเจกต์นี้เริ่มต้นขึ้นจากการตั้งคำถามว่า 'เราสามารถสร้างเว็บไซต์ 3D Interactive ได้ภายใน 1 สัปดาห์โดยใช้ Agentic AI ได้หรือไม่?' ทีมงานได้เซ็ตอัป Antigravity CLI รันฝูง Agent แบบขนาน 17 Subagents ครอบคลุมหน้าที่ 3D Math, Shader Writing, GSAP Animation, Content Extraction และ Audio Sync\n\nการมี Dynamic Model Balancing ทำให้สามารถส่งงานคำนวณเวกเตอร์ยากๆ ให้โมเดลระดับสูง และส่งงาน CSS Tweaks ให้โมเดลความเร็วสูง ส่งผลให้แก้ไขและขัดเกลาโค้ดไปมากกว่า 100 Prompt Cycles ได้อย่างลื่นไหลโดยไม่เคยติด Token Limit",
         image: "/images/Project/RedBull-F1/1.webp",
         imageCaption: "หน้าแรกของเว็บไซต์ Red Bull Racing F1 - Max Verstappen: ออกแบบธีม High-Performance Dark พร้อมระบบ 3D Hero Showcase",
         type: "cards",
@@ -879,7 +913,7 @@ const projectEntries: Project[] = [
         badge: "02 3D WEBGL ENGINE",
         title: "Three.js Exploded View Engine & Dynamic Vector Math",
         subtitle: "การเรนเดอร์โมเดลรถแข่ง RB19 GLB และระบบคำนวณการระเบิดแยกชิ้นส่วนตามแนวแกนมุมมองผู้ใช้",
-        content: "หัวใจด้าน Visual ของเว็บไซต์คือโมเดล 3D Oracle Red Bull Racing RB19 GLB ความละเอียดสูง โดยพัฒนาโมดูล `three-exploded.js` ทำหน้าที่ดึงโครงสร้าง Hierarchy ของโมเดลออกมาแยกเป็น 3 กลุ่มหลัก: ตัวถังคาร์บอน (Carbon Monocoque), ปีกหน้า-หลัง (Aerodynamic Wings), และล้อแข่ง (Pirelli Slick Tires)\n\nเมื่อผู้ใช้เลื่อน Scroll หน้าจอ สคริปต์จะคำนวณ Projection Vector ตามตำแหน่งกล้อง ค่อยๆ ดันชิ้นส่วนแต่ละชิ้นให้กระจายออกจากศูนย์กลางอย่างนุ่มนวล พร้อมแสดงตัวเลขค่าแอร์โรไดนามิกส์และแรงกด (Downforce) ลอยอยู่ข้างชิ้นส่วนแบบ Real-time บนความเร็ว 60 FPS",
+        content: "หัวใจด้าน Visual ของเว็บไซต์คือโมเดล 3D Oracle Red Bull Racing RB19 GLB ความละเอียดสูง โดยพัฒนาโมดูล `three-exploded.js` ทำหน้าที่ดึงโครงสร้าง Hierarchy ของโมเดลออกมาแยกเป็น 3 กลุ่มหลัก: ตัวถังคาร์บอน (Carbon Monocoque), ปีกหน้า-หลัง (Aerodynamic Wings), และล้อแข่ง (Pirelli Slick Tires)\n\nเมื่อผู้ใช้เลื่อน Scroll หน้าจอ สคริปต์จะคำนวณ Projection Vector ตามตำแหน่งกล้อง ค่อยๆ ดันชิ้นส่วนแต่ละชิ้นให้กระจายออกจากศูนย์กลางอย่างนุ่มนวล พร้อมแสดงตัวเลขค่าแอร์โรไดนามิกส์และแรงกด (Downforce) ลอยอยู่ข้างชิ้นส่วน",
         image: "/images/Project/RedBull-F1/2.webp",
         imageCaption: "โหมด 3D Exploded View: แยกชิ้นส่วนตัวถัง แอร์โรไดนามิกส์ และล้อรถแข่ง Red Bull RB19 ตามการเลื่อน Scroll",
         type: "grid",
@@ -892,7 +926,7 @@ const projectEntries: Project[] = [
           },
           {
             tag: "WEBGL PERFORMANCE",
-            title: "60 FPS Optimization",
+            title: "Smaller geometry and textures",
             subtitle: "ปรับจูน Geometry & Texture",
             description: "บีบอัดไฟล์ GLB ด้วย Draco Compression และใช้ PBR Material Shaders ที่กินทรัพยากร GPU ต่ำ เล่นได้ลื่นไหลแม้บนแล็ปท็อปทั่วไป",
           },
@@ -951,7 +985,7 @@ const projectEntries: Project[] = [
         subtitle: "งานออกแบบอัตลักษณ์สไตล์ High-Performance Dark ที่ผสานแอนิเมชัน Parallax อย่างลงตัว",
         content: "การออกแบบ Visual Identity ยึดอัตลักษณ์ของทีมแข่ง Oracle Red Bull Racing ภายใต้แนวคิด High-Performance Dark (#0A1024 Deep Navy, Max Red #E01020, และ Champion Gold #F1C40F)\n\nการเลื่อนหน้าจอทั้งหมดถูกควบคุมด้วย GSAP ScrollTrigger เชื่อมโยงจังหวะข้อความ ตัวเลขสถิติ และการเคลื่อนที่ของกล้อง 3D ให้เป็นไทม์ไลน์เดียวกัน โดยออกแบบให้ผู้ใช้รู้สึกเหมือนกำลังเดินสำรวจโรงงาน Milton Keynes และศูนย์พัฒนารถแข่งระดับโลก",
         image: "/images/Project/RedBull-F1/4.webp",
-        imageCaption: "งานออกแบบส่วนติดต่อผู้ใช้ Pitwall Telemetry และการแสดงผลข้อมูลแบบ Real-Time บนความเร็ว 60 FPS",
+        imageCaption: "งานออกแบบส่วนติดต่อผู้ใช้ Pitwall Telemetry และการแสดงข้อมูลประกอบ",
         type: "grid",
         items: [
           {
@@ -973,7 +1007,7 @@ const projectEntries: Project[] = [
             description: "ปรับตำแหน่งกล้อง Three.js อัตโนมัติตาม Aspect Ratio เพื่อให้โมเดลรถแข่งอยู่กึ่งกลางสายตาของผู้ใช้เสมอ",
           },
           {
-            tag: "AWWWARDS LEVEL",
+            tag: "DETAIL",
             title: "Front-End Craftsmanship",
             subtitle: "ความประณีตในทุกปฏิสัมพันธ์",
             description: "ใส่ใจใน Micro-interactions ตั้งแต่การ Hover ชิปข้อมูล ไปจนถึงปุ่มเปลี่ยนมุมมองกล้องที่ให้สัมผัสแม่นยำ",
@@ -989,6 +1023,7 @@ const projectEntries: Project[] = [
       "/images/Project/RedBull-F1/5.webp",
     ],
     liveUrl: "https://redbull-f1-verstappen.vercel.app/",
+    noSource: "No public repository.",
   },
   {
     slug: "nose-tea-case-competition",
@@ -996,6 +1031,8 @@ const projectEntries: Project[] = [
     category: "uxui-product",
     tracks: ["uxui"],
     role: "O2O Journey & Service Experience Designer",
+    team: "Competition team",
+    myPart: ["Customer journey: e-queue, LINE and pickup instead of waiting in the shop", "Campaign budget of THB 500,000 and the sales projection behind it"],
     keyMetric: "15,000+ Projected LINE OA Members · 55% GP · Break-even Week 3",
     architecture: "O2O Service Blueprint connecting Booku POS, Smart e-Queue, LINE OA paperless receipt, and physical DIY Photo Studio touchpoints.",
     decisions: [
@@ -1198,6 +1235,7 @@ const projectEntries: Project[] = [
       "/images/Project/NoseTea/30.png",
       "/images/Project/NoseTea/31.webp",
     ],
+    noSource: "A business case: slides and figures, no code.",
   },
   {
     // Facts: TAWAN-OS 05_PROJECTS/UX Portfolio/Assets/Chaodomdetail (User Research, Analysis, Conceptual Design, Detailed Design & Evaluation reports). Participants stay anonymous.
@@ -1206,6 +1244,8 @@ const projectEntries: Project[] = [
     category: "uxui-product",
     tracks: ["uxui"],
     role: "Figma lead, interviewer and usability tester · team of 4",
+    team: "4 people",
+    myPart: ["Led the Figma design: 9 documented screens", "Helped with the interviews", "Ran usability tests and wrote up the 18 issues"],
     keyMetric: "3 Interviews · 9 Screens · 18 Usability Issues Logged",
     architecture:
       "Five course phases: data gathering, user and task analysis, conceptual design, detailed design, and usability evaluation.",
@@ -1341,13 +1381,16 @@ const projectEntries: Project[] = [
       "/projects/chao-dom/experience-map-wide.webp",
     ],
     liveUrl: "https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom?node-id=0-1&t=lUHessBzTGrR6b5z-1",
+    noSource: "A design project: the prototype is in Figma.",
   },
   {
     slug: "vps-tycoon",
     title: "VPS-Tycoon",
     category: "software-qa",
     tracks: ["fullstack"],
-    role: "OOP Systems & UI Developer",
+    role: "Game design and backend",
+    team: "8 people",
+    myPart: ["Game design and backend, as listed in the team report", "Skill point panel and limits in the shop", "Screen resolution and scaling of the in-game desktop"],
     keyMetric: "JavaFX Multi-System Simulation · Save/Load & Event Engine",
     architecture: "Object-oriented JavaFX simulation modeling company state, server racks, VM allocation, client messenger requests, and time-driven events.",
     decisions: [
@@ -1363,7 +1406,7 @@ const projectEntries: Project[] = [
     heroImage: "/images/Project/VPS-Tycoon/preview-gallery.webp",
     date: "2025",
     tags: ["Java", "JavaFX", "OOP", "Game Dev", "GitHub", "Cyberpunk"],
-    techStack: ["Java", "JavaFX", "IntelliJ IDEA", "GitHub", "Aseprite", "Canva", "Discord"],
+    techStack: ["Java 23", "JavaFX 23", "Maven", "Git", "Aseprite"],
     summary: "ผู้เล่นเริ่มต้นในปี 2000 บริหารบริษัท VPS hosting ด้วยทรัพยากรหลักคือ money และ rating ซื้อ server ติดตั้งบน rack รับ requests จากลูกค้าผ่าน messenger ปรับสเปก VM จัดการเวลา deploy รับมือ event ระหว่างเช่า และอัปเกรด skill 6 ด้านเพื่อขยายกิจการ",
     problem: "การนำหัวข้อเทคนิคอย่าง VPS, rack, virtual machine, network และ security มาทำให้เข้าใจง่ายพอสำหรับผู้เล่นทั่วไปโดยยังคงความลึกของระบบ",
     process: "วาง core concept และ game loop → ออกแบบ data relationship ของ company, requests, rack และ VM → พัฒนาระบบเวลาและ event system → สร้าง UI ธีม cyberpunk พร้อม pixel art",
@@ -1542,13 +1585,16 @@ const projectEntries: Project[] = [
       "/images/Project/VPS-Tycoon/80.png",
       "/images/Project/VPS-Tycoon/81.png",
     ],
+    githubUrl: "https://github.com/pscp-lovechotipat/VpsTycoon",
   },
   {
     slug: "drive-kmitl",
     title: "Drive@KMITL",
     category: "software-qa",
     tracks: ["fullstack"],
-    role: "Full-Stack WebSocket Developer",
+    role: "Backend developer",
+    team: "5 people",
+    myPart: ["About half of the backend, by the project report: rooms and chat over WebSocket", "40% of the project documents"],
     keyMetric: "Real-Time FastAPI + Next.js Room Matching & Countdown Sync",
     architecture: "Next.js + Tailwind CSS frontend connected via WebSockets to a FastAPI Python backend managing room capacity, vehicle roles, and countdown transitions.",
     decisions: [
@@ -1562,9 +1608,9 @@ const projectEntries: Project[] = [
     ],
     thumbnail: "/images/Project/Drive@KMITL/preview-gallery.png",
     heroImage: "/images/Project/Drive@KMITL/preview-gallery.png",
-    date: "2024",
+    date: "Sep – Nov 2024",
     tags: ["Next.js", "FastAPI", "WebSocket", "Tailwind CSS", "Full-Stack", "Real-Time"],
-    techStack: ["Next.js", "FastAPI (Python)", "WebSockets", "Tailwind CSS", "Figma", "GitHub Desktop"],
+    techStack: ["FastAPI (Python)", "WebSocket", "Next.js", "Tailwind CSS", "Figma"],
     summary: "เว็บไซต์แชทสำหรับพูดคุยกับคนแปลกหน้าแบบสุ่ม โดยเปลี่ยนบรรยากาศตามสถานที่ต่าง ๆ ในมหาวิทยาลัย เสมือนกำลังเดินทางด้วยพาหนะ แบ่งผู้ใช้เป็น Driver และ Passenger มีระบบสร้างห้อง สุ่มเข้าห้อง จำกัดจำนวนคนตามประเภทรถ countdown ก่อนย้ายห้อง พื้นหลังวิดีโอแต่ละสถานที่ และบรรยากาศที่เปลี่ยนไปตาม room type",
     problem: "ผู้ใช้หลายคนอยากมีพื้นที่ปลอดภัยสำหรับคุยกับคนไม่รู้จักโดยไม่ถูกตัดสิน แต่แพลตฟอร์มทั่วไปไม่ได้ออกแบบประสบการณ์ random chat แบบมีธีมและ room transition ชัดเจน",
     process: "ออกแบบ flow หน้าหลัก, join room, create room และ chat room ใน Figma → พัฒนา backend API และ WebSocket communication ระหว่าง frontend กับ backend → สร้างระบบ create room, random join, role-based access และ room type restrictions → ปรับปรุง room status, user count, room transitions และหน้าเว็บให้สมบูรณ์ขึ้น",
@@ -1614,7 +1660,7 @@ const projectEntries: Project[] = [
         badge: "02 REAL-TIME GATEWAY",
         title: "FastAPI WebSocket Room Router & State Synchronization",
         subtitle: "สถาปัตยกรรมแบ็กเอนด์แบบสองทางด้วย Python FastAPI เชื่อมต่อไปยัง Next.js Frontend",
-        content: "ด้านการพัฒนาระบบ Backend ได้เลือกใช้ FastAPI ร่วมกับ Python WebSockets เพื่อจัดการการเชื่อมต่อของผู้ใช้แบบ Concurrent Connection โดยมีคลาส ConnectionManager ทำหน้าที่เป็น Event Hub:\n\nเมื่อผู้ใช้ส่งข้อความ ระบบจะทำการ Validate Payload ตรวจสอบ Room ID และ Broadcast ข้อความไปยังทุกคนในห้องนั้นทันทีด้วย Latency ต่ำกว่า 50ms พร้อมทั้งจัดการปัญหา Cross-Origin Resource Sharing (CORS) และการ Reconnect เมื่อสัญญาณอินเทอร์เน็ตบนมือถือขาดหายชั่วคราว",
+        content: "ด้านการพัฒนาระบบ Backend ได้เลือกใช้ FastAPI ร่วมกับ Python WebSockets เพื่อจัดการการเชื่อมต่อของผู้ใช้แบบ Concurrent Connection โดยมีคลาส ConnectionManager ทำหน้าที่เป็น Event Hub:\n\nเมื่อผู้ใช้ส่งข้อความ ระบบจะทำการ Validate Payload ตรวจสอบ Room ID และ Broadcast ข้อความไปยังทุกคนในห้องนั้นทันที พร้อมทั้งจัดการปัญหา Cross-Origin Resource Sharing (CORS) และการ Reconnect เมื่อสัญญาณอินเทอร์เน็ตบนมือถือขาดหายชั่วคราว",
         image: "/images/Project/Drive@KMITL/gallery3.png",
         imageCaption: "อินเทอร์เฟซห้องแชทระหว่างการเดินทาง: หน้าต่างข้อความแบบ Real-time พร้อมแถบสถานะเวลาและปุ่มควบคุมของ Driver",
         type: "grid",
@@ -1681,7 +1727,7 @@ const projectEntries: Project[] = [
         ],
       },
     ],
-    result: "ส่งมอบเว็บแอปพลิเคชัน Real-Time Campus Chat ที่รองรับพาหนะ 4 ระดับและระบบกวาดล้างห้องว่างอัตโนมัติ โดยมี Latency การส่งข้อความผ่าน WebSocket ต่ำกว่า 50ms ส่งมอบเป็นโครงงานของคณะเทคโนโลยีสารสนเทศ สจล.",
+    result: "ส่งมอบเว็บแอปพลิเคชัน Real-Time Campus Chat ที่รองรับพาหนะ 4 ระดับและระบบกวาดล้างห้องว่างอัตโนมัติ ส่งมอบเป็นโครงงานของคณะเทคโนโลยีสารสนเทศ สจล.",
     gallery: [
       "/images/Project/Drive@KMITL/preview-gallery.png",
       "/images/Project/Drive@KMITL/gallery2.png",
@@ -1690,14 +1736,18 @@ const projectEntries: Project[] = [
       "/images/Project/Drive@KMITL/gallery5.png",
       "/projects/drive-kmitl/logo.webp",
     ],
+    videoUrl: "https://youtu.be/XpPGb5M36IY",
+    githubUrl: "https://github.com/ProJect3K/DriveChat-kmitl",
   },
   {
     slug: "synchro",
     title: "Synchro",
     category: "software-qa",
     tracks: ["fullstack", "uxui"],
-    role: "Embedded Hardware & Web Integration Developer",
-    keyMetric: "ESP32 Physical Controller + Web Telemetry & Song Selector",
+    role: "Web backend and Arduino developer",
+    team: "4 people",
+    myPart: ["C++ on the ESP32: buttons, screen and songs from the memory card", "The link between the board and the web page"],
+    keyMetric: "ESP32 Controller · Web Song Editor · ±40 ms Hit Window",
     architecture: "ESP32 (TFT_eSPI, SD, WiFi WebServer) hardware controller synchronized with a browser-based song selector and score telemetry UI.",
     decisions: [
       {
@@ -1710,15 +1760,15 @@ const projectEntries: Project[] = [
     ],
     thumbnail: "/images/Project/Synchro/preview-gallery.webp",
     heroImage: "/images/Project/Synchro/preview-gallery.webp",
-    date: "2025",
+    date: "Sep – Nov 2025",
     tags: ["ESP32", "Arduino", "JavaScript", "Physical Computing", "Rhythm Game", "Web Integration"],
-    techStack: ["ESP32", "Arduino IDE", "JavaScript", "HTML/CSS", "WiFi.h", "WebServer", "TFT_eSPI", "SD.h", "Figma"],
+    techStack: ["C++ (Arduino)", "ESP32", "TFT display", "microSD", "JavaScript", "HTML / CSS", "Figma"],
     summary: "โปรเจกต์ที่ผสม hardware และ software เข้าด้วยกัน โดยมีคอนโทรลเลอร์ที่ประกอบด้วยจอ TFT LCD และปุ่มกด เชื่อมต่อกับเว็บแอปพลิเคชันสำหรับเลือกเพลง สรุปสถิติการเล่น และฝึกสมาธิผ่าน rhythm game ที่สนุกพอให้กลับมาใช้งานต่อเนื่อง",
     problem: "ผู้ใช้หลายคนมีอาการหลุดโฟกัสจาก social media จนส่งผลต่อการเรียนและการทำงาน แต่เครื่องมือฝึกสมาธิมักไม่น่าสนใจพอให้ใช้งานต่อเนื่อง",
     process: "วางแผนอุปกรณ์ → ออกแบบ UI/CI ด้วย Figma → พัฒนา Frontend → ต่อวงจร Hardware (LCD, ESP32, Buttons) → เขียนโปรแกรมควบคุมเกม → สร้างเครื่องมือ Mapping เพลงแบบ JSON → เชื่อมต่อ Web Server เพื่อสรุปผลคะแนน",
     highlights: [
       { label: "Microcontroller", value: "ESP32 Dual-Core", detail: "Migrated from UNO R4 for SPI LCD & Wi-Fi capabilities" },
-      { label: "Hit Window", value: "±40ms Accuracy", detail: "Microsecond-level timer interrupts for precise rhythm scoring" },
+      { label: "Hit Window", value: "±40 ms", detail: "How early or late a press still counts" },
       { label: "Beatmap Format", value: "Custom JSON", detail: "Web-based song mapper with direct SD card parsing (SD.h)" },
       { label: "Physical Hardware", value: "TFT LCD + 4 Keys", detail: "Custom wired breadboard circuit with logic level shifting" },
     ],
@@ -1760,7 +1810,7 @@ const projectEntries: Project[] = [
       },
       {
         badge: "02 EMBEDDED C++ ENGINE",
-        title: "Microsecond Hit Detection & Real-Time Graphics Rendering",
+        title: "Hit detection and drawing on the small screen",
         subtitle: "การเขียนโค้ดภาษา C++ ควบคุมตรรกะเกมจังหวะและการแสดงผลกราฟิกบนจอ TFT LCD",
         content: "ความสนุกของเกม Rhythm ขึ้นอยู่กับความแม่นยำของ Hit Window ระดับเสี้ยววินาที ระบบได้ใช้ประโยชน์จาก Hardware Timer Interrupts ของ ESP32 คำนวณความต่างเวลาระหว่างจังหวะโน้ตเพลงกับเวลาที่ผู้เล่นกดปุ่ม (Perfect: ±40ms, Good: ±80ms, Miss: >80ms)\n\nการเรนเดอร์กราฟิกใช้ไลบรารี TFT_eSPI วาดเส้นเลนและโน้ตที่เลื่อนลงมาด้วยเทคนิค Sprite Double Buffering เพื่อป้องกันปัญหาภาพกระพริบ (Screen Tearing) บนหน้าจอความละเอียดสี 16-bit",
         image: "/images/Project/Synchro/86.png",
@@ -1769,7 +1819,7 @@ const projectEntries: Project[] = [
         items: [
           {
             tag: "HIT WINDOW",
-            title: "±40ms Microsecond Precision",
+            title: "±40 ms hit window",
             subtitle: "การตรวจจับจังหวะแม่นยำสูง",
             description: "จับเวลาด้วย `micros()` เปรียบเทียบตำแหน่งโน้ตกับจุด Judgement Line เพื่อตัดเกรดคะแนนอย่างเป็นธรรม",
           },
@@ -1864,7 +1914,7 @@ const projectEntries: Project[] = [
         ],
       },
     ],
-    result: "สร้างเครื่องคอนโทรลเลอร์ Rhythm Game บน ESP32 ที่ทำงานร่วมกับ Web Application สำเร็จ รองรับการเล่นเพลงผ่าน MicroSD Card ด้วยความแม่นยำระดับไมโครวินาที (±40ms) และจัดแสดงในนิทรรศการวิชาการ",
+    result: "สร้างเครื่องคอนโทรลเลอร์ Rhythm Game บน ESP32 ที่ทำงานร่วมกับ Web Application สำเร็จ รองรับการเล่นเพลงผ่าน MicroSD Card โดยนับจังหวะที่กดเร็วหรือช้าไม่เกิน ±40 ms และจัดแสดงในนิทรรศการวิชาการ",
     gallery: [
       "/images/Project/Synchro/preview-gallery.webp",
       "/images/Project/Synchro/SYNCHROPoster.webp",
@@ -1880,6 +1930,7 @@ const projectEntries: Project[] = [
     ],
     liveUrl: "https://ganksterphy.github.io/Synchro/",
     videoUrl: "https://www.youtube.com/watch?v=TF4fjew09xc",
+    githubUrl: "https://github.com/GANKSTERPHY/Synchro",
   },
   {
     slug: "detect-cheat",
@@ -1887,6 +1938,8 @@ const projectEntries: Project[] = [
     category: "game-interactive",
     tracks: ["uxui"],
     role: "Game Designer & Illustrator (NSC 24 Finalist)",
+    team: "3 people",
+    myPart: ["Game design", "Characters and interface drawings"],
     keyMetric: "NSC 24 National Finalist · Cyber-Fraud Scenario Learning",
     architecture: "Unity 2D chat-based Visual Novel branching narrative grounded in Thailand Computer Crime Act B.E. 2560.",
     decisions: [
@@ -2031,6 +2084,7 @@ const projectEntries: Project[] = [
       "/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/25.webp",
       "/images/Project/%E0%B8%AA%E0%B8%B7%E0%B8%9A-%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%82%E0%B8%81%E0%B8%87%20(DETEC-CHEAT)/26.png",
     ],
+    noSource: "A school project from 2022 with no public repository.",
   },
   {
     slug: "criminal-mind",
@@ -2038,6 +2092,8 @@ const projectEntries: Project[] = [
     category: "game-interactive",
     tracks: ["uxui"],
     role: "Systems Developer & Narrative Support (NSC 25)",
+    team: "3 people",
+    myPart: ["Mini-games and evidence logic in C#", "Part of the project proposal"],
     keyMetric: "3 Forensic Mini-Games · 3 Evidence-Driven Endings",
     architecture: "Unity C# investigation mechanics combining fingerprint matching, serology lab diagnostics, micro-expression interviews, and evidence correlation.",
     decisions: [
@@ -2184,128 +2240,117 @@ const projectEntries: Project[] = [
       "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/36.png",
       "/images/Project/%E0%B8%AB%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B8%B6%E0%B8%81%E0%B8%A0%E0%B8%B2%E0%B8%A2%E0%B9%83%E0%B8%99%E0%B8%88%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%88%20(Criminal%20Minds)/37.png",
     ],
+    noSource: "A school project from 2023 with no public repository.",
   },
   {
+    // Facts: Project_IntroGame game and systems reports (Oct 2026), git blame of the repository, checked 2026-12-17
     slug: "there-there-my-dear",
     title: "ขวัญเอ้ย ขวัญมา (There, There, My Dear)",
     category: "game-interactive",
     tracks: ["fullstack", "qa", "uxui"],
-    role: "Game Systems Architect, Save/Flow & QA Engineer",
-    keyMetric: "11 Scenes · 42 Cards · Event-Driven C# · Batch-Mode QA",
-    architecture: "Unity 6 (6000.3.19f1 URP) decoupled across 6 C# namespaces (GameFlow, CardEngine, MapEngine, EventEngine, ShopEngine, EditorTools) coordinated via GameFlowManager and C# events, with RunState.Current as single source of truth.",
+    role: "Project manager and developer · built with AI coding agents",
+    team: "6 people",
+    myPart: [
+      "Planned, scheduled and tracked the work of the team",
+      "Wrote the map generator, its curved paths and the player marker, starting from existing code that I adapted",
+      "Kept cards and map settings in data files and built a live card preview, so teammates could change values without code",
+      "Set up the audio manager, main menu, settings panel and Thai fonts, and fixed bugs found in playtests",
+    ],
+    keyMetric: "42 Cards · 8-Floor Map · First Playtest With 9 Players",
+    architecture: "Unity 6 project in C#. One run state holds health, deck, incense and map position, and is saved as JSON. Combat, map, events and shop report back to a game flow manager through C# events.",
     decisions: [
       {
-        decision: "Enforce event-driven C# hooks and RunState.Current single source of truth",
-        rationale: "Prevents tight coupling across 11 build scenes and keeps combat, shop, rest, and map states synchronized without polling.",
+        decision: "Keep cards and map settings in data files",
+        rationale: "Two kinds of people had to change them: the ones who write code and the ones who do not. With a live preview in the editor, a card can be checked without starting the game.",
       },
       {
-        decision: "Persist shop stock, randomized rewards, and Meru rest usage to JSON immediately",
-        rationale: "Eliminates save-scumming exploits on exit/reload, verified by automated SaveExploitTests.",
+        decision: "Show information better before changing the numbers",
+        rationale: "In the first playtest the difficulty scored 3.78 out of 5, while understanding the two resources scored 3.22. Players were stuck on reading the game, so the team fixed that first.",
       },
       {
-        decision: "Build all scenes and assets via deterministic Editor SetupTools (-executeMethod)",
-        rationale: "Avoids hand-editing fragile Unity YAML and enables reproducible headless CI compilation and smoke testing.",
+        decision: "Fall back to a fixed map",
+        rationale: "The generator tries 50 times to draw a map that follows every rule. If it fails, the player gets a fixed map instead of a broken one.",
       },
     ],
     verification: [
-      "AutomatedCombatFlowTest & AutomatedRunFlowTest batch-mode smoke runs across New Game -> Story -> Map -> Boss -> Victory/Defeat",
-      "NUnit EditMode tests (EndTurnButtonTests, KeywordGlossaryTests, VictoryAndMapVisualTests, SettingsTests, SaveExploitTests)",
-      "Player accessibility settings supporting Reduce Motion, adjustable text speed (0.5x to instant), and Thai SDF glyph baking checks",
+      "A map test in the Unity editor checks 300 random seeds: every path to the boss passes a temple, shop or crematorium",
+      "First playtest: 9 players, 16 to 19 October 2026, 26-question survey",
+      "Second playtest: 1 player, 26 October 2026, so it only shows a direction",
     ],
     thumbnail: "/projects/there-there-my-dear/play_07_combat_board.jpg",
-    heroImage: "/projects/there-there-my-dear/play_01_mainmenu.jpg",
-    date: "2026",
-    tags: ["Unity 6", "C# Event Architecture", "Deck-Building Roguelike", "Automated QA", "Reduce Motion A11y", "KMITL IT"],
-    techStack: ["Unity 6 (6000.3.19f1 URP)", "C#", "ScriptableObjects", "Newtonsoft JSON", "NUnit EditMode", "Unity Batch-Mode CLI", "AudioMixer"],
+    heroImage: "/projects/there-there-my-dear/menu.webp",
+    date: "Jul – Oct 2026",
+    tags: ["Unity 6", "C#", "Card game", "Procedural map", "Playtesting"],
+    techStack: ["Unity 6 (URP)", "C#", "ScriptableObjects", "JSON save files", "TextMesh Pro", "Git"],
     summary:
-      "Thai-horror deck-building roguelike developed in Unity 6 for KMITL's Introduction to Game Design and Development course. Combines white-magic Merit (กุศล) and black-magic Corruption (มลทิน) card dual-resource combat with Thai cultural locations (เมรุ, วัด, ศาลตายาย, กองของเซ่น), backed by modular C# event architecture, anti-save-scum JSON persistence, and automated batch-mode QA suites.",
+      "A Thai horror card game for Windows. A young folk healer plays cards against ghosts by candlelight, and chooses between white magic, which costs merit, and black magic, which hits harder but builds up a curse. Made for the game design course at KMITL.",
     problem:
-      "Multi-scene roguelike games quickly suffer from state drift, save-scumming exploits, broken scene references, and inaccessible text/motion effects when teams edit Unity scenes manually without automated verification.",
-    process:
-      "Designed decoupled C# namespaces (GameFlow, CardEngine, MapEngine, EventEngine, ShopEngine) -> centralized RunState.Current JSON persistence -> built deterministic Editor SetupTools callable via CLI -executeMethod -> implemented accessibility settings (Reduce Motion, text speed, audio mixer dB mapping) -> verified full run loops with Play Mode smoke tests and NUnit EditMode tests.",
+      "Each run had to be short and different from the last one, and teammates who do not write code had to be able to change the cards and the map. The first playtest then showed that players liked the mood but had trouble reading the rules.",
+    process: "Paper rules → map and card prototypes → full run → playtest with 9 players → fixes → second playtest.",
     result:
-      "Delivered: 11-scene playable Windows build featuring 42 ScriptableObject cards, multi-phase boss encounter, Visual Novel intro/ending engine, and deterministic scene setup tools.\nEngineering Quality: Full combat and run smoke automation, anti-save-scum test coverage, and baked Thai SDF font atlases.",
+      "Delivered: a playable Windows build with an opening story, a tutorial, 42 cards, an 8-floor map and a boss with two forms. One run takes 20 to 30 minutes.\nMeasured: 9 players rated the mood 4.89 out of 5 and the game overall 4.33. The lowest score was 3.11, for whether the merit and curse costs felt fair.",
     highlights: [
-      { label: "Build Scenes", value: "11", detail: "MainMenu to Victory & Ending" },
-      { label: "Card Catalog", value: "42", detail: "ScriptableObjects (Merit & Corruption)" },
-      { label: "Namespaces", value: "6+", detail: "Decoupled C# Event Bus" },
-      { label: "QA Automation", value: "Batch + NUnit", detail: "Combat, Run & Save-Exploit Tests" },
+      { label: "Mood", value: "4.89 / 5", detail: "Survey of 9 players, first playtest" },
+      { label: "Overall", value: "4.33 / 5", detail: "Same survey, nobody scored below 3" },
+      { label: "Cards", value: "42", detail: "Half white magic, half black magic" },
+      { label: "Map test", value: "300 seeds", detail: "Checked by a test in the Unity editor" },
     ],
     sections: [
       {
-        badge: "00 ARCHITECTURE",
-        title: "Decoupled C# Event Architecture & Single Source of Truth",
-        subtitle: "6 runtime namespaces coordinated by GameFlowManager across 11 Unity scenes",
-        content:
-          "Instead of polling or tightly coupling UI buttons to combat math, every system publishes C# events (CombatManager.OnCombatEnded, OnMeritChanged, OnCorruptionChanged, MapManager.OnNodeEntered). GameFlowManager bootstraps before the first scene load and subscribes cleanly on every scene transition, while RunState.Current owns Khwan (HP), deck card IDs, incense currency, and resume checkpoints.",
-        image: "/projects/there-there-my-dear/editor_07_combat.png",
-        imageCaption: "Unity Editor Combat Scene hierarchy and inspector setup for decoupled managers",
-        type: "cards",
-        items: [
-          {
-            tag: "STATE",
-            title: "RunState & Anti-Save-Scum",
-            metrics: "run_save.json",
-            description: "Writes shop stock, rolled reward cards, and Meru upgrade usage immediately on every state change so reloading cannot re-roll RNG.",
-          },
-          {
-            tag: "COMBAT",
-            title: "Merit vs. Corruption Engine",
-            metrics: "42 Cards",
-            description: "Balances White School (Merit up to 6) and Black School (Corruption backfire risk) cards through EffectResolver and EnemyStateMachine.",
-          },
-          {
-            tag: "TOOLING",
-            title: "Scripted Scene SetupTools",
-            metrics: "-executeMethod",
-            description: "Rebuilds MainMenu, Meru, Reward, Event, and Shop scenes via C# editor scripts rather than hand-editing brittle YAML files.",
-          },
-        ],
+        title: "What teammates and AI did",
+        content: "• Teammates wrote most of the card engine, the enemy turns and the game flow, and made the art and story\n• AI coding agents helped me write code, most of all for the random map and the camera\n• I checked the agents' work in the game and tuned it",
+        type: "text",
       },
       {
-        badge: "01 GAMEPLAY LOOP",
-        title: "Cultural Roguelike Loop: Story, Map Nodes & Boss Phases",
-        subtitle: "Thai horror atmosphere translated into tactical node decisions",
-        content:
-          "Players begin with a 10-page Visual Novel sequence (including a playable tutorial fight on page 5), then navigate a branching procedural map across Minor Enemies, Event nodes (หมอกดำ), Offering treasures (กองของเซ่น), Shop (ศาลตายาย), Meru card upgrades, Temple healing (วัด), and a two-phase Boss encounter.",
-        image: "/projects/there-there-my-dear/play_05_map.jpg",
-        imageCaption: "Branching procedural map with Thai horror node locations",
+        title: "A different map every run",
+        content: "The player walks from the edge of the graveyard to the boss. A floor has one to three places, and a link leads to the next floor or skips one. Links never cross, and the first, fourth and seventh floors are always fights.",
+        image: "/projects/there-there-my-dear/map-links.webp",
+        imageCaption: "One generated map from above: shop, temple, crematorium, fights and events, with the boss on the right",
+        type: "text",
+      },
+      {
+        title: "What the first playtest found",
+        content: "Nine people played online and answered a survey: three play this kind of game often and six are new to it. “First run” asks if they understood the game in it, “Attacks” if they knew who a ghost attacks, and “Prices” if the merit and curse costs felt fair. With nine players the scores show a direction and prove nothing.",
+        type: "text",
+      },
+      {
+        title: "What we changed",
         type: "grid",
         items: [
-          {
-            tag: "COMBAT",
-            title: "3D Card Board & Keyword Glossary",
-            description: "Clear visual feedback for blocked cards, turn banners, and inspectable card book collection across runs.",
-          },
-          {
-            tag: "PROGRESSION",
-            title: "Meru, Temple & Spirit Shop",
-            description: "Meaningful trade-offs between upgrading cards at Meru, healing at Temple (+5 max Khwan when full), or buying blessings with incense.",
-          },
+          { title: "Cards in hand were hard to read", tag: "4 of 9 players", description: "Pointing at a card now enlarges all of it. Before, players had to right-click every turn." },
+          { title: "Some hands had no minion to play", tag: "4 of 9 players", description: "The first hand always holds one, and the shared pile in the middle offers two each turn." },
+          { title: "Nobody burned cards at the crematorium", tag: "8 of 8 chose to upgrade", description: "It now only upgrades, and shows the card before and after." },
+          { title: "The curse price felt unfair", tag: "3.11 out of 5", description: "Drawing a card with a curse is gone. A free shared pile replaced it." },
+          { title: "The tutorial was only text", tag: "4 of 9 still unsure after it", description: "It is now 15 steps, and each waits until the player has done it." },
+          { title: "Unclear who a ghost attacks", tag: "3.33 out of 5", description: "Partly fixed: the ghost reaches for its card first. A line to the target is still missing." },
         ],
       },
       {
-        badge: "02 QUALITY & A11Y",
-        title: "Automated Batch-Mode QA & Player Accessibility",
-        subtitle: "CLI-runnable verification and player comfort controls",
-        content:
-          "Verified game stability through headless Unity CLI batch-mode smoke tests (AutomatedCombatFlowTest, AutomatedRunFlowTest) alongside NUnit EditMode suites covering settings persistence, keyword glossaries, end-turn states, and save-exploit prevention. Settings include Reduce Motion, 4 text speed presets (0.5x to instant), logarithmic AudioMixer dB controls, and display-change countdown confirmation.",
-        image: "/projects/there-there-my-dear/play_14_boss.jpg",
-        imageCaption: "Boss encounter verified in 1920x1080 automated Play Mode smoke run",
+        title: "How the systems connect",
+        content: "Scenes read one run state and report back when they finish, so a fight, a shop and an event can be built and tested separately.",
+        image: "/projects/there-there-my-dear/systems.webp",
+        imageCaption: "Class overview from the project report, in Thai: game flow, map scene and fight",
+        type: "text",
+      },
+      {
+        title: "Known limits",
+        content: "• There are only two kinds of normal enemy and five event stories, so runs repeat.\n• The deck is not shuffled back in when it runs out, which can leave a player without cards against the boss.\n• Some cards are still too strong or too weak.\n• The changes after the first playtest were tried by one player only.",
         type: "callout",
       },
     ],
     gallery: [
-      "/projects/there-there-my-dear/play_01_mainmenu.jpg",
-      "/projects/there-there-my-dear/play_05_map.jpg",
       "/projects/there-there-my-dear/play_07_combat_board.jpg",
-      "/projects/there-there-my-dear/play_08_meru.jpg",
-      "/projects/there-there-my-dear/play_10_shop.jpg",
-      "/projects/there-there-my-dear/play_14_boss.jpg",
-      "/projects/there-there-my-dear/play_15_victory_1.jpg",
+      "/projects/there-there-my-dear/boss.webp",
+      "/projects/there-there-my-dear/reward.webp",
+      "/projects/there-there-my-dear/upgrade.webp",
+      "/projects/there-there-my-dear/shop.webp",
+      "/projects/there-there-my-dear/event.webp",
+      "/projects/there-there-my-dear/temple.webp",
       "/projects/there-there-my-dear/play_16_cardbook.jpg",
-      "/projects/there-there-my-dear/editor_07_combat.png",
+      "/projects/there-there-my-dear/map-editor.webp",
     ],
+    videoUrl: "https://youtu.be/wH2QZ6Mb-eo",
+    githubUrl: "https://github.com/Yu-mai-wai-Yu-mai-wai/Project_IntroGame",
   },
 ];
 

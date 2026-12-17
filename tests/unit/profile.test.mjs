@@ -12,8 +12,8 @@ const { profile, education, experience } = await import("../../src/data/profile.
 test("facts match the Master CV", () => {
   assert.equal(profile.name, "Thanatpat Promthong");
   assert.equal(profile.standing, "Third-year");
-  assert.equal(profile.termGpa, "3.63");
-  assert.equal(profile.gpax, "2.93");
+  assert.equal(profile.termGpa, "3.64");
+  assert.equal(profile.gpax, "3.02");
   assert.equal(profile.internshipWindow, "6 Apr – 30 Jun 2027");
   assert.equal(education[0].dates, "Aug 2024 – Present");
   const dates = Object.fromEntries(experience.map((e) => [e.id, e.dates]));

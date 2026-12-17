@@ -55,6 +55,13 @@ const CONTRADICTED = {
   // Not measured, or the count is different today
   "tawan-os-agent-harness": [/500\+/, /\b[56]0%/, /self-healing/i, /dynamic (high-tier )?model balancing/i],
   // Testers were second-year students, two dorms are compared, and the report proposes fixes without a second round
+  // git blame and the team's report: one of six people, and the Editor tests are custom menu scripts
+  "there-there-my-dear": [/architect(ed)?\b/i, /NUnit/i, /headless CI/i, /eliminat/i, /6\+/, /save-scum/i],
+  // Never measured, or the team report says something else
+  "drive-kmitl": [/50 ?ms/i],
+  "redbull-f1-verstappen": [/60 ?fps/i, /awwwards/i],
+  synchro: [/ไมโครวินาที/, /microsecond/i],
+  "vps-tycoon": [/UI Developer/],
   "chao-dom": [/3 (target )?freshmen/i, /up to (three|3)/i, /clustering/i, /100%/],
 };
 
@@ -98,4 +105,23 @@ test("images used in src exist and stay under 1 MB", () => {
   const missing = [...used].filter((i) => !existsSync(`${root}public${i}`));
   const heavy = [...used].filter((i) => !missing.includes(i) && statSync(`${root}public${i}`).size > 1_000_000);
   assert.deepEqual({ missing, heavy }, { missing: [], heavy: [] });
+});
+
+test("every project says who made it, what I did, what it is built with and where the code is", () => {
+  for (const p of projects) {
+    assert.ok(p.team, `${p.slug}: team`);
+    assert.ok(p.myPart?.length >= 2, `${p.slug}: my part`);
+    assert.ok(p.techStack.length >= 3, `${p.slug}: stack`);
+    assert.match(p.date, /20\d\d/, `${p.slug}: date`);
+    // Either a repository, or the reason there is none. Never both, never neither.
+    assert.ok(Boolean(p.githubUrl) !== Boolean(p.noSource), `${p.slug}: code`);
+  }
+});
+
+test("the game page uses its playtest figures and has 6 or more captioned pictures", () => {
+  const p = bySlug("there-there-my-dear");
+  assert.match(JSON.stringify(p), /9 (players|testers)/);
+  const shots = album(p);
+  assert.deepEqual(shots.filter((s) => !s.caption).map((s) => s.src), []);
+  assert.ok(shots.length + p.sections.filter((s) => s.image).length >= 6);
 });
