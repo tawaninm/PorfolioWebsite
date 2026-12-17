@@ -80,6 +80,14 @@ const sources = readdirSync(`${root}src`, { recursive: true })
   .filter((f) => /\.(tsx?|css)$/.test(f))
   .map((f) => [f, readFileSync(`${root}src/${f}`, "utf8")]);
 
+test("every project has its ink banner, small enough for a tile", () => {
+  for (const { slug } of projects) {
+    const file = `${root}public/ink/b-${slug}.webp`;
+    assert.ok(existsSync(file), `${slug} has a banner`);
+    assert.ok(statSync(file).size < 200_000, `${slug}: ${statSync(file).size} bytes`);
+  }
+});
+
 test("HybriCareer is off the site (Tawan, 2026-12-16)", () => {
   assert.deepEqual(sources.filter(([, text]) => /hybricareer|bridgeai/i.test(text)).map(([f]) => f), []);
 });

@@ -37,8 +37,6 @@ export interface Tile {
   clip?: string;
 }
 
-/** Projects that have an ink banner; the others show their real screen. */
-const drawn: string[] = ["pilot-shortlink", "lorcana-cloud-playlab"];
 /** Banners that have a loop, made by clips.py. */
 const moving: string[] = ["lorcana-cloud-playlab", "pilot-shortlink"];
 
@@ -48,7 +46,7 @@ const rank = (slug: string) => (leadSlugs.indexOf(slug) + 1 || 99);
 /** Every project as a tile, lead projects first. */
 export const tiles: Tile[] = [...projects]
   .sort((a, b) => rank(a.slug) - rank(b.slug))
-  .map((p) => ({ slug: p.slug, ...lookOf(p.slug), role: p.role.split(" · ")[0], date: p.date, category: p.category, banner: drawn.includes(p.slug) ? `/ink/b-${p.slug}.webp` : p.thumbnail, clip: moving.includes(p.slug) ? `/ink/c-${p.slug}.mp4` : undefined }));
+  .map((p) => ({ slug: p.slug, ...lookOf(p.slug), role: p.role.split(" · ")[0], date: p.date, category: p.category, banner: `/ink/b-${p.slug}.webp`, clip: moving.includes(p.slug) ? `/ink/c-${p.slug}.mp4` : undefined }));
 
 export const leads = tiles.slice(0, leadSlugs.length);
 
