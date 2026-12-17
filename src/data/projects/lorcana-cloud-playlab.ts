@@ -1,144 +1,296 @@
 import type { Project } from "../projects.ts";
 
 export const lorcanaCloudPlaylab: Project = {
-  // Facts: DISNEY_LORCANA_PLAYLAB_CLOUD docs/01_Reports/STAGE3_EXPERIMENT_RESULTS.md, stage3_evidence/, docs/02_Slides/FINAL_PRESENTATION_CONTENT.md
+  // Facts: DISNEY_LORCANA_PLAYLAB_CLOUD docs/01_Reports/final/ch2_project.tex..ch6_summary.tex, STAGE3_EXPERIMENT_RESULTS.md, FINAL_PRESENTATION_CONTENT.md, TEAM_WORKFLOW.md
   slug: "lorcana-cloud-playlab",
-  title: "Disney Lorcana PlayLab: A Two-Player Card Game on AWS",
+  title: "Disney Lorcana PlayLab Cloud",
   category: "software-qa",
   tracks: ["fullstack", "qa"],
   role: "Team lead and cloud architect, team of 6 · built with AI coding agents",
   team: "6 people, with AI coding agents",
-  myPart: ["Led the team and planned the AWS architecture", "Set the pull request rules and reviewed code", "Ran the load and failover tests on AWS", "Presented the code map and the live demo"],
-  keyMetric: "2 → 4 Servers Under Load · 18,270 Logins, 0 Failed",
+  myPart: [
+    "Led the team and planned the AWS architecture",
+    "Set the pull request rules and reviewed code",
+    "Ran the load, failover and end-to-end tests on AWS",
+    "Presented the code map and the live AWS failover demo",
+  ],
+  keyMetric: "2 to 4 Servers Under Load · 18,270 Logins, 0 Failed",
   architecture:
-    "The web app and REST API run on EC2 behind a load balancer, in two availability zones. Live matches use API Gateway WebSocket, Lambda and DynamoDB. Deck analysis and match results go through SNS and SQS to three more Lambda functions.",
+    "The React app and Node.js REST API run behind an Application Load Balancer on 2 to 4 EC2 t3.micro servers across two availability zones. Live matches bypass EC2 and use API Gateway WebSocket, a room Lambda function and DynamoDB. Deck analysis and finished matches flow through SQS and SNS fan-out to three background Lambda functions with dead letter queues, and ElastiCache for Valkey caches the leaderboard for 60 seconds.",
   decisions: [
     {
-      decision: "Run live matches on API Gateway, Lambda and DynamoDB",
-      rationale: "Room state lives outside the web servers, so two players can meet on different servers and a match does not depend on one machine.",
+      decision: "Run live matches on API Gateway WebSocket, Lambda and DynamoDB",
+      rationale:
+        "Room state used to sit in EC2 memory, so players on different servers could not see each other's moves. Moving room state to DynamoDB lets EC2 scale up or down without dropping matches.",
     },
     {
-      decision: "Run one Node.js process per CPU core and keep the 60% scaling target",
-      rationale: "A single process could only use half of a two-core server. CPU stopped near 50% and scaling never started.",
+      decision: "Run one Node.js worker per CPU core and keep the 60% scaling target",
+      rationale:
+        "A single Node.js process only used one of two vCPUs on t3.micro, so CPU stalled near 50% and Auto Scaling never triggered. Running two workers let CPU reach 99.8% and scale out.",
     },
     {
-      decision: "Use public subnets with strict security groups and no NAT Gateway",
-      rationale: "A NAT Gateway costs about $32 a month and the lab budget was $50. The servers accept traffic only from the load balancer.",
+      decision: "Use public subnets with chained security groups instead of a NAT Gateway",
+      rationale:
+        "A NAT Gateway costs USD 0.045 an hour (about $32.40 a month projected), which would burn through the $50 lab budget. EC2 security groups accept port 80 traffic only from the load balancer and block SSH.",
+    },
+    {
+      decision: "Use SNS fan-out to two SQS queues for finished matches",
+      rationale:
+        "Match history and player stats write to separate DynamoDB tables, so each queue retries on its own and uses a dead letter queue. Conditional writes stop duplicate events from double-counting wins.",
     },
   ],
   verification: [
-    "55 Playwright tests passed on the deployed system: 54 in the full run, 1 after a disabled queue trigger was switched back on",
-    "Load test: 18,270 logins in 10 minutes, 0 failed, 2 → 3 → 4 servers and back to 2",
-    "Failover test: a replacement server was healthy 166 and 231 seconds after the backend was stopped",
+    "135 of 135 Vitest unit and integration tests passed in 22 files on 21 October 2026",
+    "55 Playwright end-to-end tests passed on the deployed AWS stack: 54 in the first run and 1 after re-enabling disabled queue triggers",
+    "3 of 3 runs of the 4-turn two-player match test passed on AWS in 51.5 to 54.9 seconds each",
+    "Load test on a fresh stack: 18,270 logins in 10 minutes, 0 failed, scaling 2 -> 3 -> 4 servers and back to 2",
+    "Failover test: replacement server healthy in 166 and 231 seconds across two runs, with 4 of 4 end-to-end tests passing during the outage",
   ],
   thumbnail: "/images/Project/Lorcana/landing_full.webp",
   heroImage: "/images/Project/Lorcana/landing_full.webp",
-  date: "Jul – Oct 2026",
+  date: "Jul - Oct 2026",
   tags: ["AWS", "WebSocket", "Auto Scaling", "Event-Driven", "E2E Testing", "Cloud Computing"],
-  techStack: ["EC2 Auto Scaling", "Application Load Balancer", "API Gateway (WebSocket)", "AWS Lambda", "DynamoDB", "SNS / SQS", "ElastiCache", "Node.js / Express", "React 19", "TypeScript", "Playwright", "Vitest"],
+  techStack: [
+    "EC2 Auto Scaling",
+    "Application Load Balancer",
+    "API Gateway (WebSocket)",
+    "AWS Lambda",
+    "DynamoDB",
+    "SNS / SQS",
+    "ElastiCache (Valkey)",
+    "Nginx",
+    "Node.js 20 / Express",
+    "React 19",
+    "TypeScript 5",
+    "Playwright",
+    "Vitest 4",
+  ],
   summary:
-    "A web app where two people build decks and play a card game against each other online. It was the team project for Cloud Computing at KMITL, so the work centred on scaling, failover and cost on AWS.",
+    "A two-player web app for building Disney Lorcana decks and playing live matches online. Built for the Cloud Computing course at KMITL, the project focuses on AWS scaling, failover, event queues and cost.",
   problem:
-    "Two players on different servers have to see the same board, the match has to survive a server failure, and the system has to fit a $50 AWS Academy budget.",
+    "Two players on different web servers must see the same board in real time, a match must survive a failed server, and the whole AWS stack must stay within a $50 AWS Academy Learner Lab budget.",
   process:
-    "Game prototype → AWS deployment → load, failover and queue experiments → fixes → final presentation.",
+    "Game prototype -> Multi-AZ AWS stack -> serverless WebSocket rooms and event queues -> 10 AWS experiments -> fixes and final report.",
   result:
-    "Delivered: a working game on AWS with accounts, deck builder, matchmaking, live matches, match history and a leaderboard.\nMeasured: scaling from 2 to 4 servers under load, replacement of a failed server in under 4 minutes, and both players' results saved 4.9 seconds after a match.",
+    "Delivered: a working two-player card game on AWS with accounts, a 3,242-card deck builder, matchmaking, live matches, match history and a cached leaderboard.\nMeasured: scaling from 2 to 4 servers across 18,270 logins with 0 failed, server failover in 166 to 231 seconds, and both players' history and stats updated within 5 seconds after a match (4.9 seconds for the full end-to-end test).",
   highlights: [
     { label: "Load test", value: "18,270", detail: "Logins in 10 minutes, 0 failed" },
-    { label: "Scaling", value: "2 → 4", detail: "Servers, triggered by CPU above 60%" },
-    { label: "Failover", value: "166–231 s", detail: "Until the new server was healthy, 2 runs" },
-    { label: "Card data", value: "81% smaller", detail: "2.35 MB → 437 KB with gzip" },
+    { label: "Scaling", value: "2 to 4", detail: "EC2 servers at 60% CPU target" },
+    { label: "Failover", value: "166 to 231 s", detail: "Until replacement healthy, 2 runs" },
+    { label: "Card data", value: "81.43% smaller", detail: "2.35 MB to 437 KB with gzip" },
   ],
   sections: [
     {
-      badge: "00 ROLES",
       title: "What I did",
-      subtitle: "Team of 6 for the Cloud Computing course, KMITL IT",
+      subtitle: "Team of 6 for the Cloud Computing course at KMITL IT",
       type: "grid",
       items: [
         {
           tag: "Me",
           title: "Lead and cloud architecture",
           description:
-            "• Planned the AWS architecture and the order of work\n• Set the pull request rules and reviewed code\n• Ran the load and end-to-end tests on the deployed system\n• Presented the code map and the live AWS demo",
+            "• Planned the AWS architecture and the order of work\n• Set the pull request rules and reviewed code\n• Ran the load, failover and end-to-end tests on AWS\n• Presented the code map and the live AWS failover demo",
         },
         {
           tag: "Team and AI",
-          title: "Features, slides and code",
+          title: "Features, flows and code",
           description:
-            "• Teammates presented the game, the live match flow, the event flow and the cost and reliability review\n• AI coding agents wrote a large part of the code and documents\n• Many commits made with Claude name the model used",
+            "• Teammates presented the opening, the live web demo, the architecture overview, the data flows, and the Well-Architected and limits review\n• AI coding agents wrote a large part of the code and documents\n• Commits made with Claude name the model as co-author",
         },
       ],
     },
     {
-      badge: "01 ARCHITECTURE",
       title: "Three parts, scaled separately",
-      subtitle: "Servers for the web app, serverless for matches, queues for work that can wait",
+      subtitle: "EC2 for the web app, serverless for live matches, queues for background work",
       image: "/projects/lorcana/aws-architecture.webp",
-      imageCaption: "Architecture of the deployed system, October 2026",
+      imageCaption: "Architecture diagram showing the EC2 web tier, serverless WebSocket match tier and queue-driven background workers.",
       type: "cards",
       items: [
-        { title: "Web and API", description: "A load balancer sends requests to 2–4 small EC2 servers in two zones. Each one serves the React app and the Node.js API." },
-        { title: "Live matches", description: "The browser connects straight to API Gateway. A Lambda function finds an opponent, keeps the room in DynamoDB and passes each move to the other player." },
-        { title: "Background work", description: "Saving a deck or finishing a match sends a message to a queue. Messages that fail three times move to a dead letter queue." },
+        {
+          title: "Web and REST API",
+          description:
+            "An Application Load Balancer sends HTTP traffic to 2 to 4 EC2 t3.micro servers across two availability zones. Nginx serves the React app with gzip and proxies /api requests to a 2-worker Node.js cluster.",
+        },
+        {
+          title: "Live matches",
+          description:
+            "Browsers connect straight to API Gateway WebSocket. The room Lambda function handles matchmaking, stores room state in DynamoDB and forwards moves to the other player.",
+        },
+        {
+          title: "Background work",
+          description:
+            "Saving a deck queues analysis on SQS, and finishing a match publishes to SNS to fan out to history and stats queues. Messages that fail 3 times move to a dead letter queue.",
+        },
       ],
     },
     {
-      badge: "02 EXPERIMENTS",
-      title: "What the tests on AWS showed",
-      subtitle: "Run on the deployed system in us-east-1",
+      title: "One match, start to end",
+      subtitle: "3,242 cards across Sets 1 to 13, 60-card decks and live two-player turns",
+      image: "/projects/lorcana/match-board-hand.webp",
+      imageCaption: "Turn 1 on the live playmat with the hand drawer open and the Quick Glance panel showing card details.",
       type: "grid",
       items: [
-        { tag: "Scaling", title: "The first load test did not scale", description: "CPU stopped at 49.9% because Node.js used one of two cores. With one process per core, the same test passed 99% and started new servers." },
-        { tag: "Failover", title: "One backend stopped on purpose", description: "The load balancer marked it unhealthy after about 30 seconds. The end-to-end tests run during the failure passed 4 out of 4." },
-        { tag: "Queues", title: "One test found disabled queue triggers", description: "Match results never arrived because three triggers had been switched off. After they were enabled, the backlog was processed and the test passed." },
-        { tag: "Cache", title: "Leaderboard from 41 ms to 1 ms", description: "Measured once. If the cache is down, the API reads DynamoDB and still answers." },
+        {
+          tag: "Setup",
+          title: "Lobby, dice duel and mulligan",
+          description:
+            "Players pick a 60-card deck, create a 6-digit private room or join matchmaking. Both call odd or even in a 15-second Dice Duel to pick turn order, then swap unwanted opening cards during Mulligan.",
+        },
+        {
+          tag: "Turns",
+          title: "Board sync and ink play",
+          description:
+            "Each turn follows Ready, Set, Draw, Main and End phases, with the first player skipping Draw on turn 1. Players add one ink per turn, play cards and exert characters to quest for Lore while both screens stay in sync.",
+        },
+        {
+          tag: "Combat",
+          title: "Challenges and card abilities",
+          description:
+            "Ready characters can challenge an opponent's exerted characters starting on turn 4, when ink has dried. Out of 3,768 abilities in the card database, 609 (16.16%) resolve automatically and players resolve the rest manually.",
+        },
+        {
+          tag: "Recovery",
+          title: "Undo, reconnect and finish",
+          description:
+            "An undo request asks the opponent to accept or decline before reverting a move. If a player disconnects, the room holds their seat for 60 seconds so they can rejoin, and the first player to 20 Lore wins.",
+        },
       ],
     },
     {
-      badge: "03 GAME",
-      title: "The game itself",
-      subtitle: "3,242 cards, a deck builder and live matches",
-      content:
-        "Players search the card set, build a deck and see its cost curve. They can open a room with a 6-digit code or join the matchmaking queue, and return to a match after losing the connection.",
-      image: "/images/Project/Lorcana/07_realtime_room_play.png",
-      imageCaption: "A live match between two players",
-      type: "text",
+      title: "What the tests on AWS showed",
+      subtitle: "Measured on the deployed system in us-east-1",
+      type: "grid",
+      items: [
+        {
+          tag: "Scaling",
+          title: "First load test stalled at 49.9% CPU",
+          description:
+            "One Node.js process used only one of two cores, so scaling never started. With one worker per core, CPU reached 99.8% and scaled 2 to 4 servers; a 10-minute repeat test on a fresh stack ran 18,270 logins with 0 failed and scaled back to 2.",
+        },
+        {
+          tag: "Failover",
+          title: "One backend stopped on purpose",
+          description:
+            "ALB marked the failed server unhealthy in about 30 seconds after two 15-second checks. Four end-to-end tests passed during the outage, and replacement servers became healthy in 166 and 231 seconds across two runs.",
+        },
+        {
+          tag: "Queues",
+          title: "DLQ and disabled queue triggers",
+          description:
+            "A malformed deck message retried 3 times and moved to the dead letter queue in 102 seconds with 0 stuck messages. One end-to-end test caught disabled Lambda triggers; after enabling them, match results updated both players within 5 seconds.",
+        },
+        {
+          tag: "Cache",
+          title: "Leaderboard from 41 ms to 1 ms",
+          description:
+            "Across 8 misses and 104 hits on Valkey, server median dropped from 41 ms to 1 ms (client median from 562.7 ms to 247.5 ms). If the cache is down, the API reads DynamoDB and still returns HTTP 200; gzip also cut card data from 2.35 MB to 437 KB and repeat loads from 602 ms to 86 ms.",
+        },
+      ],
     },
     {
-      badge: "04 LIMITS",
-      title: "Known limits",
-      subtitle: "What I would fix before real users",
-      content:
-        "• Game rules run in the browser and the server only passes moves along, so a changed client could cheat.\n• The WebSocket connection does not check the login token.\n• The lab deployment has no HTTPS.\n• Only 16% of card abilities are fully automated. Players resolve most of the others by hand.\n• WebSocket delay during a match was not measured.\n• Running all day would cost about $70 a month, so there is no permanent live demo.",
-      type: "callout",
+      title: "Limits and cost",
+      subtitle: "Findings from Chapter 5 of the final report",
+      type: "grid",
+      items: [
+        {
+          tag: "Limits",
+          title: "Security gaps in the lab stack",
+          description:
+            "There is no HTTPS because Learner Lab has no domain for an ACM certificate. WebSocket connections do not verify the JWT, Lambda secrets sit in plaintext environment variables, and login rate limits live in per-process memory (5 tries per worker per server).",
+        },
+        {
+          tag: "Limits",
+          title: "Browser rules and lab constraints",
+          description:
+            "Game rules and match reports run in the browser rather than an authoritative server, so a changed client could cheat. Only 16.16% of abilities are fully automated, WebSocket delay was not measured, ElastiCache is a single node, and lab sessions stop after about 4 hours.",
+        },
+        {
+          tag: "Cost",
+          title: "Actual spend stayed inside $50",
+          description:
+            "September 2026 AWS usage was $13.49 before credits ($14.31 from August to 5 October). Running the full stack costs about USD 0.096 an hour, or about $70 a month projected if left on 24/7, so there is no permanent live demo.",
+        },
+        {
+          tag: "Cost",
+          title: "Hourly billing does not stop at 0 EC2",
+          description:
+            "The load balancer was 57.3% ($7.72) of September spend and public IPv4 addresses were 17.5% ($2.36). Scaling EC2 down to 0 still leaves ALB and IPv4 billing (about $23.70 a month projected), so the team ran a destroy script whenever testing paused for more than a day.",
+        },
+      ],
     },
     {
-      badge: "05 NOTICE",
       title: "Educational project",
       content:
-        "This is non-commercial coursework. It is not affiliated with or endorsed by Disney or Ravensburger, who own the game, its card art and its names.",
+        "This is non-commercial coursework for Cloud Computing at KMITL. It is not affiliated with or endorsed by Disney or Ravensburger, who own the game, its card art and its names.",
       type: "text",
     },
   ],
   gallery: [
     "/images/Project/Lorcana/landing_full.webp",
     "/images/Project/Lorcana/04_deck_builder.webp",
-    "/images/Project/Lorcana/09_deck_analytics.png",
-    "/images/Project/Lorcana/05_match_lobby.png",
-    "/images/Project/Lorcana/06_match_create_room_modal.webp",
-    "/images/Project/Lorcana/Match_found.png",
-    "/images/Project/Lorcana/Mulligan.png",
-    "/images/Project/Lorcana/07_realtime_room_play.png",
-    "/images/Project/Lorcana/attacke_opponent.webp",
     "/images/Project/Lorcana/Card_Inspector.png",
-    "/images/Project/Lorcana/11_user_dashboard.webp",
+    "/images/Project/Lorcana/09_deck_analytics.png",
+    "/images/Project/Lorcana/06_match_create_room_modal.webp",
+    "/projects/lorcana/match-lobby.webp",
+    "/projects/lorcana/match-dice-duel.webp",
+    "/projects/lorcana/match-mulligan.webp",
+    "/projects/lorcana/match-board-hand.webp",
+    "/projects/lorcana/match-play-card.webp",
+    "/projects/lorcana/ability.webp",
+    "/projects/lorcana/match-quest-lore.webp",
+    "/projects/lorcana/match-challenge.webp",
+    "/projects/lorcana/match-point.webp",
+    "/projects/lorcana/match-undo-request.webp",
+    "/projects/lorcana/match-disconnect-grace.webp",
+    "/projects/lorcana/rejoin.webp",
+    "/projects/lorcana/match-victory.webp",
+    "/projects/lorcana/aws-architecture.webp",
     "/projects/lorcana/cpu-alarm.webp",
     "/projects/lorcana/scaling-activity.webp",
-    "/projects/lorcana/rejoin.webp",
-    "/projects/lorcana/ability.webp",
-    "/projects/lorcana/match-point.webp",
   ],
+  captions: {
+    "/images/Project/Lorcana/landing_full.webp":
+      "Landing page with featured Lorcana artwork and links to the deck builder, analytics and live arena (in Thai)",
+    "/images/Project/Lorcana/04_deck_builder.webp":
+      "Deck builder showing 3,242 cards with ink filters, search and a 60-card deck panel (in Thai)",
+    "/images/Project/Lorcana/Card_Inspector.png":
+      "Card inspector showing card stats, ability text, keywords and a 3D foil preview (in Thai)",
+    "/images/Project/Lorcana/09_deck_analytics.png":
+      "Deck analytics page showing ink efficiency score, average cost, inkable ratio and card type split (in Thai)",
+    "/images/Project/Lorcana/06_match_create_room_modal.webp":
+      "Private room panel displaying a generated 6-digit code while waiting for an opponent (in Thai)",
+    "/projects/lorcana/match-lobby.webp":
+      "Online match lobby after matchmaking pairs two players and assigns a room code.",
+    "/projects/lorcana/match-dice-duel.webp":
+      "Pre-match Dice Duel modal where the toss winner chooses to play first or second (in Thai)",
+    "/projects/lorcana/match-mulligan.webp":
+      "Mulligan screen where a player selects starting cards to replace or chooses Keep Hand.",
+    "/projects/lorcana/match-board-hand.webp":
+      "Turn 1 on the live playmat with the hand drawer open and the Quick Glance panel showing card details.",
+    "/projects/lorcana/match-play-card.webp":
+      "Turn 2 after the opponent plays a character that enters in the drying state and updates their ink count.",
+    "/projects/lorcana/ability.webp":
+      "Auto-resolved card ability notification shown on the board when Simba enters play (in Thai)",
+    "/projects/lorcana/match-quest-lore.webp":
+      "Turn 3 showing an exerted character rotated sideways after questing to raise Lore to 1 of 20.",
+    "/projects/lorcana/match-challenge.webp":
+      "Turn 8 challenge prompt highlighting an opponent's exerted character as a valid combat target.",
+    "/projects/lorcana/match-point.webp":
+      "Late match board on Turn 24 at 16 of 20 Lore with the match point indicator active.",
+    "/projects/lorcana/match-undo-request.webp":
+      "Undo request modal asking the opponent to accept or decline reverting the last action.",
+    "/projects/lorcana/match-disconnect-grace.webp":
+      "Disconnect notice showing the 60-second grace timer while waiting for the opponent to return.",
+    "/projects/lorcana/rejoin.webp":
+      "Match lobby banner offering a Rejoin Match button to return to an active room after disconnecting.",
+    "/projects/lorcana/match-victory.webp":
+      "Match result screen showing Victory at 20 Lore, final scores for both players and the turn count.",
+    "/projects/lorcana/aws-architecture.webp":
+      "Architecture diagram showing the EC2 web tier, serverless WebSocket match tier and queue-driven background workers.",
+    "/projects/lorcana/cpu-alarm.webp":
+      "CloudWatch alarm graph showing ASG CPU rising past the 60% target during the 12 October 2026 load test.",
+    "/projects/lorcana/scaling-activity.webp":
+      "Auto Scaling Group activity log showing instances scaling from 2 to 4 under load and back to 2 afterward.",
+  },
   githubUrl: "https://github.com/Yu-mai-wai-Yu-mai-wai/Disney_Lorcana_PlayLab",
 };

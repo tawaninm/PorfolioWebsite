@@ -366,10 +366,35 @@ details > ul, details > p { padding-bottom: 26px; max-width: 62ch; }
 .next:hover strong { font-stretch: 74%; }
 .next:focus-visible { outline-offset: -8px; outline-color: var(--pale); }
 
+/* ---- Workflows ---- */
+.index { padding-block: 48px 72px; }
+.index ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 6px 40px; }
+.index li { margin: 0; }
+.index a { display: block; padding-block: 8px; font-weight: 700; font-size: 20px; line-height: 1.35; text-underline-offset: 5px; }
+.work { scroll-margin-top: calc(var(--bar) + 24px); }
+.steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; counter-reset: step; }
+.steps li { margin: 0; background: var(--disc); border: 4px solid var(--ink); padding: 16px 18px; counter-increment: step; }
+.steps li:last-child { background: var(--field); color: var(--on); }
+.steps strong { display: block; line-height: 1.3; }
+.steps strong::before { content: counter(step) ". "; }
+.steps span { display: block; font-size: 16px; line-height: 1.45; margin-top: 4px; }
+.work .facts { margin-top: 34px; }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(28px, 6vw, 100px); margin-top: 20px; }
+.work h3 { font-size: 24px; margin-top: 40px; }
+.work > p a { text-decoration: underline; text-underline-offset: 4px; }
+.sec .lessons { max-width: none; columns: 2 420px; column-gap: clamp(28px, 6vw, 100px); }
+.lessons li { break-inside: avoid; }
+.parts h4 { margin: 0; font-size: 20px; }
+.parts dl { display: grid; gap: 16px; margin-top: 14px; }
+.parts dt { font-weight: 700; overflow-wrap: anywhere; }
+.parts dt span { font-weight: 500; font-size: 16px; }
+
 /* ---- Mini work, activities ---- */
 .mini { display: grid; grid-template-columns: repeat(12, 1fr); gap: 54px 14px; }
 .mini a { text-decoration: none; grid-column: span 7; }
 .mini a:nth-child(2), .mini a:nth-child(3) { grid-column: span 5; }
+.mini a:nth-child(5) { grid-column: span 12; }
+.mini a:nth-child(5) .pic { height: auto; aspect-ratio: 1280 / 590; }
 .mini .pic { height: clamp(230px, 31vw, 470px); }
 .mini img { object-fit: cover; transition: translate 0.4s var(--out); }
 .mini a:hover img { translate: 0 -8px; }
@@ -457,7 +482,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--field) 82%, transparent)
   .panel:nth-child(n) { grid-column: auto; margin-left: 0; --cut: none; }
   .panel:nth-child(5) { grid-column: 1 / -1; }
   .strips { flex-direction: column; }
-  .strips .pic { height: 130px; transition: height 0.5s var(--out); }
+  .strips .pic { height: 130px; }
   .strips a.on .pic { height: 300px; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .pick { display: flex; overflow-x: auto; gap: 28px; }
@@ -496,7 +521,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--field) 82%, transparent)
   .pickrole { grid-template-columns: minmax(0, 1fr); }
   .figure { height: 440px; margin: 10px 0 62px; }
   .words button { text-align: left; }
-  .proof, .exp, .bio, .pair, .edu, .two, .glance, .tiles, .card[open], .quick dl, .sheet article { grid-template-columns: minmax(0, 1fr); }
+  .proof, .exp, .bio, .pair, .edu, .two, .glance, .parts, .tiles, .card[open], .quick dl, .sheet article { grid-template-columns: minmax(0, 1fr); }
   .proof a { min-height: 150px; }
   .exp { padding-right: 0; }
   .exp > div { padding-inline: var(--pad); }
@@ -509,6 +534,8 @@ dialog::backdrop { background: color-mix(in srgb, var(--field) 82%, transparent)
   .mini { grid-template-columns: minmax(0, 1fr); }
   .mini a:nth-child(n) { grid-column: auto; }
   .mini .pic { height: 240px; }
+  .work .album { columns: auto; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+  .work .album .shot { flex: 0 0 82%; scroll-snap-align: center; margin: 0; }
   .lead button { border-width: 6px; }
   .chead .disc { top: 84%; }
   .sheet article > ul, .sheet article > p:last-child:not(.when) { grid-column: 1; grid-row: auto; }

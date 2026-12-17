@@ -125,7 +125,7 @@ for (const path of ["/projects/polygon-mesh", "/projects/hybricareer-ai"]) {
 for (const [slug, strings] of Object.entries({
   "pilot-shortlink": ["https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev", "pilot-shortlink-b.onrender.com", "https://github.com/tawaninm/pilot-shortlink", "58/58", "20/20", "What AI did and what I decided"],
   contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "registry.webp", "What AI did and what I decided"],
-  "lorcana-cloud-playlab": ["18,270", "166-231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
+  "lorcana-cloud-playlab": ["18,270", "166 to 231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
   "tawan-os-agent-harness": ["1,513", "ticket-check.webp", "What AI did and what I decided"],
   "chao-dom": ["https://www.figma.com/proto/2nTtYi87yFHnPVftJ8BNt6/EasyDom", "Participant 3", "second round of testing"],
   "gumon-monstask": ["Token explorer", "mapped.surface.action.default", "v0.1 token file"],
@@ -138,8 +138,8 @@ for (const [slug, strings] of Object.entries({
 // Every route and all 14 project detail pages return 200 with real content
 const projectsHtml = projectsPage.html;
 const slugs = [...new Set([...projectsHtml.matchAll(/href="\/projects\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
-check("projects page lists 14 projects", slugs.length === 14, `found ${slugs.length}`);
-for (const path of ["/about", "/mini-work", "/activities", ...slugs.map((s) => `/projects/${s}`)]) {
+check("projects page lists 16 projects", slugs.length === 16, `found ${slugs.length}`);
+for (const path of ["/about", "/mini-work", "/workflows", "/activities", ...slugs.map((s) => `/projects/${s}`)]) {
   const page = await get(path);
   const text = page.html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ");
   check(`${path} shows no long dashes`, !/[–—]/.test(text));

@@ -66,7 +66,7 @@ export const awards = [
     year: "2026",
   },
   {
-    name: "Business Case Competitor — NOSE TEA 'Sip to Scale' 2026",
+    name: "Business Case Competitor - NOSE TEA 'Sip to Scale' 2026",
     detail: "30-day campaign plan with a sales projection of THB 1.8 million for a tea brand",
     year: "2026",
   },
@@ -76,18 +76,18 @@ export const awards = [
     year: "2025",
   },
   {
-    name: "Game Business Workshop (เล่น..ให้เป็นเรื่อง ธุรกิจ)",
+    name: "Game Business Workshop: Turning Play into Business",
     detail: "Intensive 4-day workshop applying game mechanics and gamification frameworks to corporate business strategy",
     year: "2025",
   },
   {
-    name: "NSC 2022 — Final Round Finalist",
-    detail: "National Software Contest — Learning Mobile Application \"Detectcheat\" made with Unity engine learning how to respond to online fraud",
+    name: "NSC 2022 - Final Round Finalist",
+    detail: "National Software Contest - Learning Mobile Application \"Detectcheat\" made with Unity engine learning how to respond to online fraud",
     year: "2022",
   },
   {
-    name: "NSC 2023 — Second Round Finalist",
-    detail: "National Software Contest — Computer game \"CriminalMind\" made with Unity engine",
+    name: "NSC 2023 - Second Round Finalist",
+    detail: "National Software Contest - Computer game \"CriminalMind\" made with Unity engine",
     year: "2023",
   },
 ];

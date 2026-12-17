@@ -12,6 +12,8 @@ import { driveKmitl } from "./projects/drive-kmitl.ts";
 import { synchro } from "./projects/synchro.ts";
 import { detectCheat } from "./projects/detect-cheat.ts";
 import { criminalMind } from "./projects/criminal-mind.ts";
+import { cameraBackrExit } from "./projects/camera-backr-exit.ts";
+import { hd2dExplorer } from "./projects/hd2d-explorer.ts";
 import { thereThereMyDear } from "./projects/there-there-my-dear.ts";
 
 export interface ProjectPhase {
@@ -121,6 +123,8 @@ const projectEntries: Project[] = [
   detectCheat,
   criminalMind,
   thereThereMyDear,
+  hd2dExplorer,
+  cameraBackrExit,
 ];
 
 /* Display order: UX/UI & Product -> Software & QA -> AI & Agents -> Game & Interactive */

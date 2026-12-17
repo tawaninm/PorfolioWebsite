@@ -1,194 +1,218 @@
 import type { Project } from "../projects.ts";
 
 export const synchro: Project = {
+  // Facts: GANKSTERPHY/Synchro repo (README.md, SynchroCurrent.ino, dashboard.js, Creation.js, result.js, documentation.html) and inspected app and hardware photos
   slug: "synchro",
   title: "Synchro",
   category: "software-qa",
   tracks: ["fullstack", "uxui"],
   role: "Web backend and Arduino developer",
   team: "4 people",
-  myPart: ["C++ on the ESP32: buttons, screen and songs from the memory card", "The link between the board and the web page"],
-  keyMetric: "ESP32 Controller · Web Song Editor · ±40 ms Hit Window",
-  architecture: "ESP32 (TFT_eSPI, SD, WiFi WebServer) hardware controller synchronized with a browser-based song selector and score telemetry UI.",
+  myPart: [
+    "Wrote C++ firmware on the ESP32 for the four buttons, TFT display rendering, and JSON beatmaps on the microSD card",
+    "Built the HTTP handshake, song upload, and score-fetch link between the ESP32 and the web app with a teammate",
+  ],
+  keyMetric: "ESP32 Controller · 4-Lane Rhythm Game · Web Song Editor",
+  architecture:
+    "An ESP32 controller drives a 3.2-inch 240x320 TFT LCD, four push buttons, and a microSD reader on a separate HSPI bus. It runs a local WiFiServer on port 80 with mDNS (synchro.local) so the static web app can upload songs, trigger playback, and fetch scores.",
   decisions: [
     {
-      decision: "Offload song selection and session summary UI to a local WebServer interface",
-      rationale: "Overcomes small TFT screen ergonomics while keeping low-latency button input on the ESP32.",
+      decision: "Switch from Arduino UNO R4 to ESP32",
+      rationale: "The UNO R4 made combining the TFT screen and web server difficult, while ESP32 had broader libraries and examples for TFT_eSPI, SD, and Wi-Fi.",
+    },
+    {
+      decision: "Keep song picking, beatmap editing, and score history in the web app",
+      rationale: "Managing songs and charts in a browser is much easier than on a 240x320 screen, while physical button hits stay fast on the ESP32.",
+    },
+    {
+      decision: "Run the microSD reader on a separate HSPI bus at 5V",
+      rationale: "The SD adapter failed to mount on 3V at first. Moving it to 5V and putting it on HSPI pins kept chart reads away from the display pins.",
     },
   ],
   verification: [
-    "Verified hardware button timing, SD audio/chart loading, and WiFi web sync on physical ESP32 build",
+    "Tested physical button timing, microSD JSON chart loading, and Wi-Fi web sync on the built ESP32 arcade cabinet",
+    "Verified end-to-end song start, browser audio sync after the 3-second countdown, and result display on the web app",
   ],
   thumbnail: "/images/Project/Synchro/preview-gallery.webp",
   heroImage: "/images/Project/Synchro/preview-gallery.webp",
-  date: "Sep – Nov 2025",
+  date: "Sep - Nov 2025",
   tags: ["ESP32", "Arduino", "JavaScript", "Physical Computing", "Rhythm Game", "Web Integration"],
-  techStack: ["C++ (Arduino)", "ESP32", "TFT display", "microSD", "JavaScript", "HTML / CSS", "Figma"],
-  summary: "โปรเจกต์ที่ผสม hardware และ software เข้าด้วยกัน โดยมีคอนโทรลเลอร์ที่ประกอบด้วยจอ TFT LCD และปุ่มกด เชื่อมต่อกับเว็บแอปพลิเคชันสำหรับเลือกเพลง สรุปสถิติการเล่น และฝึกสมาธิผ่าน rhythm game ที่สนุกพอให้กลับมาใช้งานต่อเนื่อง",
-  problem: "ผู้ใช้หลายคนมีอาการหลุดโฟกัสจาก social media จนส่งผลต่อการเรียนและการทำงาน แต่เครื่องมือฝึกสมาธิมักไม่น่าสนใจพอให้ใช้งานต่อเนื่อง",
-  process: "วางแผนอุปกรณ์ → ออกแบบ UI/CI ด้วย Figma → พัฒนา Frontend → ต่อวงจร Hardware (LCD, ESP32, Buttons) → เขียนโปรแกรมควบคุมเกม → สร้างเครื่องมือ Mapping เพลงแบบ JSON → เชื่อมต่อ Web Server เพื่อสรุปผลคะแนน",
+  techStack: ["C++ (Arduino)", "ESP32", "TFT_eSPI", "microSD (SD.h)", "JavaScript", "HTML / CSS", "Figma"],
+  summary:
+    "A physical rhythm game controller built on an ESP32 with a 3.2-inch TFT screen and four colored buttons, paired with a web app for picking songs and viewing scores. Made for the Physical Computing course at IT KMITL to help students train focused attention away from social media.",
+  problem:
+    "Short-form social media often breaks students' focus during study and deep work, while standard focus tools are rarely engaging enough to use every day.",
+  process:
+    "Planned hardware parts -> designed the web UI and brand in Figma -> built the frontend -> wired the ESP32, TFT LCD, SD adapter, and buttons -> wrote the C++ game and JSON song editor -> linked the board to the web app over Wi-Fi.",
   highlights: [
-    { label: "Microcontroller", value: "ESP32 Dual-Core", detail: "Migrated from UNO R4 for SPI LCD & Wi-Fi capabilities" },
-    { label: "Hit Window", value: "±40 ms", detail: "How early or late a press still counts" },
-    { label: "Beatmap Format", value: "Custom JSON", detail: "Web-based song mapper with direct SD card parsing (SD.h)" },
-    { label: "Physical Hardware", value: "TFT LCD + 4 Keys", detail: "Custom wired breadboard circuit with logic level shifting" },
+    { label: "Microcontroller", value: "ESP32", detail: "Replaced Arduino UNO R4 for TFT_eSPI, SD, and Wi-Fi support" },
+    { label: "Hit Grading", value: "50 / 150 / 400 ms", detail: "Perfect under 50 ms, Great under 150 ms, OK up to 400 ms" },
+    { label: "Hardware Setup", value: "3.2-inch TFT + 4 Keys", detail: "240x320 color screen, 4 push buttons, and microSD reader" },
+    { label: "Web Sync", value: "HTTP + mDNS", detail: "Browser connects to synchro.local for upload, play, and scores" },
   ],
   sections: [
     {
-      badge: "01 HARDWARE WIRING",
-      title: "Breadboard Engineering, ESP32 Pinout & Power Regulation",
-      subtitle: "การออกแบบและประกอบวงจรฮาร์ดแวร์จริง: การแชร์บัส SPI, การกรองแรงดัน และปุ่มกดเกมตู้",
-      content: "จุดเริ่มต้นของโปรเจกต์เดิมใช้บอร์ด Arduino UNO R4 แต่พบข้อจำกัดด้านหน่วยความจำและไลบรารีจอแสดงผล จึงตัดสินใจเปลี่ยนมาใช้ ESP32 Dual-Core ซึ่งมีประมวลผลสูงกว่าและมี Wi-Fi ในตัว\n\nความท้าทายหลักด้านอิเล็กทรอนิกส์คือการแชร์ SPI Bus เส้นเดียวกันระหว่างจอ TFT LCD และโมดูลอ่าน SD Card ซึ่งต้องการการสลับ Chip Select (CS Pins) อย่างรวดเร็ว พร้อมทั้งการจัดการแรงดันไฟฟ้าบน Breadboard Rail ให้มีเสถียรภาพ เพื่อไม่ให้หน้าจอขาวหรือรีเซ็ตเมื่อกดปุ่ม Arcade 4 ปุ่มพร้อมกัน",
-      image: "/images/Project/Synchro/84.webp",
-      imageCaption: "การต่อวงจรฮาร์ดแวร์บน Breadboard: เชื่อมต่อจอ TFT LCD SPI, โมดูล SD Card และชุดปุ่มกดเข้ากับ ESP32",
-      type: "cards",
-      items: [
-        {
-          tag: "MICROCONTROLLER",
-          title: "ESP32 Dual-Core Migration",
-          subtitle: "แก้คอขวด RAM ของ UNO R4",
-          description: "ขยายขีดความสามารถการคำนวณกราฟิก 60 FPS และการประมวลผลเครือข่าย Wi-Fi พร้อมกันบนชิปตัวเดียว",
-        },
-        {
-          tag: "SPI BUS SHARING",
-          title: "TFT LCD & SD Card CS",
-          subtitle: "การแชร์สายสัญญาณ SPI",
-          description: "จัดสรรพิน GPIO และคำนวณ Clock Frequency ไม่ให้การอ่านไฟล์เพลงจาก SD Card รบกวนสัญญาณภาพบนหน้าจอ",
-        },
-        {
-          tag: "POWER INTEGRITY",
-          title: "Decoupling Capacitor Filter",
-          subtitle: "ป้องกันไฟตกขณะกดปุ่ม",
-          description: "ใส่ตัวเก็บประจุช่วยกรองไฟเลี้ยงบน Breadboard ทำให้ระบบทำงานต่อเนื่องได้นานหลายชั่วโมงโดยไม่แฮงค์",
-        },
-        {
-          tag: "TACTILE FEEL",
-          title: "Debounced Arcade Pushbuttons",
-          subtitle: "ปุ่มกดเกมสไตล์อาร์เคด",
-          description: "ต่อวงจร Pull-up Resistor และเขียน Debounce Filter ใน C++ เพื่อป้องกันปุ่มลั่นและให้สัมผัสการกดที่แม่นยำ",
-        },
-      ],
-    },
-    {
-      badge: "02 EMBEDDED C++ ENGINE",
-      title: "Hit detection and drawing on the small screen",
-      subtitle: "การเขียนโค้ดภาษา C++ ควบคุมตรรกะเกมจังหวะและการแสดงผลกราฟิกบนจอ TFT LCD",
-      content: "ความสนุกของเกม Rhythm ขึ้นอยู่กับความแม่นยำของ Hit Window ระดับเสี้ยววินาที ระบบได้ใช้ประโยชน์จาก Hardware Timer Interrupts ของ ESP32 คำนวณความต่างเวลาระหว่างจังหวะโน้ตเพลงกับเวลาที่ผู้เล่นกดปุ่ม (Perfect: ±40ms, Good: ±80ms, Miss: >80ms)\n\nการเรนเดอร์กราฟิกใช้ไลบรารี TFT_eSPI วาดเส้นเลนและโน้ตที่เลื่อนลงมาด้วยเทคนิค Sprite Double Buffering เพื่อป้องกันปัญหาภาพกระพริบ (Screen Tearing) บนหน้าจอความละเอียดสี 16-bit",
-      image: "/images/Project/Synchro/86.png",
-      imageCaption: "หน้าจอแสดงผลการเล่นเกมจริงบน TFT LCD: แถบโน้ตเลื่อนลงตามจังหวะเพลงพร้อมคะแนนสะสมและคอมโบ",
-      type: "grid",
-      items: [
-        {
-          tag: "HIT WINDOW",
-          title: "±40 ms hit window",
-          subtitle: "การตรวจจับจังหวะแม่นยำสูง",
-          description: "จับเวลาด้วย `micros()` เปรียบเทียบตำแหน่งโน้ตกับจุด Judgement Line เพื่อตัดเกรดคะแนนอย่างเป็นธรรม",
-        },
-        {
-          tag: "TFT_eSPI",
-          title: "60 FPS Sprite Rendering",
-          subtitle: "กราฟิกลื่นไหลไร้การกระตุก",
-          description: "วาดโน้ตลง Sprite Buffer ในหน่วยความจำก่อนพ่นออกจอ SPI ในคำสั่งเดียว ทำให้ภาพเคลื่อนไหวเนียนตา",
-        },
-        {
-          tag: "AUDIO SYNC",
-          title: "Buzzer Frequency Synthesis",
-          subtitle: "เสียงตอบสนองจังหวะเพลง",
-          description: "สร้างเสียงบี๊บจังหวะเคาะตามบีตเพลงเพื่อเป็น Audio Feedback นำทางให้ผู้เล่นโฟกัสสายตาและหูพร้อมกัน",
-        },
-        {
-          tag: "COMBO SYSTEM",
-          title: "Streak Multiplier Engine",
-          subtitle: "ระบบคูณคะแนนสะสม",
-          description: "เมื่อกดจังหวะ Perfect ต่อเนื่อง ตัวคูณคะแนนจะเพิ่มขึ้น ช่วยสร้างแรงจูงใจให้ผู้เล่นรักษาสมาธิอย่างต่อเนื่อง",
-        },
-      ],
-    },
-    {
-      badge: "03 BEATMAP PIPELINE",
-      title: "Web-to-Device JSON Song Mapping & SD Card File Streaming",
-      subtitle: "เครื่องมือสร้างโน้ตเพลงผ่านเบราว์เซอร์ และการอ่านไฟล์ Beatmap จากการ์ดหน่วยความจำ",
-      content: "เพื่อไม่ให้เกมถูกจำกัดอยู่เพียงเพลงที่ฮาร์ดโค้ดไว้ ทีมงานได้พัฒนา Web Song Mapper ขึ้นบนเว็บเบราว์เซอร์ ผู้ใช้สามารถฟังเพลง กดแป้นพิมพ์เคาะจังหวะ และ Export โครงสร้างโน้ตออกมาเป็นไฟล์ JSON\n\nฝั่ง ESP32 จะมีสตรีมเมอร์ไลบรารี SD.h คอยอ่านและถอดรหัส JSON Payload จากการ์ด MicroSD ทีละบล็อก (Chunk-by-chunk) เพื่อประหยัด RAM ก่อนจะส่งข้อมูลเข้าสู่คิวโน้ตในเกม ทำให้รองรับการเพิ่มเพลงใหม่ได้อย่างไม่จำกัด",
+      title: "Hardware build and wiring fixes",
+      subtitle: "From Arduino UNO R4 to a working ESP32 cabinet",
+      content:
+        "The team started with an Arduino UNO R4, then switched to an ESP32 because combining the display library and web server was much easier on ESP32. The final build sits inside a custom mini arcade box made by teammates, holding an ESP32, a 3.2-inch TFT LCD, a microSD adapter, and four colored push buttons.\n\nWiring took several hardware fixes. The push buttons did not work at first because the breadboard power rail only fed half the board, and the SD card reader only mounted after switching its power from 3V to 5V.",
       image: "/images/Project/Synchro/88.png",
-      imageCaption: "การทดสอบการเชื่อมต่อและการอ่านข้อมูล Beatmap JSON จาก MicroSD Card บนตัวคอนโทรลเลอร์",
+      imageCaption:
+        "Documentation page listing the abstract and four hardware parts: ESP32, SD card adapter, four push buttons, and 3.2-inch TFT LCD (in Thai).",
       type: "cards",
       items: [
         {
-          tag: "WEB MAPPER",
-          title: "Interactive Beatmap Editor",
-          subtitle: "เครื่องมือสร้างเพลงบนเว็บ",
-          description: "ฟังเพลงและเคาะคีย์บอร์ดบันทึกโน้ต 4 เลนแบบเรียลไทม์ พร้อมปรับแต่งความเร็วการเลื่อนของโน้ต (Scroll Speed)",
+          tag: "BOARD",
+          title: "Move to ESP32",
+          description: "Replaced the Arduino UNO R4 so TFT_eSPI, SD.h, WiFi.h, and ESPmDNS could run together.",
         },
         {
-          tag: "COMPACT JSON",
-          title: "Lightweight JSON Schema",
-          subtitle: "รูปแบบข้อมูลขนาดกะทัดรัด",
-          description: "จัดเก็บ Timestamp (ms), Lane Index (0-3), และ Duration ทำให้ไฟล์เพลงมีขนาดเพียงไม่กี่กิโลไบต์",
+          tag: "STORAGE",
+          title: "Separate HSPI SD bus",
+          description: "Connected the microSD adapter on HSPI (pins 32, 19, 13, 4) with 5V power so card reads stay stable.",
         },
         {
-          tag: "SD STREAMER",
-          title: "Non-Blocking SD File Read",
-          subtitle: "อ่านไฟล์โดยไม่บล็อกการเล่น",
-          description: "อ่านข้อมูลล่วงหน้าเป็นบัฟเฟอร์ขนาดเล็ก ป้องกันปัญหากระตุกขณะที่เพลงกำลังเล่นด้วยความเร็วสูง",
+          tag: "POWER",
+          title: "Breadboard rail fix",
+          description: "Bridged power across both halves of the breadboard so all four INPUT_PULLUP buttons (pins 25, 26, 27, 14) respond.",
         },
         {
-          tag: "EXTENSIBILITY",
-          title: "Plug-and-Play Song Packs",
-          subtitle: "เพิ่มเพลงใหม่ง่ายดาย",
-          description: "ผู้เล่นเพียงคัดลอกไฟล์เพลงและ Beatmap ใส่ MicroSD Card ก็สามารถเลือกเล่นเพลงใหม่บนเครื่องได้ทันที",
+          tag: "CONTROLS",
+          title: "Four colored buttons",
+          description: "Edge detection in C++ checks each press once per lane so holding a button does not trigger extra hits.",
         },
       ],
     },
     {
-      badge: "04 FOCUS & DEEP WORK",
-      title: "Embedded Web Server & Concentration Analytics Sync",
-      subtitle: "การผสานฮาร์ดแวร์เข้ากับเว็บแอปพลิเคชัน เพื่อส่งเสริมสมาธิและการทำงานอย่างมีสมาธิ (Deep Work)",
-      content: "โจทย์ทางสังคมของ SYNCHRO คือการแก้อาการหลุดโฟกัสและสมาธิสั้นจากการไถฟีดโซเชียลมีเดีย ตัวบอร์ด ESP32 ได้รัน Embedded Web Server (WiFi.h) ให้ผู้ใช้สามารถเปิดเบราว์เซอร์บนมือถือหรือคอมพิวเตอร์เพื่อเชื่อมต่อกับตัวเครื่องได้โดยตรง\n\nหน้าเว็บจะแสดงแดชบอร์ดสถิติการฝึกสมาธิ: ความแม่นยำในการรักษาจังหวะ (Accuracy %), ระยะเวลาที่โฟกัสต่อเนื่อง (Focus Duration), และกราฟพัฒนาการทางสมาธิ เพื่อเปลี่ยนการฝึกจิตใจให้เป็นประสบการณ์ที่จับต้องได้และสนุกสนาน",
-      image: "/images/Project/Synchro/SYNCHROPoster.webp",
-      imageCaption: "โปสเตอร์แสดงภาพรวมโปรเจกต์ SYNCHRO: อุปกรณ์คอนโทรลเลอร์เกมจังหวะเพื่อการฝึกสมาธิและวิเคราะห์ผลผ่านเว็บ",
+      title: "Embedded C++ rhythm engine",
+      subtitle: "Four falling lanes drawn on a 240x320 TFT screen",
+      content:
+        "The ESP32 firmware runs a four-state loop: menu, 3-second countdown, gameplay, and results. Every 10 ms during play, it draws all active notes into an 8-bit TFT_eSprite buffer and pushes the full frame to the screen to avoid flicker.\n\nTiming uses millis() against each note's target time from the JSON chart, up to 200 tiles per song. Hits count as Perfect under 50 ms, Great under 150 ms, and OK up to 400 ms; pressing with no note in range or letting a note pass counts as a Miss.",
+      image: "/images/Project/Synchro/91.png",
+      imageCaption: "Live run showing the laptop web app beside the physical cabinet displaying four falling note lanes on the TFT screen.",
       type: "grid",
       items: [
         {
-          tag: "WEB SERVER",
-          title: "ESP32 Local Web Portal",
-          subtitle: "เชื่อมต่อเว็บตรงไม่ต้องผ่านคลาวด์",
-          description: "ESP32 ปล่อยสัญญาณ Wi-Fi SoftAP หรือเชื่อมเครือข่ายวงเดียวกันเพื่อให้ผู้ใช้เปิดดูผลคะแนนผ่านเบราว์เซอร์",
+          tag: "TIMING",
+          title: "Four-tier hit window",
+          description: "Compares millis() press time to each note: Perfect (<50 ms), Great (<150 ms), OK (<=400 ms), or Miss.",
         },
         {
-          tag: "FOCUS TRACKER",
-          title: "Deep Work Analytics",
-          subtitle: "บันทึกเวลาและสมาธิสะสม",
-          description: "สรุปผลระยะเวลาที่ผู้ใช้สามารถคงความจดจ่ออยู่กับเกมจังหวะโดยไม่ละสายตาไปหามือถือหรือการแจ้งเตือน",
+          tag: "DISPLAY",
+          title: "8-bit sprite rendering",
+          description: "Draws the four lanes, falling bars, and hit line into a 240x320 TFT_eSprite before pushing each frame.",
         },
         {
-          tag: "TEAM ROLE",
-          title: "Web Backend & Arduino Dev",
-          subtitle: "ความรับผิดชอบในทีม 4 คน",
-          description: "รับผิดชอบด้านการเขียนโค้ด C++ บน ESP32, การจัดการหน่วยความจำ SD Card, และการเชื่อมต่อ Web Server Handshaking",
+          tag: "STATES",
+          title: "Four-state game loop",
+          description: "Moves cleanly from Waiting to Start, through a 3-second countdown and live play, to the on-device summary.",
         },
         {
-          tag: "AWARD & SHOWCASE",
-          title: "Physical Computing 2025",
-          subtitle: "โครงงานฮาร์ดแวร์ระดับคณะ",
-          description: "จัดแสดงผลงานคอนโทรลเลอร์ที่ประกอบขึ้นจริงพร้อมการสาธิตการเล่นสดในงานนิทรรศการของภาควิชา",
+          tag: "AUDIO",
+          title: "Synced browser audio",
+          description: "After /play starts the 3-second countdown on the ESP32, the web app waits 3 seconds and plays the MP3 track.",
         },
       ],
+    },
+    {
+      title: "Web song editor and uploads",
+      subtitle: "Creating JSON beatmaps and sending them to microSD",
+      content:
+        "To avoid hardcoding songs in firmware, the team built a browser Song Creator. A player loads an audio file, places tap or hold notes across a 4-column grid stepped at 200 ms per row, and exports a JSON beatmap.\n\nSong packages (MP3, JSON, and cover image) can be bundled as a ZIP in the dashboard. When a song is not yet on the controller, the browser uploads each file to POST /upload, and the ESP32 writes it to the microSD card in 512-byte buffers.",
+      image: "/images/Project/Synchro/86.png",
+      imageCaption: "Song Creator web editor with audio upload, four-lane note grid, tap and hold modes, and JSON export.",
+      type: "cards",
+      items: [
+        {
+          tag: "EDITOR",
+          title: "Four-lane beatmap grid",
+          description: "Scrolls with audio playback so creators can click to place tap notes or drag for hold notes.",
+        },
+        {
+          tag: "FORMAT",
+          title: "Simple JSON chart",
+          description: "Stores song metadata and a sorted array of notes with press time in milliseconds and lane slot (1 to 4).",
+        },
+        {
+          tag: "UPLOAD",
+          title: "HTTP to microSD",
+          description: "POST /upload sanitizes filenames, creates a song folder, and writes incoming bytes in 512-byte chunks.",
+        },
+        {
+          tag: "LIBRARY",
+          title: "Built-in and custom songs",
+          description: "Ships with three built-in charts and supports uploading new ZIP song packs from the dashboard.",
+        },
+      ],
+    },
+    {
+      title: "Local Wi-Fi portal and scores",
+      subtitle: "Connecting the web app directly to synchro.local",
+      content:
+        "The ESP32 joins Wi-Fi, runs a WiFiServer on port 80, and advertises synchro.local through ESPmDNS. The web app checks GET /handshake to verify the connection and list songs on the SD card, storing the device address in a cookie.\n\nWhen a song finishes, the web app redirects to the Game Result page, calls GET /getresult, and computes a weighted accuracy score (OK 0.5, Great 0.8, Perfect 1.0) saved to cookie-based score history.",
+      image: "/images/Project/Synchro/92.png",
+      imageCaption: "Photo of the Game Result page after a run, showing 38% accuracy and counts for Miss, Okay, Great, and Perfect.",
+      type: "grid",
+      items: [
+        {
+          tag: "HANDSHAKE",
+          title: "Local mDNS discovery",
+          description: "GET /handshake confirms the ESP32 is online, reports SD card status, and returns the song folder list.",
+        },
+        {
+          tag: "PLAYBACK",
+          title: "Remote song start",
+          description: "GET /play?song=<name> loads the JSON chart from microSD and starts the 3-second countdown on both sides.",
+        },
+        {
+          tag: "SCORING",
+          title: "Result and history view",
+          description: "GET /getresult returns Miss, OK, Great, and Perfect counts, which the browser grades and stores in cookies.",
+        },
+        {
+          tag: "TEAM SPLIT",
+          title: "Four-person team build",
+          description: "Two members handled ESP32 firmware and the web backend link, while two built the web frontend, poster, and cabinet.",
+        },
+      ],
+    },
+    {
+      title: "Known limits",
+      subtitle: "Trade-offs noted in the project repository",
+      content:
+        "• Audio plays from the browser instead of the ESP32 hardware because audio module limits blocked direct on-board playback.\n• The firmware parses up to 200 notes per JSON chart (MAX_TILES = 200) and treats hold notes as tap presses on the device.\n• Score updates are fetched after a song ends rather than streamed live, and score history is stored in browser cookies.",
+      image: "/images/Project/Synchro/84.webp",
+      imageCaption: "Connect to ESP32 dialog shown on the web app before the browser completes the handshake.",
+      type: "callout",
     },
   ],
-  result: "สร้างเครื่องคอนโทรลเลอร์ Rhythm Game บน ESP32 ที่ทำงานร่วมกับ Web Application สำเร็จ รองรับการเล่นเพลงผ่าน MicroSD Card โดยนับจังหวะที่กดเร็วหรือช้าไม่เกิน ±40 ms และจัดแสดงในนิทรรศการวิชาการ",
+  result:
+    "Built and demonstrated a working ESP32 rhythm controller with a 3.2-inch TFT screen, four push buttons, microSD beatmap storage, and a Wi-Fi web app for song editing and score tracking for Physical Computing 2025 at IT KMITL.",
   gallery: [
     "/images/Project/Synchro/preview-gallery.webp",
-    "/images/Project/Synchro/SYNCHROPoster.webp",
     "/images/Project/Synchro/84.webp",
-    "/images/Project/Synchro/85.webp",
     "/images/Project/Synchro/86.png",
     "/images/Project/Synchro/87.webp",
     "/images/Project/Synchro/88.png",
-    "/images/Project/Synchro/89.png",
-    "/images/Project/Synchro/90.png",
     "/images/Project/Synchro/91.png",
     "/images/Project/Synchro/92.png",
   ],
+  captions: {
+    "/images/Project/Synchro/preview-gallery.webp":
+      "Synchro web home page showing the physical mini arcade cabinet next to the project introduction (in Thai).",
+    "/images/Project/Synchro/84.webp":
+      "Connect to ESP32 dialog shown on the web app before the browser completes the handshake.",
+    "/images/Project/Synchro/86.png":
+      "Song Creator web editor with audio upload, four-lane note grid, tap and hold modes, and JSON export.",
+    "/images/Project/Synchro/87.webp":
+      "Game Result page before a run, showing score percentage, four judgement counters, and score history.",
+    "/images/Project/Synchro/88.png":
+      "Documentation page listing the abstract and four hardware parts: ESP32, SD card adapter, four push buttons, and 3.2-inch TFT LCD (in Thai).",
+    "/images/Project/Synchro/91.png":
+      "Live run showing the laptop web app beside the physical cabinet displaying four falling note lanes on the TFT screen.",
+    "/images/Project/Synchro/92.png":
+      "Photo of the Game Result page after a run, showing 38% accuracy and counts for Miss, Okay, Great, and Perfect.",
+  },
   liveUrl: "https://ganksterphy.github.io/Synchro/",
   videoUrl: "https://www.youtube.com/watch?v=TF4fjew09xc",
   githubUrl: "https://github.com/GANKSTERPHY/Synchro",

@@ -16,9 +16,11 @@ const look: Record<string, { short: string; palette: Palette }> = {
   "drive-kmitl": { short: "Drive@KMITL", palette: "pink" },
   synchro: { short: "Synchro", palette: "teal" },
   "redbull-f1-verstappen": { short: "Red Bull F1", palette: "red" },
-  "detect-cheat": { short: "สืบ-ล่า-โกง", palette: "yellow" },
-  "criminal-mind": { short: "ห้วงลึกภายในจิตใจ", palette: "lime" },
-  "there-there-my-dear": { short: "ขวัญเอ้ย ขวัญมา", palette: "orange" },
+  "detect-cheat": { short: "DETEC-CHEAT", palette: "yellow" },
+  "criminal-mind": { short: "Criminal Minds", palette: "lime" },
+  "camera-backr-exit": { short: "CameraBackRExit", palette: "yellow" },
+  "hd2d-explorer": { short: "HD2D Explorer", palette: "teal" },
+  "there-there-my-dear": { short: "There, There, My Dear", palette: "orange" },
 };
 
 /** The six projects to open first, in this order. */
@@ -55,7 +57,7 @@ export const paletteOf = (path: string): Palette => {
   const slug = path.match(/^\/projects\/([^/?#]+)/)?.[1];
   if (slug) return lookOf(slug).palette;
   const page = path.split(/[?#]/)[0];
-  return ({ "/about": "blue", "/projects": "lime", "/mini-work": "orange", "/activities": "teal", "/resume": "paper" } as Record<string, Palette>)[page] ?? "red";
+  return ({ "/about": "blue", "/projects": "lime", "/mini-work": "orange", "/workflows": "yellow", "/activities": "teal", "/resume": "paper" } as Record<string, Palette>)[page] ?? "red";
 };
 
 const highlight = (slug: string, label: string) => {
@@ -121,9 +123,17 @@ export const likes = {
   ],
 };
 
-export const miniWorks = [
+/** Small pieces that are not a project page. `alt` and `action` are set when a piece is not a Figma file. */
+export const miniWorks: { name: string; image: string; href: string; alt?: string; action?: string }[] = [
   { name: "Sign up", image: "/images/miniwork/Challenge1 SignUp.png", href: "https://www.figma.com/design/ygyd83HIavVHj9Id7i0tIz/Design-challenge01?node-id=0-1" },
   { name: "Onboarding spotlight", image: "/images/miniwork/Challenge2 Onboarding spotlight.webp", href: "https://www.figma.com/design/EhXJEMz5R40cT9YnEGa5Ki/Design-challenge02-Onboarding--spotlight-?node-id=0-1" },
   { name: "Entering data", image: "/images/miniwork/Design challenge03 Entering data.webp", href: "https://www.figma.com/design/12kUTYNxw1FN7LTPdjKrnB/Design-challenge03-Entering-data?node-id=0-1" },
   { name: "Duolingo clone", image: "/images/miniwork/Clone Duolingo.png", href: "https://www.figma.com/design/nQOAaMnfTuXVm8NKG19N0T/Duolingo-%E0%B8%95%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%99?node-id=1-3" },
+  {
+    name: "3D showreel",
+    image: "/images/miniwork/showreel-3d.webp",
+    href: "https://www.youtube.com/watch?v=geVy831BZz8",
+    alt: "The monster from my animation project, textured and as a wireframe",
+    action: "Watch on YouTube (1:37): modeling, textures and light",
+  },
 ];

@@ -13,6 +13,7 @@ const links = [
   ["/", "Home"],
   ["/about", "About"],
   ["/projects", "Project"],
+  ["/workflows", "Workflows"],
   ["/mini-work", "Mini Work"],
   ["/activities", "Activities"],
   ["/resume", "Resume"],

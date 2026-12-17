@@ -10,9 +10,10 @@ const { projects } = await import("../../src/data/projects.ts");
 const { diagrams } = await import("../../src/data/diagrams.ts");
 const { album } = await import("../../src/data/pictures.ts");
 
-const LEADS = ["gumon-monstask", "pilot-shortlink", "contextforge", "lorcana-cloud-playlab", "tawan-os-agent-harness", "chao-dom"];
-// Thai names that may stay in Thai. Empty: no lead entry needs one today.
-const ALLOWED_THAI = [];
+const sources = readdirSync(`${root}src`, { recursive: true })
+  .filter((f) => /\.(tsx?|css)$/.test(f))
+  .map((f) => [f, readFileSync(`${root}src/${f}`, "utf8")]);
+
 
 const bySlug = (slug) => {
   const entry = projects.find((p) => p.slug === slug);
@@ -20,13 +21,23 @@ const bySlug = (slug) => {
   return entry;
 };
 
-for (const slug of LEADS) {
-  test(`${slug} has no Thai text`, () => {
-    let text = JSON.stringify(bySlug(slug));
-    for (const name of ALLOWED_THAI) text = text.replaceAll(name, "");
-    assert.deepEqual(text.match(/[\u0E00-\u0E7F][^"]{0,40}/g) ?? [], []);
-  });
+// The site is in English (Tawan, 2026-12-17). My own name is the only Thai text.
+test("no Thai text anywhere in src", () => {
+  const hits = sources.flatMap(([f, text]) => (text.replaceAll("ธนัทภัทร พรหมทอง", "").match(/[\u0E00-\u0E7F][^"\n]{0,40}/g) ?? []).slice(0, 1).map((m) => `${f}: ${m}`));
+  assert.deepEqual(hits, []);
+});
 
+test("the projects Tawan asked for are there, with the roles Tawan confirmed (2026-12-17)", () => {
+  const developer = ["detect-cheat", "criminal-mind"];
+  for (const slug of developer) assert.match(bySlug(slug).role, /developer/i, slug);
+  for (const slug of developer) assert.match(bySlug(slug).myPart.join(" "), /all (the )?(game )?systems|every (game )?system/i, slug);
+  const tea = bySlug("nose-tea-case-competition");
+  assert.equal(tea.team, "3 people");
+  assert.doesNotMatch(tea.myPart.join(" "), /budget|sales|break-even|projection|cost/i, "a teammate did the business figures");
+  for (const slug of ["camera-backr-exit", "hd2d-explorer"]) bySlug(slug);
+});
+
+for (const { slug } of projects) {
   test(`${slug} explains itself with at least 6 pictures, all captioned or in a titled section`, () => {
     const p = bySlug(slug);
     const inSections = (p.sections ?? []).flatMap((s) => [s.image, ...(s.items ?? []).map((i) => i.image)]).filter(Boolean);
@@ -47,6 +58,20 @@ for (const slug of LEADS) {
     assert.deepEqual(images.filter((i) => i.includes("&")), []);
   });
 }
+
+const { workflows } = await import("../../src/data/workflows.ts");
+test("workflows say what is my own, what was measured and what does not work", () => {
+  assert.ok(workflows.length >= 5, `${workflows.length} workflows`);
+  for (const w of workflows) {
+    assert.ok(w.steps.length >= 4 && w.steps.length <= 8, `${w.id}: steps`);
+    assert.ok(w.parts.some((p) => p.by === "own"), `${w.id}: a part of my own`);
+    assert.ok(w.learned.length >= 2 && w.limits, `${w.id}: lessons and limits`);
+    assert.ok(w.shots.every((s) => s.caption && s.alt && existsSync(`${root}public${s.src}`)), `${w.id}: pictures`);
+    assert.deepEqual(w.madeWith.filter((s) => !projects.some((p) => p.slug === s)), [], `${w.id}: projects`);
+  }
+  // Private machine details stay off the site.
+  assert.doesNotMatch(JSON.stringify(workflows), /[A-Z]:[\\/]|Users[\\/]|127\.0\.0\.1|localhost:\d|:\d{4}\b|sk-|ghp_|@gmail/i);
+});
 
 // Each pattern was on the site until 2026-12-16 and its source says otherwise.
 const CONTRADICTED = {
@@ -83,9 +108,6 @@ test("pages outside the case studies do not repeat those claims", () => {
   assert.deepEqual(hits, []);
 });
 
-const sources = readdirSync(`${root}src`, { recursive: true })
-  .filter((f) => /\.(tsx?|css)$/.test(f))
-  .map((f) => [f, readFileSync(`${root}src/${f}`, "utf8")]);
 
 test("every project has its ink banner, small enough for a tile", () => {
   for (const { slug } of projects) {
