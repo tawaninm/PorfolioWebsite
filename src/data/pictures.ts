@@ -76,5 +76,8 @@ export function album(project: Project): Shot[] {
   const { short } = lookOf(project.slug);
   return [...new Set(project.gallery)]
     .filter((src) => !used.has(src))
-    .map((src, i) => ({ src, caption: captions[src], alt: captions[src] ?? `${short}, picture ${i + 1}` }));
+    .map((src, i) => {
+      const caption = project.captions?.[src] ?? captions[src];
+      return { src, caption, alt: caption ?? `${short}, picture ${i + 1}` };
+    });
 }

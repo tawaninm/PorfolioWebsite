@@ -1,11 +1,12 @@
-// Checks that every image path referenced in src/data/projects.ts exists under public/.
+// Checks that every image path referenced in src/data exists under public/.
 // Usage: node tests/smoke/check-images.mjs
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const source = readFileSync(join(root, "src/data/projects.ts"), "utf8");
+const data = join(root, "src/data");
+const source = readdirSync(data, { recursive: true }).filter((f) => f.endsWith(".ts")).map((f) => readFileSync(join(data, f), "utf8")).join("\n");
 const paths = [...new Set(source.match(/"\/[^"]+\.(?:png|jpe?g|webp|gif|svg|avif)"/gi) || [])].map((p) => p.slice(1, -1));
 
 let missing = 0;
