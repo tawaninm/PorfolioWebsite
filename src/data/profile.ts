@@ -85,6 +85,18 @@ export const experience: Experience[] = [
     link: "/projects/gumon-monstask",
   },
   {
+    id: "ta-visual-design",
+    role: "Teaching Assistant, Visual Design Fundamentals for Interactive Media",
+    company: "School of Information Technology, KMITL",
+    dates: "Dec 2026 – Apr 2027",
+    summary: "Grade theory homework and run Adobe Illustrator lab work.",
+    achievements: [
+      "Grade theory homework on visual design principles.",
+      "Run Adobe Illustrator lab work for the course.",
+    ],
+    tech: ["Adobe Illustrator", "Visual design", "Grading"],
+  },
+  {
     id: "ta-oop",
     role: "Teaching Assistant, Object-Oriented Programming (Java)",
     company: "School of Information Technology, KMITL",
@@ -107,18 +119,6 @@ export const experience: Experience[] = [
       "Graded linear algebra homework, including vector space proofs, against the course solutions.",
     ],
     tech: ["Linear algebra", "Grading"],
-  },
-  {
-    id: "ta-visual-design",
-    role: "Teaching Assistant, Visual Design Fundamentals for Interactive Media",
-    company: "School of Information Technology, KMITL",
-    dates: "Dec 2026 – Apr 2027",
-    summary: "Grade theory homework and run Adobe Illustrator lab work.",
-    achievements: [
-      "Grade theory homework on visual design principles.",
-      "Run Adobe Illustrator lab work for the course.",
-    ],
-    tech: ["Adobe Illustrator", "Visual design", "Grading"],
   },
   {
     id: "itcamp22",
