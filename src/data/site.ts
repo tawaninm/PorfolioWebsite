@@ -80,7 +80,7 @@ export const panels = [
   { word: "Draw", text: `${highlight("gumon-monstask", "Design tokens")} design tokens for Gumon`, image: "/ink/p-draw.webp", href: "/projects/gumon-monstask" },
   { word: "Build", text: `${highlight("contextforge", "REST endpoints")} REST endpoints in ContextForge`, image: "/ink/p-build.webp", href: "/projects/contextforge" },
   { word: "Test", text: `${highlight("pilot-shortlink", "Contract tests")} contract tests pass on two backends`, image: "/ink/p-test.webp", href: "/projects/pilot-shortlink" },
-  { word: "Teach", text: "100+ first-year students in Java OOP labs", image: "/ink/p-teach.webp", href: "/about" },
+  { word: "Teach", text: "TA for 3 courses, from Java OOP to visual design", image: "/ink/p-teach.webp", href: "/about" },
 ];
 
 export interface Proof {

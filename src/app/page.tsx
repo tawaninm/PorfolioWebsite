@@ -29,7 +29,7 @@ export default function Home() {
           </div>
           <div>
             <dt>Teaching</dt>
-            <dd>TA for Java OOP, 100+ first-year students</dd>
+            <dd>TA for 3 IT courses: Java OOP, Math for IT, Visual Design</dd>
           </div>
           <div>
             <dt>School</dt>

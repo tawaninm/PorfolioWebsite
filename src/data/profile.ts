@@ -88,14 +88,37 @@ export const experience: Experience[] = [
     id: "ta-oop",
     role: "Teaching Assistant, Object-Oriented Programming (Java)",
     company: "School of Information Technology, KMITL",
-    dates: "Nov 2025 – Present",
+    dates: "Nov 2025 – Apr 2026",
     summary:
-      "Review weekly lab submissions for 100+ first-year IT students and ask conceptual questions that check and strengthen their understanding of OOP.",
+      "Reviewed weekly lab submissions for 100+ first-year IT students and asked conceptual questions that checked and strengthened their understanding of OOP.",
     achievements: [
-      "Review weekly code submissions and give 1-on-1 feedback to 100+ first-year IT students on OOP principles and debugging.",
-      "Run weekly Q&A sessions that explain software design patterns with simple mental models.",
+      "Reviewed weekly code submissions and gave 1-on-1 feedback to 100+ first-year IT students on OOP principles and debugging.",
+      "Ran weekly Q&A sessions that explained software design patterns with simple mental models.",
     ],
     tech: ["Java", "OOP", "Git", "Mentoring"],
+  },
+  {
+    id: "ta-math",
+    role: "Teaching Assistant, Mathematics for Information Technology",
+    company: "School of Information Technology, KMITL",
+    dates: "Jun 2026 – Aug 2026",
+    summary: "Graded linear algebra homework for the Mathematics for IT course.",
+    achievements: [
+      "Graded linear algebra homework, including vector space proofs, against the course solutions.",
+    ],
+    tech: ["Linear algebra", "Grading"],
+  },
+  {
+    id: "ta-visual-design",
+    role: "Teaching Assistant, Visual Design Fundamentals for Interactive Media",
+    company: "School of Information Technology, KMITL",
+    dates: "Dec 2026 – Apr 2027",
+    summary: "Grade theory homework and run Adobe Illustrator lab work.",
+    achievements: [
+      "Grade theory homework on visual design principles.",
+      "Run Adobe Illustrator lab work for the course.",
+    ],
+    tech: ["Adobe Illustrator", "Visual design", "Grading"],
   },
   {
     id: "itcamp22",

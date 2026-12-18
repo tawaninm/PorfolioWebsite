@@ -18,7 +18,7 @@ test("facts match the Master CV", () => {
   assert.equal(education[0].dates, "Aug 2024 – Present");
   const dates = Object.fromEntries(experience.map((e) => [e.id, e.dates]));
   assert.equal(dates.gumon, "Jun – Aug 2026");
-  assert.equal(dates["ta-oop"], "Nov 2025 – Present");
+  assert.equal(dates["ta-oop"], "Nov 2025 – Apr 2026");
   assert.equal(dates.itcamp22, "Apr 29 – May 2, 2026");
   assert.equal(dates.openhouse, "Nov 28 – 29, 2025");
   assert.equal(dates["code-genius"], "Feb 2026 – Present");

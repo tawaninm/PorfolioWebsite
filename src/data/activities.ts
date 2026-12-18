@@ -86,7 +86,7 @@ export const activities: Activity[] = [
     id: "java-ta",
     name: "Java OOP Teaching Assistant",
     type: "training",
-    date: "28 Nov 2025 - 13 Mar 2026",
+    date: "28 Nov 2025 - Apr 2026",
     description: "Worked as a Teaching Assistant for Object-Oriented Programming in Java. Helped the lecturer grade lab work, asked conceptual questions, and helped students understand OOP principles in class.",
     organizer: "School of Information Technology, KMITL",
     image: "/images/ACTIVITIES/Java OOP Teaching Assistant.jpeg",
