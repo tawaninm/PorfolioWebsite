@@ -3,8 +3,9 @@ import PageHero from "@/components/ink/PageHero";
 import { Fill } from "@/components/ink/Picture";
 import { profile } from "@/data/profile";
 import { miniWorks } from "@/data/site";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: `Mini Work | ${profile.name}`, description: "Short UI exercises in Figma and a 3D showreel." };
+export const metadata: Metadata = share(`Mini Work | ${profile.name}`, "Short UI exercises in Figma and a 3D showreel.");
 
 export default function MiniWorkPage() {
   return (

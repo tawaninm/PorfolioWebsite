@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anybody, IBM_Plex_Sans_Thai_Looped } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { share } from "@/lib/share";
 import CutIn from "@/components/ink/CutIn";
 import Footer from "@/components/ink/Footer";
 import InkTrail from "@/components/ink/InkTrail";
@@ -14,9 +15,24 @@ const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const plex = IBM_Plex_Sans_Thai_Looped({ subsets: ["latin", "thai"], weight: ["500", "700"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
-  title: `${profile.name} | Software, AI & UX/UI Portfolio`,
-  description: `Portfolio of ${profile.name} (${profile.thaiName}), ${profile.standing.toLowerCase()} IT student at KMITL: UX/UI design, full-stack web apps, QA and AI tools.`,
+  metadataBase: new URL(profile.website),
+  ...share(
+    `${profile.name} | Software, AI & UX/UI Portfolio`,
+    `Portfolio of ${profile.name} (${profile.thaiName}), ${profile.standing.toLowerCase()} IT student at KMITL: UX/UI design, full-stack web apps, QA and AI tools.`,
+  ),
 };
+
+/** Who the site is about, for search engines. Every value is a fixed string from profile.ts; "<" is escaped so no value can close the script tag. */
+const person = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.thaiName,
+  url: profile.website,
+  jobTitle: profile.headline,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "King Mongkut's Institute of Technology Ladkrabang" },
+  sameAs: [profile.github, profile.linkedin],
+}).replace(/</g, "\\u003c");
 
 // maximumScale is left out: blocking pinch-zoom breaks WCAG 1.4.4
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -29,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning className={`${anybody.variable} ${plex.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: beforePaint }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: person }} />
       </head>
       <body>
         <a className="skip" href="#main">

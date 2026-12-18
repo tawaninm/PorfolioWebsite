@@ -184,6 +184,24 @@ for (const path of ["/", "/projects/gumon-monstask", RESUME_PDFS[0]]) {
   check(`${path} turns off camera, microphone and location`, /camera=\(\)/.test(h("permissions-policy")) && /geolocation=\(\)/.test(h("permissions-policy")));
 }
 
+// Search and sharing: robots, sitemap, share pictures, structured data
+const robots = await get("/robots.txt");
+check("/robots.txt allows the site and names the sitemap", robots.status === 200 && /Allow: \//.test(robots.html) && robots.html.includes("/sitemap.xml"));
+const sitemap = await get("/sitemap.xml");
+const mapped = [...sitemap.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+check("/sitemap.xml lists every page and project", sitemap.status === 200 && ["/", "/workflows", "/resume", ...slugs.map((s) => `/projects/${s}`)].every((p) => mapped.includes(p)), `${mapped.length} urls`);
+const meta = (html, prop) => html.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]+)"`))?.[1];
+for (const [path, html] of [["/", home.html], [`/projects/${SLUG}`, caseStudy.html]]) {
+  const image = meta(html, "og:image");
+  const res = image ? await fetch(base + new URL(image.replace(/&amp;/g, "&")).pathname) : null;
+  check(`${path} has a share title, card and picture`, Boolean(meta(html, "og:title")) && meta(html, "twitter:card") === "summary_large_image" && res?.ok && res.headers.get("content-type") === "image/jpeg", image ?? "no og:image");
+}
+check(`/projects/${SLUG} shares its own picture`, meta(caseStudy.html, "og:image")?.endsWith(`/og/${SLUG}.jpg`));
+const ld = home.html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+let person = null;
+try { person = JSON.parse(ld ?? ""); } catch {}
+check("home describes Tawan as a Person in JSON-LD", person?.["@type"] === "Person" && person?.name === "Thanatpat Promthong" && person?.sameAs?.length >= 2);
+
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} passed`);
 process.exit(failed ? 1 : 0);

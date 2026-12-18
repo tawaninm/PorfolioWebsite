@@ -6,11 +6,9 @@ import { projects } from "@/data/projects";
 import { awards, languages, resumeTracks, skillGroups } from "@/data/resume";
 import { tiles } from "@/data/site";
 import { plain, th } from "@/lib/text";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = {
-  title: `Resume | ${profile.name}`,
-  description: `${profile.internshipTerms}, ${plain(profile.internshipWindow)}.`,
-};
+export const metadata: Metadata = share(`Resume | ${profile.name}`, `${profile.internshipTerms}, ${plain(profile.internshipWindow)}.`);
 
 /** One row of the sheet: name and dates on the left, what was done on the right. */
 function Row({ title, when, children }: { title: string; when?: string[]; children: ReactNode }) {

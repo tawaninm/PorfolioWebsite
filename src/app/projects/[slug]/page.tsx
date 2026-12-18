@@ -9,9 +9,10 @@ import Viewer from "@/components/ink/Viewer";
 import TokenExplorer from "@/components/project-detail/TokenExplorer";
 import { diagrams, type Diagram as DiagramData } from "@/data/diagrams";
 import { album } from "@/data/pictures";
-import { displayUrl } from "@/data/profile";
+import { displayUrl, profile } from "@/data/profile";
 import { projects, type ProjectSection } from "@/data/projects";
 import { lookOf, tiles } from "@/data/site";
+import { share } from "@/lib/share";
 import { plain, th } from "@/lib/text";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: `${plain(project.title)} | Portfolio`, description: plain(project.summary) } : { title: "Project not found" };
+  return project ? share(`${plain(project.title)} | ${profile.name}`, plain(project.summary), `/og/${project.slug}.jpg`) : { title: "Project not found" };
 }
 
 /** Project text uses lines that start with a bullet sign for lists; everything else is a paragraph. */

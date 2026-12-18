@@ -5,8 +5,9 @@ import { profile } from "@/data/profile";
 import { categoryLabels } from "@/data/projects";
 import { tiles } from "@/data/site";
 import { plain } from "@/lib/text";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: `Projects | ${profile.name}`, description: "Projects in UX/UI, web, QA, AI and games." };
+export const metadata: Metadata = share(`Projects | ${profile.name}`, "Projects in UX/UI, web, QA, AI and games.");
 
 export default function ProjectsPage() {
   return (

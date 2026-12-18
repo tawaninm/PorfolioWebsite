@@ -5,8 +5,9 @@ import { Fill } from "@/components/ink/Picture";
 import { education, experience, profile } from "@/data/profile";
 import { likes, photos } from "@/data/site";
 import { plain } from "@/lib/text";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: `About | ${profile.name}`, description: "Experience, education and teaching." };
+export const metadata: Metadata = share(`About | ${profile.name}`, "Experience, education and teaching.");
 
 export default function AboutPage() {
   return (

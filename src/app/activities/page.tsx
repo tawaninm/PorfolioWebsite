@@ -4,8 +4,9 @@ import Viewer from "@/components/ink/Viewer";
 import Wall from "@/components/ink/Wall";
 import { activities, typeLabel } from "@/data/activities";
 import { profile } from "@/data/profile";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: `Activities | ${profile.name}`, description: "Camps, workshops, teaching and part-time work." };
+export const metadata: Metadata = share(`Activities | ${profile.name}`, "Camps, workshops, teaching and part-time work.");
 
 export default function ActivitiesPage() {
   return (

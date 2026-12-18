@@ -6,11 +6,9 @@ import Viewer from "@/components/ink/Viewer";
 import { profile } from "@/data/profile";
 import { lookOf } from "@/data/site";
 import { workflows, type Workflow } from "@/data/workflows";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = {
-  title: `AI Workflows | ${profile.name}`,
-  description: "How I work with AI agents on 3D models, pixel art, pictures, web apps and small jobs: the steps, the tools, the lessons and the limits.",
-};
+export const metadata: Metadata = share(`AI Workflows | ${profile.name}`, "How I work with AI agents on 3D models, pixel art, pictures, web apps and small jobs: the steps, the tools, the lessons and the limits.");
 
 function Parts({ title, parts }: { title: string; parts: Workflow["parts"] }) {
   if (!parts.length) return null;
