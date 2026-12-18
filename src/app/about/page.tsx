@@ -18,7 +18,7 @@ export default function AboutPage() {
         <p>
           At Gumon Technology I redesigned the MonsTask app with my mentor, wrote 32 UX/UI requirements for the Business Analyst, and set up a structure of 121 design tokens for the company&apos;s first design system.
         </p>
-        <p>Outside class I teach. I review Java labs for 100+ first-year students and teach children aged 6-12 Tinkercad and Roblox.</p>
+        <p>Outside class I teach. I am a teaching assistant for Visual Design Fundamentals, after Java OOP labs for 100+ first-year students and Mathematics for IT, and I teach children aged 6-12 Tinkercad and Roblox.</p>
       </section>
       <section className="pair">
         {photos.map((p) => (
