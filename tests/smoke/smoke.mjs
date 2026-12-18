@@ -169,9 +169,16 @@ for (const imgSrc of activityImgSrcs) {
 // Vercel Hobby allows 5,000 image transformations a month and each cache expiry counts again,
 // so optimized pictures are kept for 31 days (plan.md section 12 of internship-2027-portfolio-plan)
 const firstImage = home.html.match(/\/_next\/image\?url=[^"\s]+/)?.[0].replace(/&amp;/g, "&");
-const imageCache = firstImage ? (await fetch(`${base}${firstImage}`)).headers.get("cache-control") ?? "" : "";
-const maxAge = Number(imageCache.match(/max-age=(\d+)/)?.[1] ?? 0);
-check("optimized pictures are cached for 31 days", maxAge >= 2678400, imageCache || "no optimized picture on home");
+// next start sends the TTL to the browser; Vercel keeps it on its CDN and sends max-age=0, so there a second fetch must be a CDN HIT
+const imageRes = firstImage ? await fetch(`${base}${firstImage}`) : null;
+const imageCache = imageRes?.headers.get("cache-control") ?? "";
+if (imageRes?.headers.has("x-vercel-cache")) {
+  const again = (await fetch(`${base}${firstImage}`)).headers.get("x-vercel-cache");
+  check("optimized pictures are cached on the Vercel CDN", again === "HIT", `second fetch x-vercel-cache: ${again}`);
+} else {
+  const maxAge = Number(imageCache.match(/max-age=(\d+)/)?.[1] ?? 0);
+  check("optimized pictures are cached for 31 days", maxAge >= 2678400, imageCache || "no optimized picture on home");
+}
 check("no picture is offered at 3840 px", !home.html.includes("w=3840"));
 
 // Security headers (OWASP A05) on pages and files
