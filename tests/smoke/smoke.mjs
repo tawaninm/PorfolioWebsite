@@ -166,6 +166,24 @@ for (const imgSrc of activityImgSrcs) {
   check(`activity image serves 200: ${imgSrc.slice(0, 80)}`, res.status === 200, `got ${res.status}`);
 }
 
+// Vercel Hobby allows 5,000 image transformations a month and each cache expiry counts again,
+// so optimized pictures are kept for 31 days (plan.md section 12 of internship-2027-portfolio-plan)
+const firstImage = home.html.match(/\/_next\/image\?url=[^"\s]+/)?.[0].replace(/&amp;/g, "&");
+const imageCache = firstImage ? (await fetch(`${base}${firstImage}`)).headers.get("cache-control") ?? "" : "";
+const maxAge = Number(imageCache.match(/max-age=(\d+)/)?.[1] ?? 0);
+check("optimized pictures are cached for 31 days", maxAge >= 2678400, imageCache || "no optimized picture on home");
+check("no picture is offered at 3840 px", !home.html.includes("w=3840"));
+
+// Security headers (OWASP A05) on pages and files
+for (const path of ["/", "/projects/gumon-monstask", RESUME_PDFS[0]]) {
+  const res = await fetch(`${base}/${path.replace(/^\//, "")}`, { method: "HEAD" });
+  const h = (name) => res.headers.get(name) ?? "";
+  check(`${path} sends nosniff`, h("x-content-type-options") === "nosniff");
+  check(`${path} sends a referrer policy`, h("referrer-policy") === "strict-origin-when-cross-origin");
+  check(`${path} cannot be framed`, h("x-frame-options") === "DENY" && /frame-ancestors 'none'/.test(h("content-security-policy")));
+  check(`${path} turns off camera, microphone and location`, /camera=\(\)/.test(h("permissions-policy")) && /geolocation=\(\)/.test(h("permissions-policy")));
+}
+
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed}/${results.length} passed`);
 process.exit(failed ? 1 : 0);
