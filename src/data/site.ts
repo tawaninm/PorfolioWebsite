@@ -9,6 +9,7 @@ const look: Record<string, { short: string; palette: Palette }> = {
   "chao-dom": { short: "EasyDom", palette: "lime" },
   "lorcana-cloud-playlab": { short: "Lorcana PlayLab", palette: "pink" },
   contextforge: { short: "ContextForge", palette: "teal" },
+  testdesk: { short: "testdesk", palette: "lime" },
   "pilot-shortlink": { short: "Pilot Shortlink", palette: "yellow" },
   "tawan-os-agent-harness": { short: "TAWAN-OS", palette: "red" },
   "nose-tea-case-competition": { short: "NOSE TEA", palette: "orange" },
@@ -70,7 +71,7 @@ const highlight = (slug: string, label: string) => {
 const proofOf: Record<HiringTrack, [slug: string, label: string][]> = {
   uxui: [["gumon-monstask", "Design tokens"], ["chao-dom", "Issues logged"], ["gumon-monstask", "Requirements for BA"]],
   fullstack: [["lorcana-cloud-playlab", "Load test"], ["contextforge", "REST endpoints"], ["pilot-shortlink", "Redirect p95"]],
-  qa: [["contextforge", "Integration tests"], ["pilot-shortlink", "Contract tests"], ["pilot-shortlink", "End-to-end"]],
+  qa: [["contextforge", "Integration tests"], ["testdesk", "Browser tests"], ["pilot-shortlink", "Contract tests"]],
   ai: [["tawan-os-agent-harness", "Automated tests"], ["contextforge", "AI skills"], ["tawan-os-agent-harness", "Second reply"]],
 };
 

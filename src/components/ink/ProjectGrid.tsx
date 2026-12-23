@@ -10,7 +10,7 @@ import { Fill } from "./Picture";
 import { paints } from "./paint";
 
 /** Double-width tiles that make each filter end on a full row of four, by number of projects. */
-const wide: Record<number, number[]> = { 1: [0], 2: [0, 1], 3: [0], 6: [0, 5], 14: [0, 5] };
+const wide: Record<number, number[]> = { 1: [0], 2: [0, 1], 3: [0], 6: [0, 5], 7: [0], 14: [0, 5], 17: [0, 5, 8] };
 
 export default function ProjectGrid({ projects, labels }: { projects: Tile[]; labels: Record<ProjectCategory, string> }) {
   const [category, setCategory] = useState<ProjectCategory | "all">("all");

@@ -35,6 +35,11 @@ export const diagrams: Record<string, Record<string, Diagram[]>> = {
       { kind: "bars", caption: "Redirect time from Thailand, 50 requests each, B already awake", unit: " ms", bars: [["A, p50", 197], ["A, p95", 322], ["B, p50", 90], ["B, p95", 102]] },
     ],
   },
+  testdesk: {
+    "From a failed step to a closed bug": [
+      { kind: "flow", caption: "Status of a bug. Every move can be taken back", steps: [["Open"], ["In progress"], ["Fixed"], ["Verified"], ["Closed", "or reopened"]] },
+    ],
+  },
   "tawan-os-agent-harness": {
     "How a request moves through the system": [
       { kind: "split", caption: "Who does what with one request", from: ["Hermes", "takes it from Discord"], to: [["Claude Code", "plans and reviews"], ["Antigravity", "writes larger changes"]], end: ["Shared files", "decisions, lessons, mistakes"] },

@@ -6,7 +6,7 @@ export const resumeTracks: { key: ResumeTrack; label: string; pdf: string; proje
     key: "swe-qa",
     label: "Software & QA",
     pdf: "/resumes/Resume_Thanatpat_Promthong_SWE_QA_2027.pdf",
-    projects: ["pilot-shortlink", "contextforge", "lorcana-cloud-playlab"],
+    projects: ["testdesk", "contextforge", "pilot-shortlink", "lorcana-cloud-playlab"],
   },
   {
     key: "ai-solution",

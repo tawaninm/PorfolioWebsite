@@ -1,6 +1,7 @@
 // Types and order of the projects. The text of each project is in ./projects/<slug>.ts
 import { gumonMonstask } from "./projects/gumon-monstask.ts";
 import { pilotShortlink } from "./projects/pilot-shortlink.ts";
+import { testdesk } from "./projects/testdesk.ts";
 import { contextforge } from "./projects/contextforge.ts";
 import { lorcanaCloudPlaylab } from "./projects/lorcana-cloud-playlab.ts";
 import { tawanOsAgentHarness } from "./projects/tawan-os-agent-harness.ts";
@@ -110,6 +111,7 @@ export const trackLabels: Record<HiringTrack, string> = {
 
 const projectEntries: Project[] = [
   gumonMonstask,
+  testdesk,
   pilotShortlink,
   contextforge,
   lorcanaCloudPlaylab,
