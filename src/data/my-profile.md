@@ -194,6 +194,6 @@ hobby3_gradient: from-sunset-gold/30 to-peach/25
 
 ## Contact
 
-email: tawaninm13@gmail.com
+email: thanatpat.promthong@gmail.com
 github: https://github.com/tawaninm
 linkedin: www.linkedin.com/in/thanatpat-promthong-9084a4212

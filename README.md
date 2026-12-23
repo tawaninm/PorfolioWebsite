@@ -2,7 +2,7 @@
 
 Portfolio of Thanatpat Promthong (Tawan), third-year IT student at KMITL: UX/UI design, full-stack web apps, QA and AI tools.
 
-Live site: [porfolio-website-five-inky.vercel.app](https://porfolio-website-five-inky.vercel.app/)
+Live site: [thanatpat-portfolio.vercel.app](https://thanatpat-portfolio.vercel.app/)
 
 The pages look like a manga printed in flat ink: four colours per page, drawings of Tawan, and short cut-ins. **Recruiter view** in the menu bar shows the same content without drawings, loops or effects.
 
@@ -52,4 +52,4 @@ Built with Next.js 16, React 19, TypeScript, GSAP and WebGL. Hosted on Vercel.
 
 ## Contact
 
-[github.com/tawaninm](https://github.com/tawaninm), [tawaninm13@gmail.com](mailto:tawaninm13@gmail.com)
+[github.com/tawaninm](https://github.com/tawaninm), [thanatpat.promthong@gmail.com](mailto:thanatpat.promthong@gmail.com)
