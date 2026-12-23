@@ -124,7 +124,7 @@ for (const path of ["/projects/polygon-mesh", "/projects/hybricareer-ai"]) {
 // Engineering case studies: live links, source links, and who did what
 for (const [slug, strings] of Object.entries({
   "pilot-shortlink": ["https://pilot-shortlink-a.pilot-shortlink-hash-cpu-spike.workers.dev", "pilot-shortlink-b.onrender.com", "https://github.com/tawaninm/pilot-shortlink", "58/58", "20/20", "What AI did and what I decided"],
-  testdesk: ["https://testdesk-five.vercel.app", "https://github.com/tawaninm/testdesk", "194", "353", "conflict.webp", "What AI did and what I decided"],
+  testdesk: ["https://testdesk-five.vercel.app", "https://github.com/tawaninm/testdesk", "228", "550", "conflict.webp", "tokens.webp", "What AI did and what I decided"],
   contextforge: ["https://contextforge-seven.vercel.app", "https://github.com/I-have-no-Enemy/ContextForge-", "197", "registry.webp", "What AI did and what I decided"],
   "lorcana-cloud-playlab": ["18,270", "166 to 231 s", "aws-architecture.webp", "not affiliated with or endorsed by Disney"],
   "tawan-os-agent-harness": ["1,513", "ticket-check.webp", "What AI did and what I decided"],

@@ -1,7 +1,7 @@
 import type { Project } from "../projects.ts";
 
 export const testdesk: Project = {
-  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and the CI run of commit 288e219, figures as of 2026-12-23
+  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and `verify.py all` on commit 7ff2ed2, figures as of 2026-12-24
   slug: "testdesk",
   title: "testdesk: Test Cases, Test Runs and Bug Reports for a Small QA Team",
   category: "software-qa",
@@ -13,9 +13,9 @@ export const testdesk: Project = {
     "Chose the design direction and asked for a sample test run on the login page",
     "Approved each step, then tested the live app and found that a bug status could not be taken back",
   ],
-  keyMetric: "194 Cypress Tests · 353 Unit and API Tests",
+  keyMetric: "228 Cypress Tests · 550 Unit and API Tests",
   architecture:
-    "A Vue 3 app and an Express 5 API share one origin on Vercel, next to PostgreSQL on Neon in the same region. The API is split into routes, services and repositories with SQL written by hand. One OpenAPI file holds all 31 operations, and both sides use the types generated from it.",
+    "A Vue 3 app and an Express 5 API share one origin on Vercel, next to PostgreSQL on Neon in the same region. The API is split into routes, services and repositories with SQL written by hand. One OpenAPI file holds all 39 operations, and both sides use the types generated from it. A small MCP server lets an AI assistant use the same API with a token.",
   decisions: [
     {
       decision: "Copy the test cases into a run when it starts",
@@ -33,30 +33,38 @@ export const testdesk: Project = {
       decision: "Count failed logins in the database",
       rationale: "Serverless instances do not share memory, so a counter in one of them can be passed by.",
     },
+    {
+      decision: "Give a program a token for one project, not a login",
+      rationale: "A token that leaks opens one project. It cannot delete anything or see who the members are, and it stops at once when it is revoked.",
+    },
+    {
+      decision: "Link a Google or GitHub login by verified email only",
+      rationale: "Otherwise somebody could sign up with an address that is not theirs and wait for its owner to arrive.",
+    },
   ],
   verification: [
-    "194 Cypress tests against the built app, with axe on every page at three widths",
-    "353 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
-    "Postman collection with 54 requests and 78 checks, run in CI and against the live site",
-    "A UX audit and two code reviews found 25 critical and major defects; each got a failing test before the fix",
+    "228 Cypress tests against the built app, with axe on every page at three widths",
+    "550 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
+    "Postman collection with 70 requests and 105 checks, run in CI and against the live site",
+    "A UX audit and two code reviews of the first version found 25 critical and major defects; each got a failing test before the fix",
   ],
   thumbnail: "/projects/testdesk/run.webp",
   heroImage: "",
   date: "Dec 2026",
-  tags: ["Test Cases", "Bug Reports", "End-to-End Testing", "OpenAPI", "Accessibility", "AI-Assisted Development"],
-  techStack: ["Vue 3", "TypeScript", "Pinia", "Express 5", "PostgreSQL (Neon)", "OpenAPI 3.1", "Cypress", "Vitest", "Postman", "axe", "Vercel"],
+  tags: ["Test Cases", "Bug Reports", "End-to-End Testing", "OpenAPI", "OAuth", "MCP", "Accessibility", "AI-Assisted Development"],
+  techStack: ["Vue 3", "TypeScript", "Pinia", "Express 5", "PostgreSQL (Neon)", "OpenAPI 3.1", "OAuth 2.0", "MCP", "Cypress", "Vitest", "Postman", "axe", "Vercel"],
   summary:
     "A web app where a small QA team writes test cases, runs them as regression, smoke or UAT, and files a bug from a failed result. The login page has demo accounts and a short test run to try before signing up.",
   problem:
     "A small QA team often keeps test cases and bug reports in spreadsheets. Editing a case changes what an old report seems to say, two testers overwrite each other, and nobody sees which failed case already has a bug.",
   process:
-    "10 acceptance criteria → OpenAPI contract → failing tests for one slice → code by an agent that could not edit the tests → review → UX audit → deploy.",
+    "24 acceptance criteria → OpenAPI contract → failing tests for one slice → code by an agent that could not edit the tests → review → UX audit → deploy.",
   result:
     "Delivered: a live app with two demo projects, one in English and one in Thai, and a public repository.\nMeasured on the login page with Lighthouse: performance 99 on mobile and 100 on desktop, accessibility 100.",
   highlights: [
-    { label: "Browser tests", value: "194", detail: "Cypress, in CI on every push" },
-    { label: "Unit and API tests", value: "353", detail: "PostgreSQL 18 in CI" },
-    { label: "API operations", value: "31", detail: "All in one OpenAPI file" },
+    { label: "Browser tests", value: "228", detail: "Cypress, in CI on every push" },
+    { label: "Unit and API tests", value: "550", detail: "PostgreSQL 18 in CI" },
+    { label: "API operations", value: "39", detail: "All in one OpenAPI file" },
     { label: "Accessibility", value: "100", detail: "Lighthouse, login page" },
   ],
   sections: [
@@ -121,20 +129,31 @@ export const testdesk: Project = {
       type: "text",
     },
     {
-      badge: "05 FOUND",
+      badge: "05 AI ASSISTANT",
+      title: "An assistant can test along",
+      subtitle: "Nine tools, and none of them deletes",
+      content:
+        "An owner makes a token for one project, to read or to read and write. With it an assistant such as Claude Code finds cases, starts a run, records results and reports bugs.\n\nThe same rules hold as for people. If somebody set the result first, the assistant gets theirs back and does not write over it. A report sent twice becomes one bug.",
+      image: "/projects/testdesk/tokens.webp",
+      imageCaption: "Two tokens of a sample project. The value of a token is shown once, when it is made",
+      type: "text",
+    },
+    {
+      badge: "06 FOUND",
       title: "What green tests did not show",
       type: "cards",
       items: [
         { title: "Typed text disappeared", description: "Words typed while a save was on its way were replaced by the answer. A code review found it; every test was green." },
         { title: "Unsaved work at the end of a session", description: "The audit found that an expired login threw away the form. Now the user logs in again on the same page and the text stays." },
+        { title: "A token made one moment too late", description: "A request allowed just before the real owner took an account back saved a working token just after. A security review found it." },
         { title: "Everyone could lock the demo", description: "Five wrong passwords blocked an account for all visitors. Shared demo accounts now have only the limit per address." },
       ],
     },
     {
-      badge: "06 LIMITS",
+      badge: "07 LIMITS",
       title: "Limits",
       content:
-        "No team outside the project has used it yet. The demo data is shared, so a visitor can change what the next one sees. There are no attachments, no email or password reset and no live updates between browsers.",
+        "No team outside the project has used it yet. The demo data is shared, so a visitor can change what the next one sees. There are no attachments, no password reset and no live updates between browsers.",
       type: "text",
     },
   ],
@@ -149,7 +168,7 @@ export const testdesk: Project = {
     "/projects/testdesk/dashboard.webp": "Dashboard: bugs that are not fixed yet and the pass rate of the last runs",
     "/projects/testdesk/cases.webp": "Test cases with search, tags and CSV export",
     "/projects/testdesk/docs.webp": "Docs page with a button that copies it as Markdown",
-    "/projects/testdesk/login.webp": "Login page with a sample test run of the page itself",
+    "/projects/testdesk/login.webp": "Login page with Google, GitHub and a sample test run of the page itself",
     "/projects/testdesk/run-mobile.webp": "The same run on a phone",
   },
   liveUrl: "https://testdesk-five.vercel.app",
