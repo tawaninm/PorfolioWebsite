@@ -1,7 +1,7 @@
 import type { Project } from "../projects.ts";
 
 export const testdesk: Project = {
-  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and the CI run of commit 483cb74, figures as of 2026-12-23
+  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and the CI run of commit 288e219, figures as of 2026-12-23
   slug: "testdesk",
   title: "testdesk: Test Cases, Test Runs and Bug Reports for a Small QA Team",
   category: "software-qa",
@@ -13,7 +13,7 @@ export const testdesk: Project = {
     "Chose the design direction and asked for a sample test run on the login page",
     "Approved each step, then tested the live app and found that a bug status could not be taken back",
   ],
-  keyMetric: "173 Cypress Tests · 352 Unit and API Tests",
+  keyMetric: "194 Cypress Tests · 353 Unit and API Tests",
   architecture:
     "A Vue 3 app and an Express 5 API share one origin on Vercel, next to PostgreSQL on Neon in the same region. The API is split into routes, services and repositories with SQL written by hand. One OpenAPI file holds all 31 operations, and both sides use the types generated from it.",
   decisions: [
@@ -35,8 +35,8 @@ export const testdesk: Project = {
     },
   ],
   verification: [
-    "173 Cypress tests against the built app, with axe on every page at three widths",
-    "352 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
+    "194 Cypress tests against the built app, with axe on every page at three widths",
+    "353 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
     "Postman collection with 54 requests and 78 checks, run in CI and against the live site",
     "A UX audit and two code reviews found 25 critical and major defects; each got a failing test before the fix",
   ],
@@ -54,8 +54,8 @@ export const testdesk: Project = {
   result:
     "Delivered: a live app with two demo projects, one in English and one in Thai, and a public repository.\nMeasured on the login page with Lighthouse: performance 99 on mobile and 100 on desktop, accessibility 100.",
   highlights: [
-    { label: "Browser tests", value: "173", detail: "Cypress, in CI on every push" },
-    { label: "Unit and API tests", value: "352", detail: "PostgreSQL 18 in CI" },
+    { label: "Browser tests", value: "194", detail: "Cypress, in CI on every push" },
+    { label: "Unit and API tests", value: "353", detail: "PostgreSQL 18 in CI" },
     { label: "API operations", value: "31", detail: "All in one OpenAPI file" },
     { label: "Accessibility", value: "100", detail: "Lighthouse, login page" },
   ],
@@ -111,7 +111,17 @@ export const testdesk: Project = {
       type: "text",
     },
     {
-      badge: "04 FOUND",
+      badge: "04 FIRST VISIT",
+      title: "A tour for people, a text file for AI",
+      subtitle: "Two ways to learn the app without asking anybody",
+      content:
+        "On the first visit the page goes dark and one spot at a time is explained, on three pages with two to four steps each. It can be skipped, and a button shows it again.\n\nThe docs page is open without a login. One Markdown file is the source of the page, of the Copy as Markdown button and of the plain file an AI assistant reads, so they always say the same.",
+      image: "/projects/testdesk/tour.webp",
+      imageCaption: "The second of four steps on the dashboard of a sample project",
+      type: "text",
+    },
+    {
+      badge: "05 FOUND",
       title: "What green tests did not show",
       type: "cards",
       items: [
@@ -121,7 +131,7 @@ export const testdesk: Project = {
       ],
     },
     {
-      badge: "05 LIMITS",
+      badge: "06 LIMITS",
       title: "Limits",
       content:
         "No team outside the project has used it yet. The demo data is shared, so a visitor can change what the next one sees. There are no attachments, no email or password reset and no live updates between browsers.",
@@ -131,12 +141,14 @@ export const testdesk: Project = {
   gallery: [
     "/projects/testdesk/dashboard.webp",
     "/projects/testdesk/cases.webp",
+    "/projects/testdesk/docs.webp",
     "/projects/testdesk/login.webp",
     "/projects/testdesk/run-mobile.webp",
   ],
   captions: {
     "/projects/testdesk/dashboard.webp": "Dashboard: bugs that are not fixed yet and the pass rate of the last runs",
     "/projects/testdesk/cases.webp": "Test cases with search, tags and CSV export",
+    "/projects/testdesk/docs.webp": "Docs page with a button that copies it as Markdown",
     "/projects/testdesk/login.webp": "Login page with a sample test run of the page itself",
     "/projects/testdesk/run-mobile.webp": "The same run on a phone",
   },
