@@ -1,7 +1,7 @@
 import type { Project } from "../projects.ts";
 
 export const testdesk: Project = {
-  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and `verify.py all` on commit 7ff2ed2, figures as of 2026-12-24
+  // Facts: testdesk/CASE_STUDY.md, docs/ux-audit.md and `verify.py all` on the CI run of pull request 2, figures as of 2026-12-24
   slug: "testdesk",
   title: "testdesk: Test Cases, Test Runs and Bug Reports for a Small QA Team",
   category: "software-qa",
@@ -13,7 +13,7 @@ export const testdesk: Project = {
     "Chose the design direction and asked for a sample test run on the login page",
     "Approved each step, then tested the live app and found that a bug status could not be taken back",
   ],
-  keyMetric: "228 Cypress Tests · 550 Unit and API Tests",
+  keyMetric: "231 Cypress Tests · 559 Unit and API Tests",
   architecture:
     "A Vue 3 app and an Express 5 API share one origin on Vercel, next to PostgreSQL on Neon in the same region. The API is split into routes, services and repositories with SQL written by hand. One OpenAPI file holds all 39 operations, and both sides use the types generated from it. A small MCP server lets an AI assistant use the same API with a token.",
   decisions: [
@@ -43,8 +43,8 @@ export const testdesk: Project = {
     },
   ],
   verification: [
-    "228 Cypress tests against the built app, with axe on every page at three widths",
-    "550 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
+    "231 Cypress tests against the built app, with axe on every page at three widths",
+    "559 unit and API tests on PostgreSQL 18; one of them calls every operation with the wrong account",
     "Postman collection with 70 requests and 105 checks, run in CI and against the live site",
     "A UX audit and two code reviews of the first version found 25 critical and major defects; each got a failing test before the fix",
   ],
@@ -62,8 +62,8 @@ export const testdesk: Project = {
   result:
     "Delivered: a live app with two demo projects, one in English and one in Thai, and a public repository.\nMeasured on the login page with Lighthouse: performance 99 on mobile and 100 on desktop, accessibility 100.",
   highlights: [
-    { label: "Browser tests", value: "228", detail: "Cypress, in CI on every push" },
-    { label: "Unit and API tests", value: "550", detail: "PostgreSQL 18 in CI" },
+    { label: "Browser tests", value: "231", detail: "Cypress, in CI on every push" },
+    { label: "Unit and API tests", value: "559", detail: "PostgreSQL 18 in CI" },
     { label: "API operations", value: "39", detail: "All in one OpenAPI file" },
     { label: "Accessibility", value: "100", detail: "Lighthouse, login page" },
   ],
